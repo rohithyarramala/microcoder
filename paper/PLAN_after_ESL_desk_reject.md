@@ -49,3 +49,10 @@ Decision rule: go for A only if the ESP32-S3 board is in hand by **~5 Dec**; oth
 ## Not doing
 - No resubmission to ESL without a substantially new contribution.
 - No IEEE Access (APC too costly).
+
+## Submitted (29 Nov 2026)
+IEEE SANKALP 2027 (IEEE conference record 73342), Track 8: Electronic Devices, Sensors, and Systems.
+CMT paper ID **1903**, submitted 2026-11-29 20:02 IST. File: paper/conf/main.pdf at commit 29f831a.
+Notification 11 Jan 2027; camera-ready 15 Feb 2027; registration 15 Feb – 10 Mar 2027 (Indian student
+₹6,000 IEEE member / ₹7,000 non-member; virtual presentation offered); conference 9–11 Apr 2027.
+Do not submit this work elsewhere while it is under review.
