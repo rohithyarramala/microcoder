@@ -3,6 +3,6 @@
  "sim_log": "lab_sim_log.txt",
  "compared": 624,
  "identical": 624,
- "board": "ESP32-DevKit V1 (ESP32-WROOM-32, ESP32-D0WD-V3 rev 3.1, 4 MB flash, no PSRAM)",
+ "board": "ESP32-DevKit V1, ESP32-D0WD-V3 rev 3.1 (results/board_chip_id.txt), firmware without PSRAM support",
  "ctx": 100
 }

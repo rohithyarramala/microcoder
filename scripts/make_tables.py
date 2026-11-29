@@ -250,6 +250,12 @@ mac("ntraingenuniquecode", f"{len(set(r['code'] for r in tr_rows)):,}")
 if os.path.exists("lab_sim_log.txt"):
     tot = [int(a) + int(b) for a, b in re.findall(r"prompt_tokens=(\d+) new_tokens=(\d+)", open("lab_sim_log.txt").read())]
     if tot: mac("maxprompttokens", str(max(tot))); allnum["max_prompt_plus_answer_tokens"] = max(tot)
+rf = "results/baseline_retrieval/raw_test_id.jsonl"
+if os.path.exists(rf):
+    fails = [json.loads(x) for x in open(rf) if not json.loads(x)["passed"]]
+    mac("retfailtotal", str(len(fails)))
+    mac("retfailwrongfam", str(sum(r["matched"] != r["family"] for r in fails)))
+    mac("retfailsamefam", str(sum(r["matched"] == r["family"] for r in fails)))
 rn = "results/baseline_retrieval_numsub/summary.json"
 if os.path.exists(rn):
     d = json.load(open(rn)); allnum["baseline_retrieval_numsub"] = d
