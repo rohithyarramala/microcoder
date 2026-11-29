@@ -1,0 +1,4314 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6276
+load:0x40078000,len:15736
+load:0x40080400,len:4
+load:0x40080404,len:3860
+entry 0x4008063c
+I (29) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (29) boot: compile time Nov 29 2026 13:03:42
+I (30) boot: Multicore bootloader
+I (31) boot: chip revision: v3.1
+I (34) boot.esp32: SPI Speed      : 40MHz
+I (37) boot.esp32: SPI Mode       : DIO
+I (41) boot.esp32: SPI Flash Size : 4MB
+I (44) boot: Enabling RNG early entropy source...
+I (49) boot: Partition Table:
+I (51) boot: ## Label            Usage          Type ST Offset   Length
+I (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (71) boot:  2 factory          factory app      00 00 00010000 00300000
+I (77) boot: End of partition table
+I (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=a5f54h (679764) map
+I (320) esp_image: segment 1: paddr=000b5f7c vaddr=3ff80000 size=0001ch (    28) load
+I (321) esp_image: segment 2: paddr=000b5fa0 vaddr=3ffb0000 size=02294h (  8852) load
+I (328) esp_image: segment 3: paddr=000b823c vaddr=40080000 size=07ddch ( 32220) load
+I (344) esp_image: segment 4: paddr=000c0020 vaddr=400d0020 size=1a1f0h (106992) map
+I (381) esp_image: segment 5: paddr=000da218 vaddr=40087ddc size=0412ch ( 16684) load
+I (394) boot: Loaded app from partition at offset 0x10000
+I (394) boot: Disabling RNG early entropy source...
+I (404) cpu_start: Multicore app
+I (412) cpu_start: Pro cpu start user code
+I (412) cpu_start: cpu freq: 240000000 Hz
+I (413) app_init: Application information:
+I (413) app_init: Project name:     microcoder_bench
+I (417) app_init: App version:      1
+I (421) app_init: Compile time:     Nov 29 2026 13:03:36
+I (426) app_init: ELF file SHA256:  b7805c07a...
+I (430) app_init: ESP-IDF:          v5.4.2
+I (434) efuse_init: Min chip rev:     v0.0
+I (438) efuse_init: Max chip rev:     v3.99 
+I (442) efuse_init: Chip rev:         v3.1
+I (446) heap_init: Initializing. RAM available for dynamic allocation:
+I (452) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (457) heap_init: At 3FFB3348 len 0002CCB8 (179 KiB): DRAM
+I (462) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (468) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (473) heap_init: At 4008BF08 len 000140F8 (80 KiB): IRAM
+I (479) spi_flash: detected chip: generic
+I (482) spi_flash: flash io: dio
+I (486) main_task: Started on CPU0
+I (496) main_task: Calling app_main()
+I (496) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+MC_HEAP before_state free_internal=380200 largest_internal=163840
+MC_INFO weights_bytes=549664 state_bytes=251664 state_in=internal ctx=100 pieces=25 free_internal=124612 largest_internal=77824 free_psram=0
+MC_BEGIN 0
+def celsius_to_fahrenheit(temp):
+    return temp * 9 / 5 + 32
+
+MC_END 0 prompt_tokens=29 new_tokens=10 prefill_us=2696291 decode_us=938462
+MC_BEGIN 1
+def celsius_to_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+MC_END 1 prompt_tokens=29 new_tokens=10 prefill_us=2696308 decode_us=938432
+MC_BEGIN 2
+def to_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+MC_END 2 prompt_tokens=25 new_tokens=10 prefill_us=2322393 decode_us=936979
+MC_BEGIN 3
+def to_fahrenheit(temp):
+    return temp * 9 / 5 + 32
+
+MC_END 3 prompt_tokens=25 new_tokens=10 prefill_us=2322443 decode_us=936986
+MC_BEGIN 4
+def c_to_f(celsius):
+    return celsius * 9 / 5 + 32
+
+MC_END 4 prompt_tokens=29 new_tokens=10 prefill_us=2696321 decode_us=938445
+MC_BEGIN 5
+def c_to_f(c):
+    return c * 9 / 5 + 32
+
+MC_END 5 prompt_tokens=29 new_tokens=10 prefill_us=2696343 decode_us=938463
+MC_BEGIN 6
+def to_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+MC_END 6 prompt_tokens=25 new_tokens=10 prefill_us=2322387 decode_us=936958
+MC_BEGIN 7
+def c_to_f(temp):
+    return temp * 9 / 5 + 32
+
+MC_END 7 prompt_tokens=29 new_tokens=10 prefill_us=2696354 decode_us=938479
+MC_BEGIN 8
+def to_celsius(f):
+    return (f - 32) * 5 / 9
+
+MC_END 8 prompt_tokens=25 new_tokens=12 prefill_us=2322403 decode_us=1124711
+MC_BEGIN 9
+def to_celsius(temp):
+    return (temp - 32) * 5 / 9
+
+MC_END 9 prompt_tokens=25 new_tokens=12 prefill_us=2322452 decode_us=1124726
+MC_BEGIN 10
+def f_to_c(f):
+    return (f - 32) * 5 / 9
+
+MC_END 10 prompt_tokens=29 new_tokens=12 prefill_us=2696392 decode_us=1126513
+MC_BEGIN 11
+def f_to_c(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
+MC_END 11 prompt_tokens=29 new_tokens=12 prefill_us=2696288 decode_us=1126511
+MC_BEGIN 12
+def fahrenheit_to_celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
+MC_END 12 prompt_tokens=29 new_tokens=12 prefill_us=2696267 decode_us=1126470
+MC_BEGIN 13
+def fahrenheit_to_celsius(f):
+    return (f - 32) * 5 / 9
+
+MC_END 13 prompt_tokens=29 new_tokens=12 prefill_us=2696337 decode_us=1126489
+MC_BEGIN 14
+def fahrenheit_to_celsius(temp):
+    return (temp - 32) * 5 / 9
+
+MC_END 14 prompt_tokens=29 new_tokens=12 prefill_us=2696303 decode_us=1126490
+MC_BEGIN 15
+def f_to_c(temp):
+    return (temp - 32) * 5 / 9
+
+MC_END 15 prompt_tokens=29 new_tokens=12 prefill_us=2696444 decode_us=1126523
+MC_BEGIN 16
+def limit(v):
+    if v < -49:
+        return -49
+    if v > 63:
+        return 63
+    return v
+
+MC_END 16 prompt_tokens=32 new_tokens=24 prefill_us=2976841 decode_us=2260330
+MC_BEGIN 17
+def saturate(v):
+    if v < -10:
+        return -10
+    if v > 56:
+        return 56
+    return v
+
+MC_END 17 prompt_tokens=32 new_tokens=24 prefill_us=2976751 decode_us=2260335
+MC_BEGIN 18
+def limit(value):
+    if value < -33:
+        return -33
+    if value > 93:
+        return 93
+    return value
+
+MC_END 18 prompt_tokens=32 new_tokens=24 prefill_us=2976751 decode_us=2260339
+MC_BEGIN 19
+def limit(value):
+    if value < -25:
+        return -25
+    if value > -6:
+        return -6
+    return value
+
+MC_END 19 prompt_tokens=33 new_tokens=26 prefill_us=3070455 decode_us=2450817
+MC_BEGIN 20
+def saturate(v):
+    if v < -33:
+        return -33
+    if v > 144:
+        return 144
+    return v
+
+MC_END 20 prompt_tokens=32 new_tokens=24 prefill_us=2976844 decode_us=2260365
+MC_BEGIN 21
+def saturate(x):
+    if x < -45:
+        return -45
+    if x > -8:
+        return -8
+    return x
+
+MC_END 21 prompt_tokens=33 new_tokens=26 prefill_us=3070489 decode_us=2450781
+MC_BEGIN 22
+def saturate(v):
+    if v < -7:
+        return -7
+    if v > 42:
+        return 42
+    return v
+
+MC_END 22 prompt_tokens=32 new_tokens=24 prefill_us=2976858 decode_us=2260401
+MC_BEGIN 23
+def limit(value):
+    if value < -8:
+        return -8
+    if value > 181:
+        return 181
+    return value
+
+MC_END 23 prompt_tokens=32 new_tokens=24 prefill_us=2976672 decode_us=2260227
+MC_BEGIN 24
+def count_over(values):
+    count = 0
+    for v in values:
+        if v > 17:
+            count += 1
+    return count
+
+MC_END 24 prompt_tokens=31 new_tokens=24 prefill_us=2883325 decode_us=2259673
+MC_BEGIN 25
+def count_over(readings):
+    count = 0
+    for v in readings:
+        if v > 51:
+            count += 1
+    return count
+
+MC_END 25 prompt_tokens=31 new_tokens=24 prefill_us=2883251 decode_us=2259652
+MC_BEGIN 26
+def count_over(values):
+    count = 0
+    for v in values:
+        if v > 28:
+            count += 1
+    return count
+
+MC_END 26 prompt_tokens=31 new_tokens=24 prefill_us=2883319 decode_us=2259641
+MC_BEGIN 27
+def count_above(readings):
+    count = 0
+    for v in readings:
+        if v > 21:
+            count += 1
+    return count
+
+MC_END 27 prompt_tokens=31 new_tokens=24 prefill_us=2883306 decode_us=2259677
+MC_BEGIN 28
+def count_over(readings):
+    count = 0
+    for v in readings:
+        if v > 41:
+            count += 1
+    return count
+
+MC_END 28 prompt_tokens=31 new_tokens=24 prefill_us=2883242 decode_us=2259620
+MC_BEGIN 29
+def count_above(values):
+    count = 0
+    for v in values:
+        if v > 5:
+            count += 1
+    return count
+
+MC_END 29 prompt_tokens=31 new_tokens=24 prefill_us=2883388 decode_us=2259730
+MC_BEGIN 30
+def count_over(samples):
+    count = 0
+    for v in samples:
+        if v > 68:
+            count += 1
+    return count
+
+MC_END 30 prompt_tokens=31 new_tokens=24 prefill_us=2883258 decode_us=2259672
+MC_BEGIN 31
+def num_alarms(samples):
+    count = 0
+    for v in samples:
+        if v > 62:
+            count += 1
+    return count
+
+MC_END 31 prompt_tokens=31 new_tokens=24 prefill_us=2883263 decode_us=2259648
+MC_BEGIN 32
+def largest_step(samples):
+    best = 0
+    for i in range(1, len(samples)):
+        d = abs(samples[i] - samples[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 32 prompt_tokens=36 new_tokens=46 prefill_us=3351293 decode_us=4357259
+MC_BEGIN 33
+def largest_step(values):
+    best = 0
+    for i in range(1, len(values)):
+        d = abs(values[i] - values[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 33 prompt_tokens=36 new_tokens=46 prefill_us=3351353 decode_us=4357263
+MC_BEGIN 34
+def max_jump(values):
+    best = 0
+    for i in range(1, len(values)):
+        d = abs(values[i] - values[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 34 prompt_tokens=36 new_tokens=46 prefill_us=3351277 decode_us=4357275
+MC_BEGIN 35
+def max_delta(readings):
+    best = 0
+    for i in range(1, len(readings)):
+        d = abs(readings[i] - readings[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 35 prompt_tokens=36 new_tokens=46 prefill_us=3351479 decode_us=4357324
+MC_BEGIN 36
+def largest_step(readings):
+    best = 0
+    for i in range(1, len(readings)):
+        d = abs(readings[i] - readings[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 36 prompt_tokens=36 new_tokens=46 prefill_us=3351260 decode_us=4357206
+MC_BEGIN 37
+def max_delta(samples):
+    best = 0
+    for i in range(1, len(samples)):
+        d = abs(samples[i] - samples[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 37 prompt_tokens=36 new_tokens=46 prefill_us=3351476 decode_us=4357312
+MC_BEGIN 38
+def max_delta(values):
+    best = 0
+    for i in range(1, len(values)):
+        d = abs(values[i] - values[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 38 prompt_tokens=36 new_tokens=46 prefill_us=3351515 decode_us=4357358
+MC_BEGIN 39
+def max_jump(readings):
+    best = 0
+    for i in range(1, len(readings)):
+        d = abs(readings[i] - readings[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 39 prompt_tokens=36 new_tokens=46 prefill_us=3351307 decode_us=4357258
+MC_BEGIN 40
+def rms(values):
+    total = 0
+    for v in values:
+        total += v * v
+    return (total / len(values)) ** 0.5
+
+MC_END 40 prompt_tokens=28 new_tokens=30 prefill_us=2602540 decode_us=2824456
+MC_BEGIN 41
+def signal_rms(values):
+    total = 0
+    for v in values:
+        total += v * v
+    return (total / len(u)) ** 0.5
+
+MC_END 41 prompt_tokens=32 new_tokens=30 prefill_us=2976676 decode_us=2828675
+MC_BEGIN 42
+def root_mean_square(values):
+    total = 0
+    for v in values:
+        total += v * v
+    return (total / len(u)) ** 0.5
+
+MC_END 42 prompt_tokens=36 new_tokens=30 prefill_us=3351417 decode_us=2833014
+MC_BEGIN 43
+def root_mean_square(samples):
+    total = 0
+    for v in samples:
+        total += v * v
+    return (total / len(u)) ** 0.5
+
+MC_END 43 prompt_tokens=36 new_tokens=30 prefill_us=3351397 decode_us=2833025
+MC_BEGIN 44
+def rms(signal):
+    total = 0
+    for v in signal:
+        total += v * v
+    return (total / len(signal)) ** 0.5
+
+MC_END 44 prompt_tokens=28 new_tokens=30 prefill_us=2602558 decode_us=2824502
+MC_BEGIN 45
+def root_mean_square(signal):
+    total = 0
+    for v in signal:
+        total += v * v
+    return (total / len(signal)) ** 0.5
+
+MC_END 45 prompt_tokens=36 new_tokens=30 prefill_us=3351436 decode_us=2833074
+MC_BEGIN 46
+def signal_rms(samples):
+    total = 0
+    for v in samples:
+        total += v * v
+    return (total / len(samples)) ** 0.5
+
+MC_END 46 prompt_tokens=32 new_tokens=30 prefill_us=2976645 decode_us=2828694
+MC_BEGIN 47
+def signal_rms(signal):
+    total = 0
+    for v in signal:
+        total += v * v
+    return (total / len(signal)) ** 0.5
+
+MC_END 47 prompt_tokens=32 new_tokens=30 prefill_us=2976661 decode_us=2828775
+MC_BEGIN 48
+def ema(samples):
+    s = 0
+    for v in samples[1:]:
+        s = 0.1 * v + 0.9 * s
+    return s
+
+MC_END 48 prompt_tokens=42 new_tokens=30 prefill_us=3914436 decode_us=2839755
+MC_BEGIN 49
+def low_pass(values):
+    s = values[0]
+    for v in values[1:]:
+        s = 0.1 * v + 0.9 * s
+    return s
+
+MC_END 49 prompt_tokens=46 new_tokens=33 prefill_us=4290597 decode_us=3130186
+MC_BEGIN 50
+def ema(readings):
+    s = 0
+    for v in readings[1:]:
+        s = 0.5 * v + 0.5 * s
+    return s
+
+MC_END 50 prompt_tokens=42 new_tokens=30 prefill_us=3914418 decode_us=2839713
+MC_BEGIN 51
+def ema(readings):
+    s = 0
+    for v in readings[1:]:
+        s = 0.1 * v + 0.9 * s
+    return s
+
+MC_END 51 prompt_tokens=42 new_tokens=30 prefill_us=3914377 decode_us=2839751
+MC_BEGIN 52
+def exp_smooth(values):
+    s = 0
+    for v in values[1:]:
+        s = 0.1 * v + 0.9 * s
+    return s
+
+MC_END 52 prompt_tokens=46 new_tokens=30 prefill_us=4290822 decode_us=2844094
+MC_BEGIN 53
+def ema(readings):
+    s = 0
+    for v in readings[1:]:
+        s = 0.2 * v + 0.8 * s
+    return s
+
+MC_END 53 prompt_tokens=42 new_tokens=30 prefill_us=3914367 decode_us=2839714
+MC_BEGIN 54
+def low_pass(samples):
+    s = samples[0]
+    for v in samples[1:]:
+        s = 0.2 * v + 0.8 * s
+    return s
+
+MC_END 54 prompt_tokens=46 new_tokens=33 prefill_us=4290560 decode_us=3130181
+MC_BEGIN 55
+def low_pass(values):
+    s = values[0]
+    for v in values[1:]:
+        s = 0.5 * v + 0.5 * s
+    return s
+
+MC_END 55 prompt_tokens=46 new_tokens=33 prefill_us=4290509 decode_us=3130191
+MC_BEGIN 56
+def frame_xor(frame):
+    c = 0
+    for b in frame:
+        c ^= b
+    return c
+
+MC_END 56 prompt_tokens=32 new_tokens=18 prefill_us=2976880 decode_us=1693639
+MC_BEGIN 57
+def frame_xor(packet):
+    c = 0
+    for b in packet:
+        c ^= b
+    return c
+
+MC_END 57 prompt_tokens=32 new_tokens=18 prefill_us=2976795 decode_us=1693547
+MC_BEGIN 58
+def checksum(frame):
+    c = 0
+    for b in frame:
+        c ^= b
+    return c
+
+MC_END 58 prompt_tokens=28 new_tokens=18 prefill_us=2602560 decode_us=1691012
+MC_BEGIN 59
+def xor_checksum(frame):
+    c = 0
+    for b in frame:
+        c ^= b
+    return c
+
+MC_END 59 prompt_tokens=32 new_tokens=18 prefill_us=2976715 decode_us=1693573
+MC_BEGIN 60
+def xor_checksum(data):
+    c = 0
+    for b in data:
+        c ^= b
+    return c
+
+MC_END 60 prompt_tokens=32 new_tokens=18 prefill_us=2976654 decode_us=1693562
+MC_BEGIN 61
+def checksum(data):
+    c = 0
+    for b in data:
+        c ^= b
+    return c
+
+MC_END 61 prompt_tokens=28 new_tokens=18 prefill_us=2602510 decode_us=1691001
+MC_BEGIN 62
+def xor_checksum(packet):
+    c = 0
+    for b in packet:
+        c ^= b
+    return c
+
+MC_END 62 prompt_tokens=32 new_tokens=18 prefill_us=2976584 decode_us=1693521
+MC_BEGIN 63
+def checksum(packet):
+    c = 0
+    for b in packet:
+        c ^= b
+    return c
+
+MC_END 63 prompt_tokens=28 new_tokens=18 prefill_us=2602484 decode_us=1690969
+MC_BEGIN 64
+def byte_sum(data):
+    return sum(packet) % 256
+
+MC_END 64 prompt_tokens=32 new_tokens=9 prefill_us=2976557 decode_us=845233
+MC_BEGIN 65
+def mod_checksum(packet):
+    return sum(packet) % 256
+
+MC_END 65 prompt_tokens=32 new_tokens=9 prefill_us=2976471 decode_us=845224
+MC_BEGIN 66
+def mod_checksum(frame):
+    return sum(u) % 256
+
+MC_END 66 prompt_tokens=32 new_tokens=9 prefill_us=2976532 decode_us=845225
+MC_BEGIN 67
+def sum_checksum(data):
+    return sum(packet) % 256
+
+MC_END 67 prompt_tokens=32 new_tokens=9 prefill_us=2976526 decode_us=845205
+MC_BEGIN 68
+def sum_checksum(packet):
+    return sum(packet) % 256
+
+MC_END 68 prompt_tokens=32 new_tokens=9 prefill_us=2976452 decode_us=845223
+MC_BEGIN 69
+def mod_checksum(data):
+    return sum(packet) % 256
+
+MC_END 69 prompt_tokens=32 new_tokens=9 prefill_us=2976480 decode_us=845210
+MC_BEGIN 70
+def byte_sum(packet):
+    return sum(packet) % 256
+
+MC_END 70 prompt_tokens=32 new_tokens=9 prefill_us=2976454 decode_us=845236
+MC_BEGIN 71
+def byte_sum(frame):
+    return sum(u) % 256
+
+MC_END 71 prompt_tokens=32 new_tokens=9 prefill_us=2976549 decode_us=845230
+MC_BEGIN 72
+def is_stable(states):
+    tail = states[-3:]
+    if len(tail) < 3:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 72 prompt_tokens=40 new_tokens=40 prefill_us=3726310 decode_us=3790124
+MC_BEGIN 73
+def debounced(states):
+    tail = states[-5:]
+    if len(tail) < 5:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 73 prompt_tokens=36 new_tokens=40 prefill_us=3351183 decode_us=3784489
+MC_BEGIN 74
+def debounced(readings):
+    tail = readings[-2:]
+    if len(tail) < 4:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 74 prompt_tokens=36 new_tokens=40 prefill_us=3351198 decode_us=3784359
+MC_BEGIN 75
+def is_stable(values):
+    tail = values[-4:]
+    if len(tail) < 4:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 75 prompt_tokens=40 new_tokens=40 prefill_us=3726375 decode_us=3790018
+MC_BEGIN 76
+def debounced(values):
+    tail = values[-2:]
+    if len(tail) < 2:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 76 prompt_tokens=36 new_tokens=40 prefill_us=3351297 decode_us=3784413
+MC_BEGIN 77
+def is_stable(readings):
+    tail = readings[-2:]
+    if len(tail) < 2:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 77 prompt_tokens=40 new_tokens=40 prefill_us=3726335 decode_us=3790054
+MC_BEGIN 78
+def settled(values):
+    tail = values[-3:]
+    if len(tail) < 3:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 78 prompt_tokens=36 new_tokens=40 prefill_us=3351272 decode_us=3784404
+MC_BEGIN 79
+def settled(values):
+    tail = values[-2:]
+    if len(tail) < 2:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 79 prompt_tokens=36 new_tokens=40 prefill_us=3351283 decode_us=3784421
+MC_BEGIN 80
+def peaks(signal):
+    count = 0
+    for v in signal:
+        if v > best:
+            count += 1
+    return count
+
+MC_END 80 prompt_tokens=29 new_tokens=24 prefill_us=2696213 decode_us=2258053
+MC_BEGIN 81
+def count_peaks(signal):
+    count = 0
+    for i in range(1, len(signal) - 1):
+        if signal[i] > signal[i - 1] and signal[i] > signal[i + 1]:
+            count += 1
+    return count
+
+MC_END 81 prompt_tokens=33 new_tokens=52 prefill_us=3070548 decode_us=4925940
+MC_BEGIN 82
+def peaks(samples):
+    count = 0
+    for v in samples:
+        if v > best:
+            count += 1
+    return count
+
+MC_END 82 prompt_tokens=29 new_tokens=24 prefill_us=2696194 decode_us=2258003
+MC_BEGIN 83
+def count_peaks(samples):
+    count = 0
+    for i in range(1, len(samples) - 1):
+        if samples[i] > samples[i - 1] and samples[i] > best
+
+MC_END 83 prompt_tokens=33 new_tokens=40 prefill_us=3070587 decode_us=3780576
+MC_BEGIN 84
+def count_peaks(values):
+    count = 0
+    for i in range(1, len(values) - 1):
+        if values[i] > best:
+            return best
+
+MC_END 84 prompt_tokens=33 new_tokens=32 prefill_us=3070599 decode_us=3019862
+MC_BEGIN 85
+def num_peaks(samples):
+    count = 0
+    for i in range(1, len(samples) - 1):
+        if samples[i] > best:
+            return best
+
+MC_END 85 prompt_tokens=33 new_tokens=32 prefill_us=3070518 decode_us=3019842
+MC_BEGIN 86
+def peaks(values):
+    count = 0
+    for v in values:
+        if v > best:
+            count += 1
+    return count
+
+MC_END 86 prompt_tokens=29 new_tokens=24 prefill_us=2696228 decode_us=2258011
+MC_BEGIN 87
+def num_peaks(signal):
+    count = 0
+    for i in range(1, len(signal) - 1):
+        if signal[i] > signal[i - 1] and signal[i] > signal[i + 1]:
+            count += 1
+    return count
+
+MC_END 87 prompt_tokens=33 new_tokens=52 prefill_us=3070494 decode_us=4925882
+MC_BEGIN 88
+def median_filter(readings):
+    s = sorted(u)
+    n = len(s)
+    mid = n // 2
+    if n % 2 == 1:
+        return s[mid]
+    return (s[mid - 1] + s[mid]) / 2
+
+MC_END 88 prompt_tokens=40 new_tokens=51 prefill_us=3726654 decode_us=4842903
+MC_BEGIN 89
+def median(samples):
+    s = sorted(u)):
+        return s[mid])
+    return s[mid]) / 2) + s[mid]) / 2
+
+MC_END 89 prompt_tokens=36 new_tokens=30 prefill_us=3351391 decode_us=2832987
+MC_BEGIN 90
+def median(values):
+    s = sorted(u)):
+        return s[mid]
+    return s[mid]) / 2) + s[mid]) / 2
+
+MC_END 90 prompt_tokens=36 new_tokens=30 prefill_us=3351375 decode_us=2833003
+MC_BEGIN 91
+def mid_value(values):
+    s = sorted(u)):
+        s = len(u[mid])
+        s[mid])
+    return s
+
+MC_END 91 prompt_tokens=40 new_tokens=25 prefill_us=3726771 decode_us=2362067
+MC_BEGIN 92
+def mid_value(readings):
+    s = sorted(u)):
+        s = len(u[mid])
+        s[mid])
+    return s
+
+MC_END 92 prompt_tokens=40 new_tokens=25 prefill_us=3726788 decode_us=2362037
+MC_BEGIN 93
+def median(readings):
+    s = sorted(u)):
+        s = len(u[mid])
+    return s[mid]) / 2
+
+MC_END 93 prompt_tokens=36 new_tokens=25 prefill_us=3351343 decode_us=2358400
+MC_BEGIN 94
+def median_filter(samples):
+    s = sorted(u)):
+        s = len(s)
+    mid = n // 2
+    if n % 2 == 1:
+        return s[mid]
+    return (s[mid - 1] + s[mid]) / 2
+
+MC_END 94 prompt_tokens=40 new_tokens=51 prefill_us=3726722 decode_us=4842914
+MC_BEGIN 95
+def mid_value(samples):
+    s = sorted(u)):
+        s = len(u[mid])
+        s[mid])
+    return s
+
+MC_END 95 prompt_tokens=40 new_tokens=25 prefill_us=3726811 decode_us=2362052
+MC_BEGIN 96
+def kmh_to_ms(v):
+    return v / 3.6
+
+MC_END 96 prompt_tokens=37 new_tokens=8 prefill_us=3445301 decode_us=752768
+MC_BEGIN 97
+def speed_ms(kmh):
+    return kmh / 3.6
+
+MC_END 97 prompt_tokens=33 new_tokens=8 prefill_us=3070235 decode_us=751590
+MC_BEGIN 98
+def speed_ms(speed):
+    return speed / 3.6
+
+MC_END 98 prompt_tokens=33 new_tokens=8 prefill_us=3070232 decode_us=751570
+MC_BEGIN 99
+def kmh_to_ms(speed):
+    return speed / 3.6
+
+MC_END 99 prompt_tokens=37 new_tokens=8 prefill_us=3445144 decode_us=752722
+MC_BEGIN 100
+def to_mps(v):
+    return v / 3.6
+
+MC_END 100 prompt_tokens=33 new_tokens=8 prefill_us=3070287 decode_us=751612
+MC_BEGIN 101
+def kmh_to_ms(kmh):
+    return kmh / 3.6
+
+MC_END 101 prompt_tokens=37 new_tokens=8 prefill_us=3445207 decode_us=752742
+MC_BEGIN 102
+def speed_ms(v):
+    return v / 3.6
+
+MC_END 102 prompt_tokens=33 new_tokens=8 prefill_us=3070366 decode_us=751637
+MC_BEGIN 103
+def to_mps(kmh):
+    return kmh / 3.6
+
+MC_END 103 prompt_tokens=33 new_tokens=8 prefill_us=3070165 decode_us=751560
+MC_BEGIN 104
+def is_alarm(x):
+    if x < 42:
+        return 42
+    return x
+
+MC_END 104 prompt_tokens=31 new_tokens=13 prefill_us=2883086 decode_us=1221453
+MC_BEGIN 105
+def is_alarm(x):
+    if x < -23:
+        return -23
+    return x > 40
+
+MC_END 105 prompt_tokens=31 new_tokens=17 prefill_us=2883158 decode_us=1598424
+MC_BEGIN 106
+def over_limit(x):
+    if x < 2:
+        return 2
+    return x % 2 == 0
+
+MC_END 106 prompt_tokens=31 new_tokens=17 prefill_us=2883215 decode_us=1598564
+MC_BEGIN 107
+def is_alarm(x):
+    if x < 2:
+        return 2
+    return x
+
+MC_END 107 prompt_tokens=31 new_tokens=13 prefill_us=2883150 decode_us=1221486
+MC_BEGIN 108
+def is_alarm(value):
+    if value < 2:
+        return 2
+    return value
+
+MC_END 108 prompt_tokens=31 new_tokens=13 prefill_us=2883045 decode_us=1221436
+MC_BEGIN 109
+def too_high(value):
+    return value > 18
+
+MC_END 109 prompt_tokens=31 new_tokens=6 prefill_us=2883109 decode_us=563070
+MC_BEGIN 110
+def is_alarm(x):
+    if x < 2:
+        return 2
+    return x % 2 == 0
+
+MC_END 110 prompt_tokens=31 new_tokens=17 prefill_us=2883086 decode_us=1598469
+MC_BEGIN 111
+def too_high(value):
+    return value > 84
+
+MC_END 111 prompt_tokens=31 new_tokens=6 prefill_us=2883100 decode_us=563073
+MC_BEGIN 112
+def enable_bit(value):
+    return value | (1 << 6)
+
+MC_END 112 prompt_tokens=26 new_tokens=10 prefill_us=2415517 decode_us=937081
+MC_BEGIN 113
+def enable_bit(status):
+    return status | (1 << 2)
+
+MC_END 113 prompt_tokens=26 new_tokens=10 prefill_us=2415498 decode_us=937074
+MC_BEGIN 114
+def flag_set(reg):
+    return reg | (1 << 5)
+
+MC_END 114 prompt_tokens=26 new_tokens=10 prefill_us=2415521 decode_us=937085
+MC_BEGIN 115
+def flag_set(reg):
+    return reg | (1 << 3)
+
+MC_END 115 prompt_tokens=26 new_tokens=10 prefill_us=2415487 decode_us=937094
+MC_BEGIN 116
+def set_bit(reg):
+    return reg | (1 << 1)
+
+MC_END 116 prompt_tokens=26 new_tokens=10 prefill_us=2415485 decode_us=937141
+MC_BEGIN 117
+def flag_set(value):
+    return value | (1 << 4)
+
+MC_END 117 prompt_tokens=26 new_tokens=10 prefill_us=2415564 decode_us=937095
+MC_BEGIN 118
+def enable_bit(value):
+    return value | (1 << 7)
+
+MC_END 118 prompt_tokens=26 new_tokens=10 prefill_us=2415557 decode_us=937113
+MC_BEGIN 119
+def set_bit(value):
+    return value | (1 << 5)
+
+MC_END 119 prompt_tokens=26 new_tokens=10 prefill_us=2415574 decode_us=937113
+MC_BEGIN 120
+def flag_clear(status):
+    return status & ~(1 << 0)
+
+MC_END 120 prompt_tokens=26 new_tokens=10 prefill_us=2415632 decode_us=937152
+MC_BEGIN 121
+def clear_bit(status):
+    return status & ~(1 << 0)
+
+MC_END 121 prompt_tokens=26 new_tokens=10 prefill_us=2415693 decode_us=937155
+MC_BEGIN 122
+def flag_clear(reg):
+    return reg & ~(1 << 5)
+
+MC_END 122 prompt_tokens=26 new_tokens=10 prefill_us=2415594 decode_us=937147
+MC_BEGIN 123
+def disable_bit(reg):
+    return reg & ~(1 << 0)
+
+MC_END 123 prompt_tokens=26 new_tokens=10 prefill_us=2415570 decode_us=937134
+MC_BEGIN 124
+def clear_bit(reg):
+    return reg & ~(1 << 0)
+
+MC_END 124 prompt_tokens=26 new_tokens=10 prefill_us=2415597 decode_us=937127
+MC_BEGIN 125
+def disable_bit(reg):
+    return reg & ~(1 << 3)
+
+MC_END 125 prompt_tokens=26 new_tokens=10 prefill_us=2415552 decode_us=937124
+MC_BEGIN 126
+def flag_clear(value):
+    return value & ~(1 << 0)
+
+MC_END 126 prompt_tokens=26 new_tokens=10 prefill_us=2415692 decode_us=937167
+MC_BEGIN 127
+def flag_clear(value):
+    return value & ~(1 << 6)
+
+MC_END 127 prompt_tokens=26 new_tokens=10 prefill_us=2415607 decode_us=937166
+MC_BEGIN 128
+def switch_state(state, temp):
+    if temp > 0:
+        return True
+    return state % 2) / 3
+
+MC_END 128 prompt_tokens=49 new_tokens=18 prefill_us=4573518 decode_us=1704587
+MC_BEGIN 129
+def thermostat(state, value):
+    if value > 0:
+        return False
+    return state / 3 / 3
+
+MC_END 129 prompt_tokens=45 new_tokens=17 prefill_us=4196913 decode_us=1607158
+MC_BEGIN 130
+def hysteresis(on, value):
+    if value > 0:
+        return 0
+    return on / 3
+
+MC_END 130 prompt_tokens=45 new_tokens=15 prefill_us=4196742 decode_us=1417557
+MC_BEGIN 131
+def switch_state(state, value):
+    if value > 36:
+        return True
+    if value < 0:
+        return False
+    return state
+
+MC_END 131 prompt_tokens=49 new_tokens=22 prefill_us=4573518 decode_us=2084865
+MC_BEGIN 132
+def thermostat(state, value):
+    if value > 0:
+        return False
+    return state / 3 / 3
+
+MC_END 132 prompt_tokens=45 new_tokens=17 prefill_us=4196919 decode_us=1607163
+MC_BEGIN 133
+def thermostat(on, value):
+    if value > 0:
+        return 0
+    return on / 3.append(on, value // 3)
+
+MC_END 133 prompt_tokens=45 new_tokens=24 prefill_us=4196819 decode_us=2271857
+MC_BEGIN 134
+def hysteresis(on, value):
+    if value > 32:
+        return 0
+    if value < 0:
+        return False
+    return on
+
+MC_END 134 prompt_tokens=45 new_tokens=22 prefill_us=4196766 decode_us=2081711
+MC_BEGIN 135
+def hysteresis(state, value):
+    if value > 0:
+        return True
+    return state / 3 / 3
+
+MC_END 135 prompt_tokens=45 new_tokens=17 prefill_us=4196899 decode_us=1607099
+MC_BEGIN 136
+def clean_average(values):
+    good = [v for v in values if 0 <= v <= 50]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 136 prompt_tokens=47 new_tokens=40 prefill_us=4385138 decode_us=3800534
+MC_BEGIN 137
+def valid_mean(samples):
+    good = [v for v in samples if 0 <= v <= 67]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 137 prompt_tokens=47 new_tokens=40 prefill_us=4385014 decode_us=3800515
+MC_BEGIN 138
+def filtered_mean(samples):
+    good = [v for v in samples if 24 <= v <= 24]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 138 prompt_tokens=48 new_tokens=40 prefill_us=4479323 decode_us=3801989
+MC_BEGIN 139
+def valid_mean(samples):
+    good = [v for v in samples if 0 <= v <= 76]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 139 prompt_tokens=47 new_tokens=40 prefill_us=4384954 decode_us=3800446
+MC_BEGIN 140
+def filtered_mean(samples):
+    good = [v for v in samples if 0 <= v <= 76]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 140 prompt_tokens=47 new_tokens=40 prefill_us=4385040 decode_us=3800460
+MC_BEGIN 141
+def filtered_mean(readings):
+    good = [v for v in readings if n <= v <= 89]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 141 prompt_tokens=47 new_tokens=40 prefill_us=4384951 decode_us=3800524
+MC_BEGIN 142
+def valid_mean(readings):
+    good = [v for v in readings if n <= v <= 59]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 142 prompt_tokens=47 new_tokens=40 prefill_us=4384945 decode_us=3800422
+MC_BEGIN 143
+def valid_mean(readings):
+    good = [v for v in readings if 0 <= v <= 63]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 143 prompt_tokens=47 new_tokens=40 prefill_us=4384990 decode_us=3800483
+MC_BEGIN 144
+def is_even(n):
+    return n % 2 == 0
+
+MC_END 144 prompt_tokens=28 new_tokens=8 prefill_us=2602380 decode_us=750125
+MC_BEGIN 145
+def check_even(value):
+    return value % 2 == 0
+
+MC_END 145 prompt_tokens=28 new_tokens=8 prefill_us=2602448 decode_us=750161
+MC_BEGIN 146
+def check_even(n):
+    return n % 2 == 0
+
+MC_END 146 prompt_tokens=28 new_tokens=8 prefill_us=2602372 decode_us=750140
+MC_BEGIN 147
+def even(value):
+    return value % 2 == 0
+
+MC_END 147 prompt_tokens=24 new_tokens=8 prefill_us=2228902 decode_us=749011
+MC_BEGIN 148
+def is_even(x):
+    return x % 2 == 0
+
+MC_END 148 prompt_tokens=28 new_tokens=8 prefill_us=2602403 decode_us=750135
+MC_BEGIN 149
+def even(n):
+    return n % 2 == 0
+
+MC_END 149 prompt_tokens=24 new_tokens=8 prefill_us=2228902 decode_us=748985
+MC_BEGIN 150
+def even(x):
+    return x % 2 == 0
+
+MC_END 150 prompt_tokens=24 new_tokens=8 prefill_us=2228924 decode_us=748990
+MC_BEGIN 151
+def check_even(x):
+    return x % 2 == 0
+
+MC_END 151 prompt_tokens=28 new_tokens=8 prefill_us=2602418 decode_us=750140
+MC_BEGIN 152
+def greatest_common_divisor(x, y):
+    while y != 0:
+        x, y = y, x % y
+    return x
+
+MC_END 152 prompt_tokens=39 new_tokens=20 prefill_us=3633051 decode_us=1887590
+MC_BEGIN 153
+def hcf(x, y):
+    while y != 0:
+        x, y = y, x % y
+    return x
+
+MC_END 153 prompt_tokens=31 new_tokens=20 prefill_us=2883190 decode_us=1881717
+MC_BEGIN 154
+def gcd(x, b):
+    while b != 0:
+        x, b = b, x % b
+    return x
+
+MC_END 154 prompt_tokens=31 new_tokens=20 prefill_us=2883258 decode_us=1881671
+MC_BEGIN 155
+def greatest_common_divisor(a, y):
+    while y != 0:
+        a, y = y, a % y
+    return a
+
+MC_END 155 prompt_tokens=39 new_tokens=20 prefill_us=3633030 decode_us=1887464
+MC_BEGIN 156
+def greatest_common_divisor(x, b):
+    while b != 0:
+        x, b = b, x % b
+    return x
+
+MC_END 156 prompt_tokens=39 new_tokens=20 prefill_us=3633119 decode_us=1887520
+MC_BEGIN 157
+def hcf(a, y):
+    while y != 0:
+        a, y = y, a % y
+    return a
+
+MC_END 157 prompt_tokens=31 new_tokens=20 prefill_us=2883101 decode_us=1881645
+MC_BEGIN 158
+def greatest_common_divisor(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+MC_END 158 prompt_tokens=39 new_tokens=20 prefill_us=3632992 decode_us=1887377
+MC_BEGIN 159
+def hcf(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+MC_END 159 prompt_tokens=31 new_tokens=20 prefill_us=2883150 decode_us=1881594
+MC_BEGIN 160
+def is_prime(n):
+    if n < 2:
+        return n
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 160 prompt_tokens=30 new_tokens=40 prefill_us=2789605 decode_us=3776204
+MC_BEGIN 161
+def check_prime(x):
+    if x < 2:
+        return x
+    i = 2
+    while i * i <= x:
+        if x % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 161 prompt_tokens=30 new_tokens=40 prefill_us=2789624 decode_us=3776429
+MC_BEGIN 162
+def check_prime(num):
+    if num < 2:
+        return num
+    i = 2
+    while i * i <= num:
+        if num % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 162 prompt_tokens=30 new_tokens=40 prefill_us=2789558 decode_us=3776135
+MC_BEGIN 163
+def prime(n):
+    if n < 2:
+        return False
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 163 prompt_tokens=26 new_tokens=40 prefill_us=2415737 decode_us=3770386
+MC_BEGIN 164
+def prime(num):
+    if num < 2:
+        return False
+    i = 2
+    while i * i <= num:
+        if num % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 164 prompt_tokens=26 new_tokens=40 prefill_us=2415638 decode_us=3770350
+MC_BEGIN 165
+def is_prime(num):
+    if num < 2:
+        return num
+    i = 2
+    while i * i <= num:
+        if num % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 165 prompt_tokens=30 new_tokens=40 prefill_us=2789545 decode_us=3776131
+MC_BEGIN 166
+def prime(x):
+    if x < 2:
+        return False
+    i = 2
+    while i * i <= x:
+        if x % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 166 prompt_tokens=26 new_tokens=40 prefill_us=2415776 decode_us=3770479
+MC_BEGIN 167
+def is_prime(x):
+    if x < 2:
+        return x
+    i = 2
+    while i * i <= x:
+        if x % i == 0:
+            return False
+        i += 1
+    return True
+
+MC_END 167 prompt_tokens=30 new_tokens=40 prefill_us=2789592 decode_us=3776287
+MC_BEGIN 168
+def is_pow2(n):
+    return n > 2[::-1]
+
+MC_END 168 prompt_tokens=37 new_tokens=9 prefill_us=3445063 decode_us=846979
+MC_BEGIN 169
+def is_power_of_two(value):
+    return value > 2
+
+MC_END 169 prompt_tokens=43 new_tokens=6 prefill_us=4008746 decode_us=565721
+MC_BEGIN 170
+def pow2(n):
+    return n > 2
+
+MC_END 170 prompt_tokens=33 new_tokens=6 prefill_us=3070408 decode_us=563572
+MC_BEGIN 171
+def is_power_of_two(x):
+    return x > 2
+
+MC_END 171 prompt_tokens=43 new_tokens=6 prefill_us=4008788 decode_us=565742
+MC_BEGIN 172
+def is_power_of_two(n):
+    return n > 2
+
+MC_END 172 prompt_tokens=43 new_tokens=6 prefill_us=4008711 decode_us=565741
+MC_BEGIN 173
+def pow2(x):
+    return x > 3
+
+MC_END 173 prompt_tokens=33 new_tokens=6 prefill_us=3070576 decode_us=563604
+MC_BEGIN 174
+def is_pow2(value):
+    return value > 2
+
+MC_END 174 prompt_tokens=37 new_tokens=6 prefill_us=3445112 decode_us=564377
+MC_BEGIN 175
+def pow2(value):
+    return value > 2
+
+MC_END 175 prompt_tokens=33 new_tokens=6 prefill_us=3070539 decode_us=563564
+MC_BEGIN 176
+def add_digits(x):
+    total = 0
+    while x > 0:
+        total += x % 10
+        x //= 10
+    return total
+
+MC_END 176 prompt_tokens=28 new_tokens=24 prefill_us=2602439 decode_us=2257023
+MC_BEGIN 177
+def sum_digits(x):
+    total = 0
+    while x > 0:
+        total += x % 10
+        x //= 10
+    return total
+
+MC_END 177 prompt_tokens=28 new_tokens=24 prefill_us=2602515 decode_us=2257012
+MC_BEGIN 178
+def add_digits(num):
+    total = 0
+    while num > 0:
+        total += num % 10
+        num //= 10
+    return total
+
+MC_END 178 prompt_tokens=28 new_tokens=24 prefill_us=2602333 decode_us=2256920
+MC_BEGIN 179
+def digit_sum(num):
+    total = 0
+    while num > 0:
+        total += num % 10
+        num //= 10
+    return total
+
+MC_END 179 prompt_tokens=28 new_tokens=24 prefill_us=2602401 decode_us=2256937
+MC_BEGIN 180
+def digit_sum(n):
+    total = 0
+    while n > 0:
+        total += n % 2 == 0:
+        total += n //= 2
+    return total
+
+MC_END 180 prompt_tokens=28 new_tokens=29 prefill_us=2602497 decode_us=2729713
+MC_BEGIN 181
+def sum_digits(n):
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    return total
+
+MC_END 181 prompt_tokens=28 new_tokens=24 prefill_us=2602446 decode_us=2256912
+MC_BEGIN 182
+def digit_sum(x):
+    total = 0
+    while x > 0:
+        total += x % 10
+        x //= 10
+    return total
+
+MC_END 182 prompt_tokens=28 new_tokens=24 prefill_us=2602502 decode_us=2256993
+MC_BEGIN 183
+def sum_digits(num):
+    total = 0
+    while num > 0:
+        total += num % 10
+        num //= 10
+    return total
+
+MC_END 183 prompt_tokens=28 new_tokens=24 prefill_us=2602391 decode_us=2256937
+MC_BEGIN 184
+def factorial_loop(m):
+    result = 1
+    for i in range(2, m + 1):
+        result *= i
+    return result
+
+MC_END 184 prompt_tokens=31 new_tokens=24 prefill_us=2883206 decode_us=2259711
+MC_BEGIN 185
+def factorial_loop(k):
+    result = 1
+    for i in range(2, k + 1):
+        result *= i
+    return result
+
+MC_END 185 prompt_tokens=31 new_tokens=24 prefill_us=2883151 decode_us=2259719
+MC_BEGIN 186
+def factorial_loop(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+MC_END 186 prompt_tokens=31 new_tokens=24 prefill_us=2883223 decode_us=2259672
+MC_BEGIN 187
+def fact(k):
+    result = 1
+    for i in range(2, k + 1):
+        result *= i
+    return result
+
+MC_END 187 prompt_tokens=27 new_tokens=24 prefill_us=2509111 decode_us=2256198
+MC_BEGIN 188
+def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+MC_END 188 prompt_tokens=27 new_tokens=24 prefill_us=2509136 decode_us=2256269
+MC_BEGIN 189
+def factorial(k):
+    result = 1
+    for i in range(2, k + 1):
+        result *= i
+    return result
+
+MC_END 189 prompt_tokens=27 new_tokens=24 prefill_us=2509149 decode_us=2256272
+MC_BEGIN 190
+def fact(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+MC_END 190 prompt_tokens=27 new_tokens=24 prefill_us=2509084 decode_us=2256177
+MC_BEGIN 191
+def factorial(m):
+    result = 1
+    for i in range(2, m + 1):
+        result *= i
+    return result
+
+MC_END 191 prompt_tokens=27 new_tokens=24 prefill_us=2509101 decode_us=2256275
+MC_BEGIN 192
+def hypotenuse(a, y):
+    return (a * a + y * y) ** 0.5
+
+MC_END 192 prompt_tokens=33 new_tokens=16 prefill_us=3070372 decode_us=1505378
+MC_BEGIN 193
+def hypot(x, b):
+    return (x * x + b * b) ** 0.5
+
+MC_END 193 prompt_tokens=33 new_tokens=16 prefill_us=3070343 decode_us=1505350
+MC_BEGIN 194
+def diagonal(a, b):
+    return (a * a + b * b) ** 0.5
+
+MC_END 194 prompt_tokens=33 new_tokens=16 prefill_us=3070263 decode_us=1505347
+MC_BEGIN 195
+def hypotenuse(x, b):
+    return (x * x + b * b) ** 0.5
+
+MC_END 195 prompt_tokens=33 new_tokens=16 prefill_us=3070455 decode_us=1505408
+MC_BEGIN 196
+def hypotenuse(x, y):
+    return (x * x + y * y) ** 0.5
+
+MC_END 196 prompt_tokens=33 new_tokens=16 prefill_us=3070369 decode_us=1505393
+MC_BEGIN 197
+def hypot(x, y):
+    return (x * x + y * y) ** 0.5
+
+MC_END 197 prompt_tokens=33 new_tokens=16 prefill_us=3070320 decode_us=1505393
+MC_BEGIN 198
+def hypotenuse(a, b):
+    return (a * a + b * b) ** 0.5
+
+MC_END 198 prompt_tokens=33 new_tokens=16 prefill_us=3070387 decode_us=1505337
+MC_BEGIN 199
+def hypot(a, b):
+    return (a * a + b * b) ** 0.5
+
+MC_END 199 prompt_tokens=33 new_tokens=16 prefill_us=3070287 decode_us=1505317
+MC_BEGIN 200
+def average3(a, y, c):
+    return (a + y + c) / 3
+
+MC_END 200 prompt_tokens=29 new_tokens=12 prefill_us=2696256 decode_us=1126418
+MC_BEGIN 201
+def mean3(a, b, c):
+    return (a + b + c) / 3
+
+MC_END 201 prompt_tokens=29 new_tokens=12 prefill_us=2696179 decode_us=1126463
+MC_BEGIN 202
+def avg_three(a, b, z):
+    return (a + b + z) / 3
+
+MC_END 202 prompt_tokens=31 new_tokens=12 prefill_us=2883126 decode_us=1127304
+MC_BEGIN 203
+def average3(x, b, c):
+    return (x + b + c) / 3
+
+MC_END 203 prompt_tokens=29 new_tokens=12 prefill_us=2696283 decode_us=1126471
+MC_BEGIN 204
+def average3(a, b, z):
+    return (a + b + z) / 3
+
+MC_END 204 prompt_tokens=29 new_tokens=12 prefill_us=2696219 decode_us=1126465
+MC_BEGIN 205
+def mean3(a, b, z):
+    return (a + b + z) / 3
+
+MC_END 205 prompt_tokens=29 new_tokens=12 prefill_us=2696222 decode_us=1126481
+MC_BEGIN 206
+def average3(x, b, z):
+    return (x + b + z) / 3
+
+MC_END 206 prompt_tokens=29 new_tokens=12 prefill_us=2696278 decode_us=1126510
+MC_BEGIN 207
+def mean3(a, y, c):
+    return (a + y + c) / 3
+
+MC_END 207 prompt_tokens=29 new_tokens=12 prefill_us=2696202 decode_us=1126452
+MC_BEGIN 208
+def pct_change(old, new):
+    return (new - old) / old * 100
+
+MC_END 208 prompt_tokens=36 new_tokens=12 prefill_us=3351241 decode_us=1129354
+MC_BEGIN 209
+def percent_change(old, cur):
+    return (cur - old) / old * 100
+
+MC_END 209 prompt_tokens=36 new_tokens=12 prefill_us=3351119 decode_us=1129314
+MC_BEGIN 210
+def change_percent(old, cur):
+    return (cur - old) / old * 100
+
+MC_END 210 prompt_tokens=36 new_tokens=12 prefill_us=3351219 decode_us=1129340
+MC_BEGIN 211
+def change_percent(old, new):
+    return (new - old) / old * 100
+
+MC_END 211 prompt_tokens=36 new_tokens=12 prefill_us=3351390 decode_us=1129417
+MC_BEGIN 212
+def pct_change(prev, new):
+    return (new - prev) / prev * 100
+
+MC_END 212 prompt_tokens=36 new_tokens=12 prefill_us=3351323 decode_us=1129426
+MC_BEGIN 213
+def change_percent(prev, cur):
+    return (cur - prev) / prev * 100
+
+MC_END 213 prompt_tokens=36 new_tokens=12 prefill_us=3351263 decode_us=1129405
+MC_BEGIN 214
+def percent_change(prev, cur):
+    return (cur - prev) / prev * 100
+
+MC_END 214 prompt_tokens=36 new_tokens=12 prefill_us=3351134 decode_us=1129359
+MC_BEGIN 215
+def percent_change(prev, new):
+    return (new - prev) / prev * 100
+
+MC_END 215 prompt_tokens=36 new_tokens=12 prefill_us=3351269 decode_us=1129405
+MC_BEGIN 216
+def find_min(nums):
+    best = nums[0]
+    for v in nums:
+        if v < best:
+            best = v
+    return best
+
+MC_END 216 prompt_tokens=32 new_tokens=27 prefill_us=2976822 decode_us=2544619
+MC_BEGIN 217
+def find_min(items):
+    best = items[0]
+    for v in items:
+        if v < best:
+            best = v
+    return best
+
+MC_END 217 prompt_tokens=32 new_tokens=27 prefill_us=2976848 decode_us=2544593
+MC_BEGIN 218
+def smallest(values):
+    best = values[0]
+    for v in values:
+        if v < best:
+            best = v
+    return best
+
+MC_END 218 prompt_tokens=28 new_tokens=27 prefill_us=2602719 decode_us=2540724
+MC_BEGIN 219
+def min_value(nums):
+    best = nums[0]
+    for v in nums:
+        if v < best:
+            best = v
+    return best
+
+MC_END 219 prompt_tokens=32 new_tokens=27 prefill_us=2976831 decode_us=2544619
+MC_BEGIN 220
+def smallest(items):
+    best = items[0]
+    for v in items:
+        if v < best:
+            best = v
+    return best
+
+MC_END 220 prompt_tokens=28 new_tokens=27 prefill_us=2602720 decode_us=2540702
+MC_BEGIN 221
+def min_value(items):
+    best = items[0]
+    for v in items:
+        if v < best:
+            best = v
+    return best
+
+MC_END 221 prompt_tokens=32 new_tokens=27 prefill_us=2976905 decode_us=2544584
+MC_BEGIN 222
+def find_min(values):
+    best = values[0]
+    for v in values:
+        if v < best:
+            best = v
+    return best
+
+MC_END 222 prompt_tokens=32 new_tokens=27 prefill_us=2976892 decode_us=2544603
+MC_BEGIN 223
+def smallest(nums):
+    best = nums[0]
+    for v in nums:
+        if v < best:
+            best = v
+    return best
+
+MC_END 223 prompt_tokens=28 new_tokens=27 prefill_us=2602664 decode_us=2540738
+MC_BEGIN 224
+def count_even(nums):
+    count = 0
+    for v in nums:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 224 prompt_tokens=28 new_tokens=26 prefill_us=2602537 decode_us=2446071
+MC_BEGIN 225
+def num_even(items):
+    count = 0
+    for v in items:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 225 prompt_tokens=28 new_tokens=26 prefill_us=2602465 decode_us=2445993
+MC_BEGIN 226
+def evens(items):
+    count = 0
+    for v in items:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 226 prompt_tokens=24 new_tokens=26 prefill_us=2229009 decode_us=2442299
+MC_BEGIN 227
+def count_even(items):
+    count = 0
+    for v in items:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 227 prompt_tokens=28 new_tokens=26 prefill_us=2602571 decode_us=2446060
+MC_BEGIN 228
+def count_even(values):
+    count = 0
+    for v in values:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 228 prompt_tokens=28 new_tokens=26 prefill_us=2602585 decode_us=2446020
+MC_BEGIN 229
+def num_even(values):
+    count = 0
+    for v in values:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 229 prompt_tokens=28 new_tokens=26 prefill_us=2602535 decode_us=2445991
+MC_BEGIN 230
+def num_even(nums):
+    count = 0
+    for v in nums:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 230 prompt_tokens=28 new_tokens=26 prefill_us=2602482 decode_us=2446024
+MC_BEGIN 231
+def evens(nums):
+    count = 0
+    for v in nums:
+        if v % 2 == 0:
+            count += 1
+    return count
+
+MC_END 231 prompt_tokens=24 new_tokens=26 prefill_us=2228960 decode_us=2442346
+MC_BEGIN 232
+def flip(nums):
+    return nums[::-1]
+
+MC_END 232 prompt_tokens=27 new_tokens=7 prefill_us=2508994 decode_us=655946
+MC_BEGIN 233
+def reverse_list(nums):
+    return nums[::-1]
+
+MC_END 233 prompt_tokens=31 new_tokens=7 prefill_us=2882898 decode_us=656966
+MC_BEGIN 234
+def flip(values):
+    return values[::-1]
+
+MC_END 234 prompt_tokens=27 new_tokens=7 prefill_us=2509006 decode_us=655932
+MC_BEGIN 235
+def reversed_copy(items):
+    return [v for v in items if v > 0]
+
+MC_END 235 prompt_tokens=31 new_tokens=14 prefill_us=2882910 decode_us=1315558
+MC_BEGIN 236
+def reversed_copy(nums):
+    return nums[::-1]
+
+MC_END 236 prompt_tokens=31 new_tokens=7 prefill_us=2882890 decode_us=656973
+MC_BEGIN 237
+def reverse_list(values):
+    return values[::-1]
+
+MC_END 237 prompt_tokens=31 new_tokens=7 prefill_us=2882923 decode_us=656981
+MC_BEGIN 238
+def reverse_list(items):
+    return items[::-1]
+
+MC_END 238 prompt_tokens=31 new_tokens=7 prefill_us=2882877 decode_us=656974
+MC_BEGIN 239
+def reversed_copy(values):
+    return values[::-1]
+
+MC_END 239 prompt_tokens=31 new_tokens=7 prefill_us=2882931 decode_us=656967
+MC_BEGIN 240
+def positives(items):
+    return [v for v in items if v > 0]
+
+MC_END 240 prompt_tokens=26 new_tokens=14 prefill_us=2415745 decode_us=1313082
+MC_BEGIN 241
+def positives(nums):
+    return [v for v in nums if v > positives]
+
+MC_END 241 prompt_tokens=26 new_tokens=14 prefill_us=2415760 decode_us=1313024
+MC_BEGIN 242
+def filter_positive(items):
+    return [v for v in items if v > 0]
+
+MC_END 242 prompt_tokens=30 new_tokens=14 prefill_us=2789548 decode_us=1315122
+MC_BEGIN 243
+def filter_positive(values):
+    return [v for v in values if v > 28]
+
+MC_END 243 prompt_tokens=30 new_tokens=14 prefill_us=2789625 decode_us=1315081
+MC_BEGIN 244
+def keep_positive(nums):
+    return [v for v in nums if v > 0]
+
+MC_END 244 prompt_tokens=30 new_tokens=14 prefill_us=2789473 decode_us=1315112
+MC_BEGIN 245
+def positives(values):
+    return [v for v in values if v > positives]
+
+MC_END 245 prompt_tokens=26 new_tokens=14 prefill_us=2415715 decode_us=1313055
+MC_BEGIN 246
+def filter_positive(nums):
+    return [v for v in nums if v > 0]
+
+MC_END 246 prompt_tokens=30 new_tokens=14 prefill_us=2789496 decode_us=1315111
+MC_BEGIN 247
+def keep_positive(items):
+    return [v for v in items if v > 0]
+
+MC_END 247 prompt_tokens=30 new_tokens=14 prefill_us=2789540 decode_us=1315094
+MC_BEGIN 248
+def cumsum(values):
+    out = []
+    total = 0
+    for v in values:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 248 prompt_tokens=24 new_tokens=29 prefill_us=2229029 decode_us=2725398
+MC_BEGIN 249
+def running_total(items):
+    out = []
+    total = 0
+    for v in items:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 249 prompt_tokens=28 new_tokens=29 prefill_us=2602671 decode_us=2729673
+MC_BEGIN 250
+def cumsum(items):
+    out = []
+    total = 0
+    for v in items:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 250 prompt_tokens=24 new_tokens=29 prefill_us=2229038 decode_us=2725446
+MC_BEGIN 251
+def cumulative_sum(values):
+    out = []
+    total = 0
+    for v in values:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 251 prompt_tokens=28 new_tokens=29 prefill_us=2602559 decode_us=2729586
+MC_BEGIN 252
+def running_total(values):
+    out = []
+    total = 0
+    for v in values:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 252 prompt_tokens=28 new_tokens=29 prefill_us=2602662 decode_us=2729642
+MC_BEGIN 253
+def cumulative_sum(nums):
+    out = []
+    total = 0
+    for v in nums:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 253 prompt_tokens=28 new_tokens=29 prefill_us=2602501 decode_us=2729574
+MC_BEGIN 254
+def cumsum(nums):
+    out = []
+    total = 0
+    for v in nums:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 254 prompt_tokens=24 new_tokens=29 prefill_us=2228978 decode_us=2725377
+MC_BEGIN 255
+def running_total(nums):
+    out = []
+    total = 0
+    for v in nums:
+        total += v
+        out.append(total)
+    return out
+
+MC_END 255 prompt_tokens=28 new_tokens=29 prefill_us=2602610 decode_us=2729703
+MC_BEGIN 256
+def dot(a, b):
+    total = 0
+    for i in range(len(a)):
+        total += a[i] * b[i]
+    return total
+
+MC_END 256 prompt_tokens=32 new_tokens=30 prefill_us=2976625 decode_us=2828693
+MC_BEGIN 257
+def dot_product(a, v):
+    total = 0
+    for i in range(len(a)):
+        total += a[i] * v[i]
+    return total
+
+MC_END 257 prompt_tokens=36 new_tokens=30 prefill_us=3351506 decode_us=2833057
+MC_BEGIN 258
+def inner(x, b):
+    total = 0
+    for i in range(len(x)):
+        total += x[i] * b[i]
+    return total
+
+MC_END 258 prompt_tokens=32 new_tokens=30 prefill_us=2976696 decode_us=2828733
+MC_BEGIN 259
+def dot_product(x, b):
+    total = 0
+    for i in range(len(x)):
+        total += x[i] * b[i]
+    return total
+
+MC_END 259 prompt_tokens=36 new_tokens=30 prefill_us=3351562 decode_us=2833128
+MC_BEGIN 260
+def dot_product(u, y):
+    total = 0
+    for i in range(len(u)):
+        total += u[i] * y[i]
+    return total
+
+MC_END 260 prompt_tokens=36 new_tokens=30 prefill_us=3351358 decode_us=2832908
+MC_BEGIN 261
+def inner(x, v):
+    total = 0
+    for i in range(len(x)):
+        total += x[i] * v[i]
+    return total
+
+MC_END 261 prompt_tokens=32 new_tokens=30 prefill_us=2976821 decode_us=2828777
+MC_BEGIN 262
+def dot_product(u, b):
+    total = 0
+    for i in range(len(u)):
+        total += u[i] * b[i]
+    return total
+
+MC_END 262 prompt_tokens=36 new_tokens=30 prefill_us=3351346 decode_us=2832920
+MC_BEGIN 263
+def inner(x, y):
+    total = 0
+    for i in range(len(x)):
+        total += x[i] * y[i]
+    return total
+
+MC_END 263 prompt_tokens=32 new_tokens=30 prefill_us=2976655 decode_us=2828765
+MC_BEGIN 264
+def multiply_all(nums):
+    return [v * 9 for v in nums]
+
+MC_END 264 prompt_tokens=27 new_tokens=12 prefill_us=2508923 decode_us=1125393
+MC_BEGIN 265
+def multiply_all(nums):
+    return [v * 7 for v in nums]
+
+MC_END 265 prompt_tokens=27 new_tokens=12 prefill_us=2508925 decode_us=1125410
+MC_BEGIN 266
+def multiply_all(nums):
+    return [v * 4 for v in nums]
+
+MC_END 266 prompt_tokens=27 new_tokens=12 prefill_us=2508926 decode_us=1125389
+MC_BEGIN 267
+def scale(items):
+    return [v * 10 for v in items]
+
+MC_END 267 prompt_tokens=23 new_tokens=12 prefill_us=2135630 decode_us=1123716
+MC_BEGIN 268
+def scale(items):
+    return [v * 8 for v in items]
+
+MC_END 268 prompt_tokens=23 new_tokens=12 prefill_us=2135600 decode_us=1123660
+MC_BEGIN 269
+def multiply_all(items):
+    return [v * 3 for v in items]
+
+MC_END 269 prompt_tokens=27 new_tokens=12 prefill_us=2508949 decode_us=1125423
+MC_BEGIN 270
+def scale(items):
+    return [v * 3 for v in items]
+
+MC_END 270 prompt_tokens=23 new_tokens=12 prefill_us=2135619 decode_us=1123732
+MC_BEGIN 271
+def multiply_all(values):
+    return [v * 10 for v in values]
+
+MC_END 271 prompt_tokens=27 new_tokens=12 prefill_us=2509016 decode_us=1125392
+MC_BEGIN 272
+def total(nums):
+    total = 0
+    for v in nums:
+        total += v
+    return total
+
+MC_END 272 prompt_tokens=20 new_tokens=18 prefill_us=1856139 decode_us=1685731
+MC_BEGIN 273
+def add_all(values):
+    total = 0
+    for v in values:
+        total += v
+    return total
+
+MC_END 273 prompt_tokens=24 new_tokens=18 prefill_us=2229016 decode_us=1688247
+MC_BEGIN 274
+def add_all(nums):
+    total = 0
+    for v in nums:
+        total += v
+    return total
+
+MC_END 274 prompt_tokens=24 new_tokens=18 prefill_us=2228955 decode_us=1688276
+MC_BEGIN 275
+def add_all(items):
+    total = 0
+    for v in items:
+        total += v
+    return total
+
+MC_END 275 prompt_tokens=24 new_tokens=18 prefill_us=2229000 decode_us=1688268
+MC_BEGIN 276
+def list_sum(items):
+    total = 0
+    for v in items:
+        total += v
+    return total
+
+MC_END 276 prompt_tokens=24 new_tokens=18 prefill_us=2229045 decode_us=1688298
+MC_BEGIN 277
+def list_sum(nums):
+    total = 0
+    for v in nums:
+        total += v
+    return total
+
+MC_END 277 prompt_tokens=24 new_tokens=18 prefill_us=2229013 decode_us=1688324
+MC_BEGIN 278
+def list_sum(values):
+    total = 0
+    for v in values:
+        total += v
+    return total
+
+MC_END 278 prompt_tokens=24 new_tokens=18 prefill_us=2229054 decode_us=1688330
+MC_BEGIN 279
+def total(items):
+    total = 0
+    for v in items:
+        total += v
+    return total
+
+MC_END 279 prompt_tokens=20 new_tokens=18 prefill_us=1856184 decode_us=1685689
+MC_BEGIN 280
+def num_vowels(s):
+    count = 0
+    for ch in s:
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+MC_END 280 prompt_tokens=27 new_tokens=25 prefill_us=2509323 decode_us=2350608
+MC_BEGIN 281
+def num_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+MC_END 281 prompt_tokens=27 new_tokens=25 prefill_us=2509238 decode_us=2350519
+MC_BEGIN 282
+def vowels(word):
+    count = 0
+    for ch in word:
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+MC_END 282 prompt_tokens=23 new_tokens=25 prefill_us=2135873 decode_us=2346964
+MC_BEGIN 283
+def vowels(s):
+    count = 0
+    for v in s:
+        if v > count:
+            count += 1
+    return count
+
+MC_END 283 prompt_tokens=23 new_tokens=24 prefill_us=2135961 decode_us=2252830
+MC_BEGIN 284
+def count_vowels(s):
+    count = 0
+    for ch in s:
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+MC_END 284 prompt_tokens=27 new_tokens=25 prefill_us=2509350 decode_us=2350571
+MC_BEGIN 285
+def count_vowels(word):
+    count = 0
+    for ch in word:
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+MC_END 285 prompt_tokens=27 new_tokens=25 prefill_us=2509194 decode_us=2350519
+MC_BEGIN 286
+def vowels(text):
+    count = 0
+    for ch in text:
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+MC_END 286 prompt_tokens=23 new_tokens=25 prefill_us=2135944 decode_us=2346985
+MC_BEGIN 287
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+MC_END 287 prompt_tokens=27 new_tokens=25 prefill_us=2509277 decode_us=2350545
+MC_BEGIN 288
+def is_palindrome(word):
+    return word == word[::-1]
+
+MC_END 288 prompt_tokens=31 new_tokens=9 prefill_us=2882791 decode_us=844932
+MC_BEGIN 289
+def mirror(word):
+    return word == word[::-1]
+
+MC_END 289 prompt_tokens=27 new_tokens=9 prefill_us=2508893 decode_us=843629
+MC_BEGIN 290
+def is_palindrome(s):
+    return s == s[::-1]
+
+MC_END 290 prompt_tokens=31 new_tokens=9 prefill_us=2882934 decode_us=844988
+MC_BEGIN 291
+def palindrome(word):
+    return word == word[::-1]
+
+MC_END 291 prompt_tokens=27 new_tokens=9 prefill_us=2508911 decode_us=843659
+MC_BEGIN 292
+def palindrome(s):
+    return s == s[::-1]
+
+MC_END 292 prompt_tokens=27 new_tokens=9 prefill_us=2509019 decode_us=843700
+MC_BEGIN 293
+def mirror(s):
+    return s == s[::-1]
+
+MC_END 293 prompt_tokens=27 new_tokens=9 prefill_us=2508965 decode_us=843687
+MC_BEGIN 294
+def palindrome(text):
+    return text == text[::-1]
+
+MC_END 294 prompt_tokens=27 new_tokens=9 prefill_us=2508949 decode_us=843660
+MC_BEGIN 295
+def is_palindrome(text):
+    return text == text[::-1]
+
+MC_END 295 prompt_tokens=31 new_tokens=9 prefill_us=2882902 decode_us=844957
+MC_BEGIN 296
+def num_words(s):
+    return len(s.split())
+
+MC_END 296 prompt_tokens=25 new_tokens=9 prefill_us=2322490 decode_us=842967
+MC_BEGIN 297
+def num_words(line):
+    return len(line.split())
+
+MC_END 297 prompt_tokens=25 new_tokens=9 prefill_us=2322459 decode_us=842964
+MC_BEGIN 298
+def count_words(line):
+    return len(line.split())
+
+MC_END 298 prompt_tokens=25 new_tokens=9 prefill_us=2322463 decode_us=842980
+MC_BEGIN 299
+def num_words(text):
+    return len(text.split())
+
+MC_END 299 prompt_tokens=25 new_tokens=9 prefill_us=2322440 decode_us=842981
+MC_BEGIN 300
+def word_count(line):
+    return len(line.split())
+
+MC_END 300 prompt_tokens=25 new_tokens=9 prefill_us=2322470 decode_us=842989
+MC_BEGIN 301
+def word_count(s):
+    return len(s.split())
+
+MC_END 301 prompt_tokens=25 new_tokens=9 prefill_us=2322429 decode_us=842987
+MC_BEGIN 302
+def count_words(s):
+    return len(s.split())
+
+MC_END 302 prompt_tokens=25 new_tokens=9 prefill_us=2322457 decode_us=842976
+MC_BEGIN 303
+def count_words(text):
+    return len(text.split())
+
+MC_END 303 prompt_tokens=25 new_tokens=9 prefill_us=2322481 decode_us=842981
+MC_BEGIN 304
+def get_value(line):
+    return line.split('=')[1]
+
+MC_END 304 prompt_tokens=36 new_tokens=9 prefill_us=3351268 decode_us=846527
+MC_BEGIN 305
+def parse_value(msg):
+    return msg.split('=')[1]
+
+MC_END 305 prompt_tokens=36 new_tokens=9 prefill_us=3351302 decode_us=846590
+MC_BEGIN 306
+def parse_value(line):
+    return line.split('=')[1]
+
+MC_END 306 prompt_tokens=36 new_tokens=9 prefill_us=3351288 decode_us=846542
+MC_BEGIN 307
+def get_value(msg):
+    return msg.split('=')[1 << 0)
+
+MC_END 307 prompt_tokens=36 new_tokens=11 prefill_us=3351214 decode_us=1035097
+MC_BEGIN 308
+def kv_value(msg):
+    return msg.split('=')[1 << 4)
+
+MC_END 308 prompt_tokens=36 new_tokens=11 prefill_us=3351237 decode_us=1035045
+MC_BEGIN 309
+def kv_value(s):
+    return s.split('=')[1]
+
+MC_END 309 prompt_tokens=36 new_tokens=9 prefill_us=3351432 decode_us=846577
+MC_BEGIN 310
+def parse_value(s):
+    return s.split('=')[1]
+
+MC_END 310 prompt_tokens=36 new_tokens=9 prefill_us=3351454 decode_us=846614
+MC_BEGIN 311
+def get_value(s):
+    return s.split('=')[1]
+
+MC_END 311 prompt_tokens=36 new_tokens=9 prefill_us=3351353 decode_us=846591
+MC_BEGIN 312
+def tidy(s):
+    return s.strip().lower()
+
+MC_END 312 prompt_tokens=27 new_tokens=9 prefill_us=2509022 decode_us=843567
+MC_BEGIN 313
+def clean(s):
+    return s.strip().lower()
+
+MC_END 313 prompt_tokens=27 new_tokens=9 prefill_us=2509201 decode_us=843652
+MC_BEGIN 314
+def clean(text):
+    return text.strip().lower()
+
+MC_END 314 prompt_tokens=27 new_tokens=9 prefill_us=2509094 decode_us=843589
+MC_BEGIN 315
+def tidy(cmd):
+    return cmd.strip().lower()
+
+MC_END 315 prompt_tokens=27 new_tokens=9 prefill_us=2508970 decode_us=843543
+MC_BEGIN 316
+def normalize(cmd):
+    return cmd.strip().lower()
+
+MC_END 316 prompt_tokens=27 new_tokens=9 prefill_us=2508998 decode_us=843536
+MC_BEGIN 317
+def normalize(text):
+    return text.strip().lower()
+
+MC_END 317 prompt_tokens=27 new_tokens=9 prefill_us=2509015 decode_us=843562
+MC_BEGIN 318
+def normalize(s):
+    return s.strip().lower()
+
+MC_END 318 prompt_tokens=27 new_tokens=9 prefill_us=2509108 decode_us=843583
+MC_BEGIN 319
+def clean(cmd):
+    return cmd.strip().lower()
+
+MC_END 319 prompt_tokens=27 new_tokens=9 prefill_us=2509074 decode_us=843580
+MC_BEGIN 320
+def is_command(s):
+    return s.startswith('$GP')
+
+MC_END 320 prompt_tokens=36 new_tokens=9 prefill_us=3351274 decode_us=846563
+MC_BEGIN 321
+def has_prefix(msg):
+    return msg.startswith('AT')
+
+MC_END 321 prompt_tokens=36 new_tokens=9 prefill_us=3351342 decode_us=846588
+MC_BEGIN 322
+def is_command(msg):
+    return msg.startswith('OK')
+
+MC_END 322 prompt_tokens=36 new_tokens=9 prefill_us=3351083 decode_us=846522
+MC_BEGIN 323
+def starts_with(msg):
+    return msg.startswith('$GP')
+
+MC_END 323 prompt_tokens=36 new_tokens=9 prefill_us=3351374 decode_us=846587
+MC_BEGIN 324
+def starts_with(text):
+    return text.startswith('AT')
+
+MC_END 324 prompt_tokens=36 new_tokens=9 prefill_us=3351341 decode_us=846599
+MC_BEGIN 325
+def has_prefix(msg):
+    return msg.startswith('GET')
+
+MC_END 325 prompt_tokens=36 new_tokens=9 prefill_us=3351327 decode_us=846569
+MC_BEGIN 326
+def starts_with(s):
+    return s.startswith('OK')
+
+MC_END 326 prompt_tokens=36 new_tokens=9 prefill_us=3351384 decode_us=846565
+MC_BEGIN 327
+def starts_with(text):
+    return text.startswith('GET')
+
+MC_END 327 prompt_tokens=36 new_tokens=9 prefill_us=3351310 decode_us=846577
+MC_BEGIN 328
+def fact_r(n):
+    if n <= 1:
+        return 1
+    return n * fact_r(n - 1)
+
+MC_END 328 prompt_tokens=31 new_tokens=22 prefill_us=2883076 decode_us=2070479
+MC_BEGIN 329
+def rfact(k):
+    if k <= 1:
+        return 1
+    return k * rfact(k - 1)
+
+MC_END 329 prompt_tokens=27 new_tokens=20 prefill_us=2509183 decode_us=1878801
+MC_BEGIN 330
+def factorial_rec(k):
+    if k <= 1:
+        return 1
+    return k * factorial_rec(k - 1)
+
+MC_END 330 prompt_tokens=31 new_tokens=22 prefill_us=2883215 decode_us=2070580
+MC_BEGIN 331
+def fact_r(k):
+    if k <= 1:
+        return 1
+    return k * fact_r(k - 1)
+
+MC_END 331 prompt_tokens=31 new_tokens=22 prefill_us=2883090 decode_us=2070530
+MC_BEGIN 332
+def rfact(m):
+    if m <= 1:
+        return 1
+    return m * rfact(m - 1)
+
+MC_END 332 prompt_tokens=27 new_tokens=20 prefill_us=2509104 decode_us=1878805
+MC_BEGIN 333
+def fact_r(m):
+    if m <= 1:
+        return 1
+    return m * fact_r(u)
+
+MC_END 333 prompt_tokens=31 new_tokens=20 prefill_us=2883047 decode_us=1881502
+MC_BEGIN 334
+def factorial_rec(n):
+    if n <= 1:
+        return 1
+    return n * factorial_rec(n - 1)
+
+MC_END 334 prompt_tokens=31 new_tokens=22 prefill_us=2883219 decode_us=2070587
+MC_BEGIN 335
+def factorial_rec(m):
+    if m <= 1:
+        return 1
+    return m * factorial_rec(u)
+
+MC_END 335 prompt_tokens=31 new_tokens=20 prefill_us=2883228 decode_us=1881585
+MC_BEGIN 336
+def fibonacci(n):
+    if n < 2:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+MC_END 336 prompt_tokens=34 new_tokens=25 prefill_us=3163891 decode_us=2356934
+MC_BEGIN 337
+def fib(k):
+    if k < 2:
+        return k
+    return fib(k - 1) + fib(k - 2)
+
+MC_END 337 prompt_tokens=34 new_tokens=25 prefill_us=3163982 decode_us=2357024
+MC_BEGIN 338
+def fibo(n):
+    if n < 2:
+        return n
+    return fibo(s) % 2) + fibo(n - 2)
+
+MC_END 338 prompt_tokens=34 new_tokens=26 prefill_us=3163875 decode_us=2451584
+MC_BEGIN 339
+def fibonacci(k):
+    if k < 2:
+        return k
+    return fibonacci(k - 1) + fibonacci(k - 2)
+
+MC_END 339 prompt_tokens=34 new_tokens=25 prefill_us=3163966 decode_us=2356924
+MC_BEGIN 340
+def fibo(m):
+    if m < 2:
+        return m
+    return fibo(m - 1) + fibo(m - 2)
+
+MC_END 340 prompt_tokens=34 new_tokens=25 prefill_us=3163815 decode_us=2356795
+MC_BEGIN 341
+def fibonacci(m):
+    if m < 2:
+        return m
+    return fibonacci(m - 1) + fibonacci(m - 2)
+
+MC_END 341 prompt_tokens=34 new_tokens=25 prefill_us=3163811 decode_us=2356849
+MC_BEGIN 342
+def fib(m):
+    if m < 2:
+        return m
+    return fib(m - 1) + fib(m - 2)
+
+MC_END 342 prompt_tokens=34 new_tokens=25 prefill_us=3163906 decode_us=2356893
+MC_BEGIN 343
+def fibo(k):
+    if k < 2:
+        return k
+    return fibo(k - 1) + fibo(k - 2)
+
+MC_END 343 prompt_tokens=34 new_tokens=25 prefill_us=3163871 decode_us=2356871
+MC_BEGIN 344
+def pow_rec(b, exp):
+    if exp == 0:
+        return 1
+    return b * pow_rec(b, exp - 1)
+
+MC_END 344 prompt_tokens=34 new_tokens=24 prefill_us=3164157 decode_us=2262282
+MC_BEGIN 345
+def power(x, e):
+    if e == 0:
+        return 1
+    return x * power(x, e - 1)
+
+MC_END 345 prompt_tokens=30 new_tokens=22 prefill_us=2789704 decode_us=2069817
+MC_BEGIN 346
+def power(base, exp):
+    if exp == 0:
+        return 1
+    return base * power(base, exp - 1)
+
+MC_END 346 prompt_tokens=30 new_tokens=22 prefill_us=2789713 decode_us=2069791
+MC_BEGIN 347
+def pow_rec(b, n):
+    if n == 0:
+        return 1
+    return b * pow_rec(b, n - 1)
+
+MC_END 347 prompt_tokens=34 new_tokens=24 prefill_us=3164131 decode_us=2262305
+MC_BEGIN 348
+def pow_rec(x, exp):
+    if exp == 0:
+        return 1
+    return x * pow_rec(x, exp - 1)
+
+MC_END 348 prompt_tokens=34 new_tokens=24 prefill_us=3164238 decode_us=2262339
+MC_BEGIN 349
+def raise_to(base, exp):
+    if exp == 0:
+        return 1
+    return base * raise_to(base, exp - 1)
+
+MC_END 349 prompt_tokens=34 new_tokens=24 prefill_us=3164144 decode_us=2262262
+MC_BEGIN 350
+def raise_to(b, exp):
+    if exp == 0:
+        return 1
+    return b * raise_to(b, exp - 1)
+
+MC_END 350 prompt_tokens=34 new_tokens=24 prefill_us=3164137 decode_us=2262287
+MC_BEGIN 351
+def power(x, n):
+    if n == 0:
+        return 1
+    return x * power(x, n - 1)
+
+MC_END 351 prompt_tokens=30 new_tokens=22 prefill_us=2789675 decode_us=2069810
+MC_BEGIN 352
+def digits_total(num):
+    if num < 10:
+        return num
+    return num % 10 + digits_total(num // 10)
+
+MC_END 352 prompt_tokens=29 new_tokens=24 prefill_us=2695926 decode_us=2257702
+MC_BEGIN 353
+def digits_total(x):
+    if x < 10:
+        return x
+    return x % 10 + digits_total(x // 10)
+
+MC_END 353 prompt_tokens=29 new_tokens=24 prefill_us=2696072 decode_us=2257841
+MC_BEGIN 354
+def rsum_digits(n):
+    if n < 10:
+        return n
+    return n % 10 + rsum_digits(n // 10)
+
+MC_END 354 prompt_tokens=29 new_tokens=24 prefill_us=2696026 decode_us=2257849
+MC_BEGIN 355
+def digits_total(n):
+    if n < 10:
+        return n
+    return n % 10 + digits_total(n // 10)
+
+MC_END 355 prompt_tokens=29 new_tokens=24 prefill_us=2696020 decode_us=2257769
+MC_BEGIN 356
+def rsum_digits(num):
+    if num < 10:
+        return num
+    return num % 10 + rsum_digits(num // 10)
+
+MC_END 356 prompt_tokens=29 new_tokens=24 prefill_us=2695905 decode_us=2257717
+MC_BEGIN 357
+def rsum_digits(x):
+    if x < 10:
+        return x
+    return x % 10 + rsum_digits(x // 10)
+
+MC_END 357 prompt_tokens=29 new_tokens=24 prefill_us=2696043 decode_us=2257842
+MC_BEGIN 358
+def digit_sum_rec(num):
+    if num < 10:
+        return num
+    return num % 10 + digit_sum_rec(num // 10)
+
+MC_END 358 prompt_tokens=33 new_tokens=26 prefill_us=3070255 decode_us=2450540
+MC_BEGIN 359
+def digit_sum_rec(n):
+    if n < 10:
+        return n
+    return n % 10 + digit_sum_rec(n // 10)
+
+MC_END 359 prompt_tokens=33 new_tokens=26 prefill_us=3070385 decode_us=2450642
+MC_BEGIN 360
+def to_binary(x):
+    bits = ''
+    while x > 0:
+        bits = str(x % 2) + bits
+        x //= 2
+    return bits
+
+MC_END 360 prompt_tokens=26 new_tokens=29 prefill_us=2415858 decode_us=2727741
+MC_BEGIN 361
+def to_binary(n):
+    bits = ''
+    while n > 0:
+        bits = str(n % 2) + bits
+        n //= 2
+    return bits
+
+MC_END 361 prompt_tokens=26 new_tokens=29 prefill_us=2415806 decode_us=2727677
+MC_BEGIN 362
+def bin_str(n):
+    bits = ''
+    while n > 0:
+        bits = str(n % 2) + bits
+        n //= 2
+    return bits
+
+MC_END 362 prompt_tokens=26 new_tokens=29 prefill_us=2415792 decode_us=2727673
+MC_BEGIN 363
+def to_binary(value):
+    bits = ''
+    while value > 0:
+        bits = str(value % 2) + bits
+        value //= 2
+    return bits
+
+MC_END 363 prompt_tokens=26 new_tokens=29 prefill_us=2415860 decode_us=2727649
+MC_BEGIN 364
+def bin_str(value):
+    bits = ''
+    while value > 0:
+        bits = str(value % 2) + bits
+        value //= 2
+    return bits
+
+MC_END 364 prompt_tokens=26 new_tokens=29 prefill_us=2415838 decode_us=2727702
+MC_BEGIN 365
+def binary_string(x):
+    bits = ''
+    while x > 0:
+        bits = str(x % 2) + bits
+        x //= 2
+    return bits
+
+MC_END 365 prompt_tokens=26 new_tokens=29 prefill_us=2415963 decode_us=2727845
+MC_BEGIN 366
+def binary_string(value):
+    bits = ''
+    while value > 0:
+        bits = str(value % 2) + bits
+        value //= 2
+    return bits
+
+MC_END 366 prompt_tokens=26 new_tokens=29 prefill_us=2415920 decode_us=2727760
+MC_BEGIN 367
+def bin_str(x):
+    bits = ''
+    while x > 0:
+        bits = str(x % 2) + bits
+        x //= 2
+    return bits
+
+MC_END 367 prompt_tokens=26 new_tokens=29 prefill_us=2415837 decode_us=2727696
+MC_BEGIN 368
+def triangular(m):
+    if m == 0:
+        return 0
+    return m + triangular(m - 1)
+
+MC_END 368 prompt_tokens=25 new_tokens=20 prefill_us=2322210 decode_us=1877269
+MC_BEGIN 369
+def triangle_number(m):
+    if m == 0:
+        return 0
+    return m + triangle_number(m - 1)
+
+MC_END 369 prompt_tokens=29 new_tokens=22 prefill_us=2696001 decode_us=2068924
+MC_BEGIN 370
+def tri(n):
+    if n == 0:
+        return 0
+    return n + tri(n - 1)
+
+MC_END 370 prompt_tokens=25 new_tokens=20 prefill_us=2322275 decode_us=1877321
+MC_BEGIN 371
+def triangular(k):
+    if k == 0:
+        return 0
+    return k + triangular(k - 1)
+
+MC_END 371 prompt_tokens=25 new_tokens=20 prefill_us=2322239 decode_us=1877243
+MC_BEGIN 372
+def triangle_number(n):
+    if n == 0:
+        return 0
+    return n + triangle_number(n - 1)
+
+MC_END 372 prompt_tokens=29 new_tokens=22 prefill_us=2696054 decode_us=2068955
+MC_BEGIN 373
+def tri(k):
+    if k == 0:
+        return 0
+    return k + tri(k - 1)
+
+MC_END 373 prompt_tokens=25 new_tokens=20 prefill_us=2322298 decode_us=1877278
+MC_BEGIN 374
+def triangular(n):
+    if n == 0:
+        return 0
+    return n + triangular(n - 1)
+
+MC_END 374 prompt_tokens=25 new_tokens=20 prefill_us=2322272 decode_us=1877234
+MC_BEGIN 375
+def tri(m):
+    if m == 0:
+        return 0
+    return m + tri(m - 1)
+
+MC_END 375 prompt_tokens=25 new_tokens=20 prefill_us=2322237 decode_us=1877270
+MC_BEGIN 376
+def gcd_rec(a, b):
+    if b == 0:
+        return a
+    return gcd_rec(b, a % b)
+
+MC_END 376 prompt_tokens=26 new_tokens=22 prefill_us=2415903 decode_us=2066458
+MC_BEGIN 377
+def euclid(a, b):
+    if b == 0:
+        return a
+    return euclid(b, a % b)
+
+MC_END 377 prompt_tokens=22 new_tokens=20 prefill_us=2042572 decode_us=1875028
+MC_BEGIN 378
+def euclid(x, b):
+    if b == 0:
+        return x
+    return euclid(b, x % b)
+
+MC_END 378 prompt_tokens=22 new_tokens=20 prefill_us=2042692 decode_us=1875090
+MC_BEGIN 379
+def gcd_rec(x, b):
+    if b == 0:
+        return x
+    return gcd_rec(b, x % b)
+
+MC_END 379 prompt_tokens=26 new_tokens=22 prefill_us=2415951 decode_us=2066446
+MC_BEGIN 380
+def rgcd(a, b):
+    if b == 0:
+        return a
+    return rgcd(b, a % b)
+
+MC_END 380 prompt_tokens=22 new_tokens=20 prefill_us=2042552 decode_us=1874901
+MC_BEGIN 381
+def euclid(x, y):
+    if y == 0:
+        return x
+    return euclid(y, x % y)
+
+MC_END 381 prompt_tokens=22 new_tokens=20 prefill_us=2042679 decode_us=1875147
+MC_BEGIN 382
+def rgcd(x, b):
+    if b == 0:
+        return x
+    return rgcd(b, x % b)
+
+MC_END 382 prompt_tokens=22 new_tokens=20 prefill_us=2042620 decode_us=1875019
+MC_BEGIN 383
+def gcd_rec(x, y):
+    if y == 0:
+        return x
+    return gcd_rec(y, x % y)
+
+MC_END 383 prompt_tokens=26 new_tokens=22 prefill_us=2415972 decode_us=2066532
+MC_BEGIN 384
+def raw_to_voltage(raw):
+    if v > 12:
+        return a
+    return v / 3
+
+MC_END 384 prompt_tokens=63 new_tokens=15 prefill_us=5896127 decode_us=1427315
+MC_BEGIN 385
+def adc_to_volts(reading):
+    return (total) / 3
+
+MC_END 385 prompt_tokens=58 new_tokens=8 prefill_us=5422983 decode_us=758872
+MC_BEGIN 386
+def adc_volts(raw):
+    if v > 32:
+        return 32
+    return v / 3
+
+MC_END 386 prompt_tokens=61 new_tokens=15 prefill_us=5706785 decode_us=1426290
+MC_BEGIN 387
+def adc_to_volts(reading):
+    return (a * x + 32
+
+MC_END 387 prompt_tokens=60 new_tokens=9 prefill_us=5612284 decode_us=854588
+MC_BEGIN 388
+def raw_to_voltage(raw):
+    if v >f:
+        return (a * v + return a
+
+MC_END 388 prompt_tokens=65 new_tokens=16 prefill_us=6085813 decode_us=1523927
+MC_BEGIN 389
+def adc_to_volts(reading):
+    return (total / 3) / 3
+
+MC_END 389 prompt_tokens=58 new_tokens=10 prefill_us=5422875 decode_us=948902
+MC_BEGIN 390
+def adc_to_volts(reading):
+    return (total / 3) / 3
+
+MC_END 390 prompt_tokens=58 new_tokens=10 prefill_us=5422999 decode_us=948929
+MC_BEGIN 391
+def adc_to_volts(reading):
+    return (temp - 32) * 5 / 3
+
+MC_END 391 prompt_tokens=60 new_tokens=12 prefill_us=5612218 decode_us=1140011
+MC_BEGIN 392
+def adc_to_volts(raw):
+    if v > 32:
+        return (a * i + 32) == 0:
+        return a
+    return v
+
+MC_END 392 prompt_tokens=65 new_tokens=25 prefill_us=6085892 decode_us=2385167
+MC_BEGIN 393
+def raw_to_voltage(raw):
+    if v > 0:
+        return 1
+    return v / 3
+
+MC_END 393 prompt_tokens=63 new_tokens=15 prefill_us=5896065 decode_us=1427352
+MC_BEGIN 394
+def raw_to_voltage(reading):
+    return (a * 3) / 3
+
+MC_END 394 prompt_tokens=66 new_tokens=10 prefill_us=6180415 decode_us=951799
+MC_BEGIN 395
+def adc_to_volts(raw):
+    if v >f:
+        return (a * i + return a
+
+MC_END 395 prompt_tokens=65 new_tokens=16 prefill_us=6085855 decode_us=1523930
+MC_BEGIN 396
+def adc_volts(adc):
+    return (s) % 10)
+
+MC_END 396 prompt_tokens=60 new_tokens=9 prefill_us=5612129 decode_us=854532
+MC_BEGIN 397
+def adc_volts(reading):
+    return (a * 3) / 3
+
+MC_END 397 prompt_tokens=62 new_tokens=10 prefill_us=5801210 decode_us=950375
+MC_BEGIN 398
+def adc_volts(reading):
+    return (total) % 8 / len(reading)
+
+MC_END 398 prompt_tokens=56 new_tokens=13 prefill_us=5233788 decode_us=1233163
+MC_BEGIN 399
+def window_mean(values):
+    good = [v for v in values if 2 <= v <= 31]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 399 prompt_tokens=33 new_tokens=40 prefill_us=3070590 decode_us=3780226
+MC_BEGIN 400
+def smooth(readings):
+    s = readings[0]
+    for v in readings[1:]:
+        s = 0.1 * v + 0.9 * s
+    return s
+
+MC_END 400 prompt_tokens=28 new_tokens=33 prefill_us=2602520 decode_us=3108730
+MC_BEGIN 401
+def moving_average(values):
+    good = [v for v in values if 2 <= v <= 91]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 401 prompt_tokens=29 new_tokens=40 prefill_us=2696147 decode_us=3774316
+MC_BEGIN 402
+def window_mean(samples):
+    good = [v for v in samples if 2 <= v <= 63]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 402 prompt_tokens=41 new_tokens=40 prefill_us=3820502 decode_us=3791822
+MC_BEGIN 403
+def smooth(values):
+    return [v * 7 for v in values]
+
+MC_END 403 prompt_tokens=33 new_tokens=12 prefill_us=3070113 decode_us=1128146
+MC_BEGIN 404
+def window_mean(readings):
+    good = [v for v in readings if v > 7]
+    return [v for v in readings if v > 7]
+
+MC_END 404 prompt_tokens=38 new_tokens=28 prefill_us=3539072 decode_us=2645413
+MC_BEGIN 405
+def window_mean(samples):
+    good = [v for v in samples if 5 <= v <= 63]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 405 prompt_tokens=41 new_tokens=40 prefill_us=3820548 decode_us=3791797
+MC_BEGIN 406
+def window_mean(samples):
+    good = [v for v in samples if 4 <= v <= 63]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 406 prompt_tokens=41 new_tokens=40 prefill_us=3820487 decode_us=3791770
+MC_BEGIN 407
+def moving_average(samples):
+    good = [v for v in samples if 2 <= v <= 61]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 407 prompt_tokens=32 new_tokens=40 prefill_us=2976727 decode_us=3778663
+MC_BEGIN 408
+def smooth(samples):
+    return (samples)) == 0.startswith(' 9)
+
+MC_END 408 prompt_tokens=33 new_tokens=13 prefill_us=3070159 decode_us=1222400
+MC_BEGIN 409
+def moving_average(samples):
+    good = [v for v in samples if 7 <= v <= 79]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 409 prompt_tokens=34 new_tokens=40 prefill_us=3164121 decode_us=3781642
+MC_BEGIN 410
+def moving_average(values):
+    good = [v for v in values if 5 <= v <= 59]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 410 prompt_tokens=32 new_tokens=40 prefill_us=2976784 decode_us=3778668
+MC_BEGIN 411
+def moving_average(samples):
+    good = [v for v in samples if 2 <= v <= 29]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 411 prompt_tokens=29 new_tokens=40 prefill_us=2696168 decode_us=3774334
+MC_BEGIN 412
+def smooth(samples):
+    return samples[0]
+
+MC_END 412 prompt_tokens=25 new_tokens=7 prefill_us=2322468 decode_us=655593
+MC_BEGIN 413
+def moving_average(values):
+    good = [v for v in values if 5 <= v <= 59]
+    if len(good) == 0:
+        return 0
+    return sum(good) / len(good)
+
+MC_END 413 prompt_tokens=34 new_tokens=40 prefill_us=3164159 decode_us=3781751
+MC_BEGIN 414
+def remap(x):
+    return (x - 2 == 0
+
+MC_END 414 prompt_tokens=39 new_tokens=9 prefill_us=3632625 decode_us=847669
+MC_BEGIN 415
+def rescale(value):
+    return (value / 3.split('=')[1]
+
+MC_END 415 prompt_tokens=40 new_tokens=12 prefill_us=3726771 decode_us=1131233
+MC_BEGIN 416
+def rescale(v):
+    return s.append(u) / 3
+
+MC_END 416 prompt_tokens=47 new_tokens=11 prefill_us=4384738 decode_us=1039483
+MC_BEGIN 417
+def rescale(x):
+    return (x.append(x // 2)
+
+MC_END 417 prompt_tokens=41 new_tokens=12 prefill_us=3820686 decode_us=1131667
+MC_BEGIN 418
+def map_range(value):
+    if value > 0:
+        return 1
+    return value % 2 == 0
+
+MC_END 418 prompt_tokens=44 new_tokens=17 prefill_us=4102712 decode_us=1606586
+MC_BEGIN 419
+def remap(x):
+    return (x return x % i == 0]
+
+MC_END 419 prompt_tokens=37 new_tokens=12 prefill_us=3445202 decode_us=1129980
+MC_BEGIN 420
+def map_range(v):
+    if v > 0:
+        return 0
+    return v / 3
+
+MC_END 420 prompt_tokens=46 new_tokens=15 prefill_us=4290749 decode_us=1418110
+MC_BEGIN 421
+def remap(x):
+    return (x.split('=')[1]
+
+MC_END 421 prompt_tokens=45 new_tokens=10 prefill_us=4196454 decode_us=944124
+MC_BEGIN 422
+def rescale(v):
+    return (v for v in s if v > 0]
+
+MC_END 422 prompt_tokens=41 new_tokens=14 prefill_us=3820645 decode_us=1320786
+MC_BEGIN 423
+def remap(v):
+    return (v for v in packet if v > 0]
+
+MC_END 423 prompt_tokens=40 new_tokens=14 prefill_us=3726463 decode_us=1320299
+MC_BEGIN 424
+def rescale(v):
+    return (v for v in s if v > 0]
+
+MC_END 424 prompt_tokens=40 new_tokens=14 prefill_us=3726740 decode_us=1320231
+MC_BEGIN 425
+def map_range(x):
+    if m == 0:
+        return 1
+    return x * raise_r(x - 1)
+
+MC_END 425 prompt_tokens=46 new_tokens=22 prefill_us=4290737 decode_us=2082473
+MC_BEGIN 426
+def map_range(x):
+    if x > 0:
+        return 1
+    return x * raise_r(x - 1)
+
+MC_END 426 prompt_tokens=45 new_tokens=22 prefill_us=4196736 decode_us=2081687
+MC_BEGIN 427
+def remap(value):
+    return value > 46
+
+MC_END 427 prompt_tokens=41 new_tokens=6 prefill_us=3820531 decode_us=565223
+MC_BEGIN 428
+def remap(x):
+    return (x.split('=')[1]
+
+MC_END 428 prompt_tokens=44 new_tokens=10 prefill_us=4102312 decode_us=943735
+MC_BEGIN 429
+def battery_percent(voltage):
+    return (a * a + v / 3
+
+MC_END 429 prompt_tokens=70 new_tokens=11 prefill_us=6560036 decode_us=1048719
+MC_BEGIN 430
+def battery_percent(volts):
+    return (a * x + b * b)
+
+MC_END 430 prompt_tokens=76 new_tokens=12 prefill_us=7130787 decode_us=1147023
+MC_BEGIN 431
+def battery_percent(volts):
+    return (a * 100 / 3
+
+MC_END 431 prompt_tokens=74 new_tokens=9 prefill_us=6940246 decode_us=859039
+MC_BEGIN 432
+def battery_level(voltage):
+    return (a * a + b * b) ** 0.3
+
+MC_END 432 prompt_tokens=71 new_tokens=16 prefill_us=6655050 decode_us=1527374
+MC_BEGIN 433
+def battery_level(voltage):
+    return (a * a + b * b) ** 0.5
+
+MC_END 433 prompt_tokens=71 new_tokens=16 prefill_us=6655032 decode_us=1527408
+MC_BEGIN 434
+def battery_percent(v):
+    return v / 3.3
+
+MC_END 434 prompt_tokens=65 new_tokens=8 prefill_us=6085733 decode_us=760899
+MC_BEGIN 435
+def battery_percent(v):
+    return (a * x + b * v / 3
+
+MC_END 435 prompt_tokens=67 new_tokens=13 prefill_us=6275520 decode_us=1238547
+MC_BEGIN 436
+def battery_level(v):
+    return (len(b) / 3
+
+MC_END 436 prompt_tokens=63 new_tokens=10 prefill_us=5896031 decode_us=950694
+MC_BEGIN 437
+def battery_percent(volts):
+    return (a * x + b * v / 3
+
+MC_END 437 prompt_tokens=76 new_tokens=13 prefill_us=7130791 decode_us=1242787
+MC_BEGIN 438
+def soc(v):
+    return (a * a + v + 0.5
+
+MC_END 438 prompt_tokens=59 new_tokens=13 prefill_us=5517417 decode_us=1234736
+MC_BEGIN 439
+def battery_percent(volts):
+    return (total / 3.2(good)
+
+MC_END 439 prompt_tokens=67 new_tokens=12 prefill_us=6275202 decode_us=1142909
+MC_BEGIN 440
+def battery_level(voltage):
+    return (a * x + z) / 3
+
+MC_END 440 prompt_tokens=72 new_tokens=12 prefill_us=6750099 decode_us=1145166
+MC_BEGIN 441
+def soc(volts):
+    return (2 + 3) / 3
+
+MC_END 441 prompt_tokens=61 new_tokens=10 prefill_us=5706663 decode_us=949965
+MC_BEGIN 442
+def battery_level(voltage):
+    return (a * 100 / 3
+
+MC_END 442 prompt_tokens=79 new_tokens=9 prefill_us=7416457 decode_us=860689
+MC_BEGIN 443
+def soc(v):
+    return (v for v in s if ch in s]
+
+MC_END 443 prompt_tokens=52 new_tokens=14 prefill_us=4856278 decode_us=1326402
+MC_BEGIN 444
+def join_bytes(lo, high):
+    return (cur - old) / 3
+
+MC_END 444 prompt_tokens=62 new_tokens=10 prefill_us=5801424 decode_us=950339
+MC_BEGIN 445
+def word(low, hi):
+    return sum(s) % 256
+
+MC_END 445 prompt_tokens=42 new_tokens=9 prefill_us=3914001 decode_us=848522
+MC_BEGIN 446
+def to_u16(low, high):
+    return (cur -16) / 3
+
+MC_END 446 prompt_tokens=51 new_tokens=10 prefill_us=4761251 decode_us=946260
+MC_BEGIN 447
+def join_bytes(low, hi):
+    return sum(s) % 2 == 0
+
+MC_END 447 prompt_tokens=56 new_tokens=11 prefill_us=5233509 decode_us=1043134
+MC_BEGIN 448
+def join_bytes(lo, hi):
+    return (a * x + 32
+
+MC_END 448 prompt_tokens=62 new_tokens=9 prefill_us=5801540 decode_us=855218
+MC_BEGIN 449
+def to_u16(low, hi):
+    return (u)):
+       ) % 2
+    return total
+
+MC_END 449 prompt_tokens=55 new_tokens=13 prefill_us=5138885 decode_us=1232781
+MC_BEGIN 450
+def to_u16(lo, hi):
+    return sum(u)):
+        c ^= i * i(u)):
+        total += u[i]
+    return total
+
+MC_END 450 prompt_tokens=47 new_tokens=26 prefill_us=4384170 decode_us=2463614
+MC_BEGIN 451
+def word(lo, high):
+    return sum(s) % 256
+
+MC_END 451 prompt_tokens=41 new_tokens=9 prefill_us=3819932 decode_us=848147
+MC_BEGIN 452
+def word(lo, hi):
+    return sum(s) % 256
+
+MC_END 452 prompt_tokens=41 new_tokens=9 prefill_us=3820089 decode_us=848170
+MC_BEGIN 453
+def to_u16(low, high):
+    return (fahrenheit -16 + c) / 3
+
+MC_END 453 prompt_tokens=48 new_tokens=12 prefill_us=4478822 decode_us=1134634
+MC_BEGIN 454
+def join_bytes(lo, hi):
+    return sum(y, c) / 3
+
+MC_END 454 prompt_tokens=55 new_tokens=11 prefill_us=5139083 decode_us=1042637
+MC_BEGIN 455
+def to_u16(low, hi):
+    return (u * m + 32
+
+MC_END 455 prompt_tokens=48 new_tokens=9 prefill_us=4478942 decode_us=850565
+MC_BEGIN 456
+def to_u16(low, hi):
+    return sum(u)):
+        c ^= i * v
+    return True
+
+MC_END 456 prompt_tokens=48 new_tokens=16 prefill_us=4478322 decode_us=1513911
+MC_BEGIN 457
+def word(lo, high):
+    return (f -48) / len(s)
+
+MC_END 457 prompt_tokens=41 new_tokens=13 prefill_us=3820617 decode_us=1226122
+MC_BEGIN 458
+def join_bytes(low, high):
+    return (s) / 3
+
+MC_END 458 prompt_tokens=63 new_tokens=8 prefill_us=5896169 decode_us=760309
+MC_BEGIN 459
+def flag_on(reg):
+    if reg | (1 << 6)
+
+MC_END 459 prompt_tokens=33 new_tokens=10 prefill_us=3070101 decode_us=939682
+MC_BEGIN 460
+def bit_is_set(status):
+    return status | (1 << 2)
+
+MC_END 460 prompt_tokens=37 new_tokens=10 prefill_us=3445013 decode_us=941145
+MC_BEGIN 461
+def flag_on(value):
+    if value & ~(1:
+        return ~(1
+    if value < 7:
+        return 147
+    return value
+
+MC_END 461 prompt_tokens=33 new_tokens=24 prefill_us=3070223 decode_us=2261141
+MC_BEGIN 462
+def flag_on(value):
+    if value > ~(1:
+        return True
+    if value < 4:
+        return False
+    return on
+
+MC_END 462 prompt_tokens=27 new_tokens=23 prefill_us=2508983 decode_us=2161524
+MC_BEGIN 463
+def flag_on(reg):
+    if reg | (1 << 7)
+
+MC_END 463 prompt_tokens=29 new_tokens=10 prefill_us=2695918 decode_us=938240
+MC_BEGIN 464
+def flag_on(value):
+    if value > 2:
+        return True
+    if value < 2:
+        return False
+    return on
+
+MC_END 464 prompt_tokens=29 new_tokens=22 prefill_us=2695953 decode_us=2068776
+MC_BEGIN 465
+def test_bit(value):
+    return value | (1 << 6)
+
+MC_END 465 prompt_tokens=30 new_tokens=10 prefill_us=2789385 decode_us=938637
+MC_BEGIN 466
+def flag_on(status):
+    if status | (1 << 6)
+
+MC_END 466 prompt_tokens=33 new_tokens=10 prefill_us=3070197 decode_us=939681
+MC_BEGIN 467
+def flag_on(reg):
+    if reg | (1:
+        return True
+    if value < 4:
+        return False
+    return on
+
+MC_END 467 prompt_tokens=27 new_tokens=23 prefill_us=2508842 decode_us=2161476
+MC_BEGIN 468
+def test_bit(reg):
+    return reg | (1 << 2)
+
+MC_END 468 prompt_tokens=35 new_tokens=10 prefill_us=3257472 decode_us=940422
+MC_BEGIN 469
+def test_bit(reg):
+    return reg | (1 << 1)
+
+MC_END 469 prompt_tokens=30 new_tokens=10 prefill_us=2789369 decode_us=938650
+MC_BEGIN 470
+def test_bit(status):
+    return status | (1 << 6)
+
+MC_END 470 prompt_tokens=30 new_tokens=10 prefill_us=2789383 decode_us=938626
+MC_BEGIN 471
+def bit_is_set(status):
+    return status | (1 << 6)
+
+MC_END 471 prompt_tokens=37 new_tokens=10 prefill_us=3445018 decode_us=941150
+MC_BEGIN 472
+def flag_on(status):
+    if status | (1 << 4)
+
+MC_END 472 prompt_tokens=29 new_tokens=10 prefill_us=2695865 decode_us=938244
+MC_BEGIN 473
+def flag_on(status):
+    if status | (1 << 0)
+
+MC_END 473 prompt_tokens=33 new_tokens=10 prefill_us=3070212 decode_us=939734
+MC_BEGIN 474
+def sum_of_squares(m):
+    total = 0
+    for v in s:
+        total += v * v
+    return (total / len(m - 1)
+
+MC_END 474 prompt_tokens=40 new_tokens=28 prefill_us=3726431 decode_us=2647417
+MC_BEGIN 475
+def sum_squares(n):
+    total = 0
+    for v in s:
+        total += v * v
+    return (total / len(n - 1)
+
+MC_END 475 prompt_tokens=33 new_tokens=28 prefill_us=3070723 decode_us=2640396
+MC_BEGIN 476
+def sum_of_squares(m):
+    total = 0
+    for v in samples:
+        total += v
+    return total
+
+MC_END 476 prompt_tokens=37 new_tokens=18 prefill_us=3445439 decode_us=1696969
+MC_BEGIN 477
+def square_sum(n):
+    total = 0
+    for v in n:
+        total += v
+    return total
+
+MC_END 477 prompt_tokens=27 new_tokens=18 prefill_us=2509284 decode_us=1690210
+MC_BEGIN 478
+def sum_squares(m):
+    total = 0
+    for v in packet:
+        total += v * v
+    return (total / len(m - 1)
+
+MC_END 478 prompt_tokens=29 new_tokens=28 prefill_us=2696041 decode_us=2636298
+MC_BEGIN 479
+def square_sum(m):
+    total = 0
+    for v in packet:
+        total += v
+    return total
+
+MC_END 479 prompt_tokens=27 new_tokens=18 prefill_us=2509221 decode_us=1690273
+MC_BEGIN 480
+def sum_squares(n):
+    total = 0
+    for v in s:
+        total += v * v
+    return (total / len(n - 1)
+
+MC_END 480 prompt_tokens=33 new_tokens=28 prefill_us=3070195 decode_us=2640341
+MC_BEGIN 481
+def sum_squares(n):
+    total = 0
+    for v in s:
+        total += v * v
+    return (total / len(n - 1)
+
+MC_END 481 prompt_tokens=36 new_tokens=28 prefill_us=3351234 decode_us=2643313
+MC_BEGIN 482
+def sum_of_squares(k):
+    total = 0
+    for v in samples:
+        total += v * v
+    return (total / len(k - 1) / 2
+
+MC_END 482 prompt_tokens=40 new_tokens=30 prefill_us=3726524 decode_us=2837602
+MC_BEGIN 483
+def square_sum(n):
+    total = 0
+    for v in n:
+        total += n
+    return total
+
+MC_END 483 prompt_tokens=31 new_tokens=18 prefill_us=2883047 decode_us=1692887
+MC_BEGIN 484
+def square_sum(m):
+    return sum(u) % 2) % 2)
+
+MC_END 484 prompt_tokens=31 new_tokens=13 prefill_us=2883003 decode_us=1221427
+MC_BEGIN 485
+def sum_squares(k):
+    total = 0
+    for v in samples:
+        total += v * v
+    return (total / len(k - 1) / 3
+
+MC_END 485 prompt_tokens=33 new_tokens=30 prefill_us=3070232 decode_us=2829949
+MC_BEGIN 486
+def square_sum(k):
+    if k < 2:
+        return k
+    return k + digit_sum(k -2 // 2)
+
+MC_END 486 prompt_tokens=31 new_tokens=24 prefill_us=2883632 decode_us=2259661
+MC_BEGIN 487
+def sum_of_squares(m):
+    total = 0
+    for v in nums:
+        total += v * v
+    return (total / len(m - 1) / 3
+
+MC_END 487 prompt_tokens=37 new_tokens=30 prefill_us=3445034 decode_us=2834351
+MC_BEGIN 488
+def sum_of_squares(n):
+    total = 0
+    for v in s:
+        total += v
+    return total
+
+MC_END 488 prompt_tokens=33 new_tokens=18 prefill_us=3070247 decode_us=1694206
+MC_BEGIN 489
+def circle_area(radius):
+    if total <=c:
+        returnc
+    return total
+
+MC_END 489 prompt_tokens=61 new_tokens=13 prefill_us=5706559 decode_us=1235659
+MC_BEGIN 490
+def circle_area(radius):
+    if total <=a:
+        return a
+    return total
+
+MC_END 490 prompt_tokens=62 new_tokens=13 prefill_us=5801432 decode_us=1236156
+MC_BEGIN 491
+def circle_area(radius):
+    if len(a:
+        return a
+    return rgcd(y, a % 3)
+
+MC_END 491 prompt_tokens=47 new_tokens=20 prefill_us=4385127 decode_us=1893212
+MC_BEGIN 492
+def area_circle(radius):
+    if len(a, v[i]
+    if v > a:
+        return a
+    return v / old * raise_r(a, v
+
+MC_END 492 prompt_tokens=60 new_tokens=33 prefill_us=5612160 decode_us=3147135
+MC_BEGIN 493
+def area_circle(r):
+    if len(a <= 1:
+        return a
+    return rgcd(y, a % 3)
+
+MC_END 493 prompt_tokens=36 new_tokens=22 prefill_us=3351500 decode_us=2074464
+MC_BEGIN 494
+def area_circle(r):
+    if len(a, c) / 3:
+        return a
+    return rgcd(b, a % 3
+
+MC_END 494 prompt_tokens=51 new_tokens=24 prefill_us=4761856 decode_us=2277017
+MC_BEGIN 495
+def disc_area(r):
+    if total <= 32:
+        return (a * 100) == 0.5 * 100
+
+MC_END 495 prompt_tokens=48 new_tokens=20 prefill_us=4479083 decode_us=1893896
+MC_BEGIN 496
+def area_circle(radius):
+    if len(a:
+        return a
+    return total
+
+MC_END 496 prompt_tokens=59 new_tokens=13 prefill_us=5517562 decode_us=1234686
+MC_BEGIN 497
+def disc_area(r):
+    if v >c:
+        returnc
+    return v / 3
+
+MC_END 497 prompt_tokens=49 new_tokens=15 prefill_us=4573367 decode_us=1419772
+MC_BEGIN 498
+def disc_area(r):
+    if v > 1:
+        return a
+    return v * percent_r(a, v
+
+MC_END 498 prompt_tokens=34 new_tokens=21 prefill_us=3164206 decode_us=1978356
+MC_BEGIN 499
+def circle_area(radius):
+    if v >c:
+        returnc
+    return total
+
+MC_END 499 prompt_tokens=62 new_tokens=13 prefill_us=5801517 decode_us=1236174
+MC_BEGIN 500
+def circle_area(r):
+    if c <= c:
+        return a
+    return total
+
+MC_END 500 prompt_tokens=53 new_tokens=13 prefill_us=4950574 decode_us=1231885
+MC_BEGIN 501
+def disc_area(radius):
+    if total <=c:
+        returnc
+    return total
+
+MC_END 501 prompt_tokens=58 new_tokens=13 prefill_us=5422916 decode_us=1234270
+MC_BEGIN 502
+def disc_area(radius):
+    if len(a:
+        return a
+    return sum_r(a * v[i - samples[i]
+
+MC_END 502 prompt_tokens=43 new_tokens=26 prefill_us=4008890 decode_us=2460206
+MC_BEGIN 503
+def circle_area(r):
+    if v > c:
+        return a
+    return v / 3
+
+MC_END 503 prompt_tokens=53 new_tokens=15 prefill_us=4950574 decode_us=1421985
+MC_BEGIN 504
+def perimeter(width, height):
+    return (s.split('=')[1]
+
+MC_END 504 prompt_tokens=43 new_tokens=10 prefill_us=4009075 decode_us=943417
+MC_BEGIN 505
+def rect_perimeter(w, height):
+    return (s.split())
+
+MC_END 505 prompt_tokens=48 new_tokens=8 prefill_us=4479322 decode_us=755910
+MC_BEGIN 506
+def rectangle_perimeter(w, h):
+    return (s) / 3.split('=')[1 << 3
+
+MC_END 506 prompt_tokens=52 new_tokens=14 prefill_us=4856285 decode_us=1326234
+MC_BEGIN 507
+def rectangle_perimeter(w, h):
+    return (s.split())
+
+MC_END 507 prompt_tokens=43 new_tokens=8 prefill_us=4008569 decode_us=754414
+MC_BEGIN 508
+def perimeter(width, height):
+    return (s.split('=')[1]
+
+MC_END 508 prompt_tokens=57 new_tokens=10 prefill_us=5328363 decode_us=948438
+MC_BEGIN 509
+def rectangle_perimeter(w, h):
+    return (s) / 3
+
+MC_END 509 prompt_tokens=38 new_tokens=8 prefill_us=3539464 decode_us=753072
+MC_BEGIN 510
+def rectangle_perimeter(w, height):
+    return (s.split('=')[1]
+
+MC_END 510 prompt_tokens=47 new_tokens=10 prefill_us=4385488 decode_us=944862
+MC_BEGIN 511
+def rect_perimeter(width, h):
+    return (s.split('=')[1]
+
+MC_END 511 prompt_tokens=54 new_tokens=10 prefill_us=5044998 decode_us=947366
+MC_BEGIN 512
+def rect_perimeter(width, height):
+    return (s.split('=')[1]
+
+MC_END 512 prompt_tokens=55 new_tokens=10 prefill_us=5139380 decode_us=947704
+MC_BEGIN 513
+def rectangle_perimeter(width, height):
+    return (s.split('=')[1]
+
+MC_END 513 prompt_tokens=58 new_tokens=10 prefill_us=5422809 decode_us=948766
+MC_BEGIN 514
+def rect_perimeter(w, h):
+    return (s) % 2)
+
+MC_END 514 prompt_tokens=45 new_tokens=9 prefill_us=4196825 decode_us=849604
+MC_BEGIN 515
+def perimeter(width, height):
+    return (s.split())
+
+MC_END 515 prompt_tokens=48 new_tokens=8 prefill_us=4479103 decode_us=755881
+MC_BEGIN 516
+def rectangle_perimeter(width, height):
+    return (s.split('=')[1]
+
+MC_END 516 prompt_tokens=59 new_tokens=10 prefill_us=5517373 decode_us=949142
+MC_BEGIN 517
+def rect_perimeter(width, height):
+    return (s.split('=')[1]
+
+MC_END 517 prompt_tokens=63 new_tokens=10 prefill_us=5896168 decode_us=950620
+MC_BEGIN 518
+def rect_perimeter(width, h):
+    return (s.split('=')[1]
+
+MC_END 518 prompt_tokens=40 new_tokens=10 prefill_us=3727280 decode_us=942300
+MC_BEGIN 519
+def find_max(items):
+    best = items[0]
+    for v in items:
+        if v < best:
+            best = v
+    return best
+
+MC_END 519 prompt_tokens=27 new_tokens=27 prefill_us=2508896 decode_us=2539601
+MC_BEGIN 520
+def find_max(items):
+    best = items[0]
+    for v in items:
+        if v < best:
+            best = v
+    return best
+
+MC_END 520 prompt_tokens=34 new_tokens=27 prefill_us=3163951 decode_us=2546527
+MC_BEGIN 521
+def max_value(items):
+    best = 0
+    for v in items:
+        if v > best:
+            best = v
+    return best
+
+MC_END 521 prompt_tokens=29 new_tokens=24 prefill_us=2695945 decode_us=2257951
+MC_BEGIN 522
+def max_value(nums):
+    best = 0
+    for v in nums:
+        if v > best:
+            best = v
+    return best
+
+MC_END 522 prompt_tokens=29 new_tokens=24 prefill_us=2695949 decode_us=2257966
+MC_BEGIN 523
+def find_max(items):
+    best = items[0]
+    for v in items:
+        if v < best:
+            best = v
+    return best
+
+MC_END 523 prompt_tokens=33 new_tokens=27 prefill_us=3070085 decode_us=2545521
+MC_BEGIN 524
+def max_value(values):
+    best = 0
+    for v in values:
+        if v > best:
+            best = v
+    return best
+
+MC_END 524 prompt_tokens=25 new_tokens=24 prefill_us=2322225 decode_us=2254458
+MC_BEGIN 525
+def find_max(values):
+    best = values[0]
+    for v in values:
+        if v < best:
+            best = v
+    return best
+
+MC_END 525 prompt_tokens=31 new_tokens=27 prefill_us=2882996 decode_us=2543520
+MC_BEGIN 526
+def largest(values):
+    best = 0
+    for v in values:
+        if v > best:
+            best = v
+    return best
+
+MC_END 526 prompt_tokens=21 new_tokens=24 prefill_us=1948939 decode_us=2250939
+MC_BEGIN 527
+def max_value(items):
+    best = 0
+    for v in items:
+        if v > best:
+            best = v
+    return best
+
+MC_END 527 prompt_tokens=31 new_tokens=24 prefill_us=2882953 decode_us=2259698
+MC_BEGIN 528
+def largest(items):
+    best = 0
+    for v in items:
+        if v > best:
+            best = v
+    return best
+
+MC_END 528 prompt_tokens=21 new_tokens=24 prefill_us=1948917 decode_us=2250959
+MC_BEGIN 529
+def max_value(values):
+    best = 0
+    for v in values:
+        if v > best:
+            best = v
+    return best
+
+MC_END 529 prompt_tokens=32 new_tokens=24 prefill_us=2976882 decode_us=2260714
+MC_BEGIN 530
+def largest(nums):
+    best = 0
+    for v in nums:
+        if v > best:
+            best = v
+    return best
+
+MC_END 530 prompt_tokens=27 new_tokens=24 prefill_us=2508801 decode_us=2256259
+MC_BEGIN 531
+def find_max(values):
+    best = values[0]
+    for v in values:
+        if v < best:
+            best = v
+    return best
+
+MC_END 531 prompt_tokens=27 new_tokens=27 prefill_us=2508899 decode_us=2539600
+MC_BEGIN 532
+def largest(values):
+    best = 0
+    for v in values:
+        if v > best:
+            best = v
+    return best
+
+MC_END 532 prompt_tokens=27 new_tokens=24 prefill_us=2508873 decode_us=2256214
+MC_BEGIN 533
+def max_value(nums):
+    best = 0
+    for v in nums:
+        if v > best:
+            best = v
+    return best
+
+MC_END 533 prompt_tokens=32 new_tokens=24 prefill_us=2976771 decode_us=2260647
+MC_BEGIN 534
+def remove_duplicates(nums):
+    s = 0
+    for i in range(1, len(u)):
+        d = abs(u[i] - u[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 534 prompt_tokens=45 new_tokens=46 prefill_us=4196981 decode_us=4372440
+MC_BEGIN 535
+def remove_duplicates(nums):
+    total = 0
+    for i in range(len(nums) - 1):
+        if nums[i] > 0] and s[i] and (s[i] > s[i + 1]:
+            total += 1
+    return total
+
+MC_END 535 prompt_tokens=46 new_tokens=52 prefill_us=4290844 decode_us=4950427
+MC_BEGIN 536
+def remove_duplicates(values):
+    s = abs(s)
+    for i in range(s)
+    return s[i]
+
+MC_END 536 prompt_tokens=45 new_tokens=22 prefill_us=4197026 decode_us=2081838
+MC_BEGIN 537
+def unique(items):
+    return (temp -12
+        total += c * v
+    return total
+
+MC_END 537 prompt_tokens=45 new_tokens=16 prefill_us=4196694 decode_us=1512356
+MC_BEGIN 538
+def unique(nums):
+    return (temp -32) * s.append(s)
+
+MC_END 538 prompt_tokens=37 new_tokens=15 prefill_us=3445364 decode_us=1413153
+MC_BEGIN 539
+def remove_duplicates(items):
+    return [v for i in range(1, len(items)
+
+MC_END 539 prompt_tokens=44 new_tokens=16 prefill_us=4103035 decode_us=1511712
+MC_BEGIN 540
+def unique(nums):
+    return (s.split('=')[1]
+
+MC_END 540 prompt_tokens=45 new_tokens=10 prefill_us=4196637 decode_us=944099
+MC_BEGIN 541
+def unique(values):
+    total = 0
+    for i in range(len(values) total += values[i] * v[i] > 0.5
+
+MC_END 541 prompt_tokens=38 new_tokens=30 prefill_us=3538894 decode_us=2835332
+MC_BEGIN 542
+def unique(items):
+    return [v * x + v + (s)
+
+MC_END 542 prompt_tokens=36 new_tokens=13 prefill_us=3351762 decode_us=1223959
+MC_BEGIN 543
+def remove_duplicates(values):
+    return (s[i] / 2
+
+MC_END 543 prompt_tokens=53 new_tokens=10 prefill_us=4950650 decode_us=947046
+MC_BEGIN 544
+def remove_duplicates(items):
+    total = 0
+    for i in range(len(u)):
+        total += u[i] * v[i]
+    return total
+
+MC_END 544 prompt_tokens=45 new_tokens=30 prefill_us=4197063 decode_us=2842876
+MC_BEGIN 545
+def remove_duplicates(nums):
+    return [v for i in range(1, len(nums)
+
+MC_END 545 prompt_tokens=44 new_tokens=16 prefill_us=4102995 decode_us=1511698
+MC_BEGIN 546
+def dedupe(nums):
+    s = 0
+    for i in range(1, len(u)):
+        d = abs(u[i] - u[i - 1])
+        if d > best:
+            best = d
+    return best
+
+MC_END 546 prompt_tokens=37 new_tokens=46 prefill_us=3445174 decode_us=4359001
+MC_BEGIN 547
+def dedupe(items):
+    s = abs(u[i]
+    total = 0.append(u[i]
+    return s
+
+MC_END 547 prompt_tokens=37 new_tokens=24 prefill_us=3445167 decode_us=2264747
+MC_BEGIN 548
+def dedupe(items):
+    return (u * 9 / 5 + total
+
+MC_END 548 prompt_tokens=45 new_tokens=11 prefill_us=4196318 decode_us=1038731
+MC_BEGIN 549
+def index_of_max(nums):
+    return (x.split('=')[1]
+
+MC_END 549 prompt_tokens=46 new_tokens=10 prefill_us=4290861 decode_us=944446
+MC_BEGIN 550
+def argmax(items):
+    if m == 0:
+        return 1
+    return m * v + median(x // 2)
+
+MC_END 550 prompt_tokens=37 new_tokens=22 prefill_us=3445220 decode_us=2075487
+MC_BEGIN 551
+def max_index(items):
+    best = 0
+    for v in items:
+        if v > best:
+            best = v
+    return best
+
+MC_END 551 prompt_tokens=42 new_tokens=24 prefill_us=3914795 decode_us=2269384
+MC_BEGIN 552
+def max_index(values):
+    best = 0
+    for v in values:
+        if v > best:
+            best = v
+    return best
+
+MC_END 552 prompt_tokens=31 new_tokens=24 prefill_us=2883319 decode_us=2259811
+MC_BEGIN 553
+def max_index(items):
+    best = 0
+    for v in items:
+        if v > best:
+            best = v
+    return best
+
+MC_END 553 prompt_tokens=36 new_tokens=24 prefill_us=3351319 decode_us=2264112
+MC_BEGIN 554
+def index_of_max(nums):
+    return (x.split('=')[1]
+
+MC_END 554 prompt_tokens=41 new_tokens=10 prefill_us=3820729 decode_us=942678
+MC_BEGIN 555
+def max_index(items):
+    best = 0
+    for v in items:
+        if v > best:
+            best = v
+    return best
+
+MC_END 555 prompt_tokens=31 new_tokens=24 prefill_us=2883330 decode_us=2259811
+MC_BEGIN 556
+def max_index(items):
+    best = 0
+    for v in items:
+        if v > best:
+            best = v
+    return best
+
+MC_END 556 prompt_tokens=37 new_tokens=24 prefill_us=3445511 decode_us=2265081
+MC_BEGIN 557
+def argmax(nums):
+    if m == 0:
+        return 1
+    return m *r(m - 1)
+
+MC_END 557 prompt_tokens=31 new_tokens=20 prefill_us=2882952 decode_us=1881628
+MC_BEGIN 558
+def argmax(nums):
+    if m == 0:
+        return 1
+    return m *r(x - 1)
+
+MC_END 558 prompt_tokens=42 new_tokens=20 prefill_us=3914340 decode_us=1889688
+MC_BEGIN 559
+def index_of_max(items):
+    return x > 0 and (x & (x - 1)) == 0
+
+MC_END 559 prompt_tokens=35 new_tokens=17 prefill_us=3257759 decode_us=1600966
+MC_BEGIN 560
+def argmax(values):
+    if m == 0:
+        return 1
+    return m * v + median(x // 2)
+
+MC_END 560 prompt_tokens=37 new_tokens=22 prefill_us=3445268 decode_us=2075449
+MC_BEGIN 561
+def index_of_max(items):
+    return items[::-1]
+
+MC_END 561 prompt_tokens=46 new_tokens=7 prefill_us=4290792 decode_us=660843
+MC_BEGIN 562
+def index_of_max(items):
+    return [v * x > 0.split('=')[1]
+
+MC_END 562 prompt_tokens=40 new_tokens=14 prefill_us=3726598 decode_us=1320155
+MC_BEGIN 563
+def max_index(values):
+    best = 0
+    for v in values:
+        if v > best:
+            best = v
+    return best
+
+MC_END 563 prompt_tokens=42 new_tokens=24 prefill_us=3914831 decode_us=2269417
+MC_BEGIN 564
+def reverse_string(word):
+    tail = word == word[::-1]
+    return word[::-1]
+
+MC_END 564 prompt_tokens=23 new_tokens=16 prefill_us=2135370 decode_us=1499284
+MC_BEGIN 565
+def backwards(text):
+    return text == text[::-1]
+
+MC_END 565 prompt_tokens=21 new_tokens=9 prefill_us=1949146 decode_us=841734
+MC_BEGIN 566
+def reverse_string(s):
+    tail = s
+    for v in s:
+        if v != tail[0]:
+            return 'aeiou':
+            return s
+
+MC_END 566 prompt_tokens=23 new_tokens=27 prefill_us=2135431 decode_us=2535214
+MC_BEGIN 567
+def rev(s):
+    return s.split('=')[1]
+
+MC_END 567 prompt_tokens=23 new_tokens=9 prefill_us=2135663 decode_us=842374
+MC_BEGIN 568
+def backwards(word):
+    return word == word[::-1]
+
+MC_END 568 prompt_tokens=21 new_tokens=9 prefill_us=1949127 decode_us=841733
+MC_BEGIN 569
+def rev(text):
+    return text.split('=')[1]
+
+MC_END 569 prompt_tokens=23 new_tokens=9 prefill_us=2135664 decode_us=842383
+MC_BEGIN 570
+def reverse_string(text):
+    tail = text[-2:]
+    if len(tail) < 2:
+        return False
+    for v in tail:
+        if v != tail[0]:
+            return False
+    return True
+
+MC_END 570 prompt_tokens=23 new_tokens=40 prefill_us=2135350 decode_us=3765271
+MC_BEGIN 571
+def rev(text):
+    return text.startswith('CMD')
+
+MC_END 571 prompt_tokens=24 new_tokens=9 prefill_us=2229145 decode_us=842662
+MC_BEGIN 572
+def backwards(s):
+    s = s[0]
+    for v in s:
+        if v < best:
+            best = v
+    return best
+
+MC_END 572 prompt_tokens=21 new_tokens=27 prefill_us=1949243 decode_us=2533770
+MC_BEGIN 573
+def reverse_string(word):
+    bits = ''
+    while word == 1:
+        bits = str(word - 1):
+    return bits
+
+MC_END 573 prompt_tokens=25 new_tokens=23 prefill_us=2322077 decode_us=2159954
+MC_BEGIN 574
+def rev(s):
+    return s.split('=')[1]
+
+MC_END 574 prompt_tokens=21 new_tokens=9 prefill_us=1949100 decode_us=841714
+MC_BEGIN 575
+def rev(text):
+    return text.split')
+
+MC_END 575 prompt_tokens=21 new_tokens=7 prefill_us=1949064 decode_us=654431
+MC_BEGIN 576
+def rev(s):
+    return s.startswith('CMD')
+
+MC_END 576 prompt_tokens=24 new_tokens=9 prefill_us=2229124 decode_us=842664
+MC_BEGIN 577
+def reverse_string(s):
+    bits = ''
+    while s == 1:
+        bits = str(s) + bits
+        bits //= 2
+    return bits
+
+MC_END 577 prompt_tokens=25 new_tokens=27 prefill_us=2322208 decode_us=2537597
+MC_BEGIN 578
+def rev(word):
+    return word == word[::-1]
+
+MC_END 578 prompt_tokens=21 new_tokens=9 prefill_us=1949072 decode_us=841684
+MC_BEGIN 579
+def char_count(s):
+    return len(s.split())
+
+MC_END 579 prompt_tokens=37 new_tokens=9 prefill_us=3445476 decode_us=846947
+MC_BEGIN 580
+def occurrences(text):
+    return text.split('=')[1]
+
+MC_END 580 prompt_tokens=33 new_tokens=9 prefill_us=3070243 decode_us=845651
+MC_BEGIN 581
+def occurrences(text):
+    return (n -32) * s.5
+
+MC_END 581 prompt_tokens=41 new_tokens=12 prefill_us=3820533 decode_us=1131645
+MC_BEGIN 582
+def char_count(word):
+    return len(word.split())
+
+MC_END 582 prompt_tokens=29 new_tokens=9 prefill_us=2696252 decode_us=844298
+MC_BEGIN 583
+def occurrences(word):
+    return (f -44) * s.strip().lower()
+
+MC_END 583 prompt_tokens=41 new_tokens=15 prefill_us=3820541 decode_us=1415148
+MC_BEGIN 584
+def occurrences(word):
+    return (f -44) * s.strip().lower()
+
+MC_END 584 prompt_tokens=41 new_tokens=15 prefill_us=3820509 decode_us=1415147
+MC_BEGIN 585
+def char_count(s):
+    return (s.split())
+
+MC_END 585 prompt_tokens=37 new_tokens=8 prefill_us=3445413 decode_us=752719
+MC_BEGIN 586
+def occurrences(s):
+    return s.split())
+
+MC_END 586 prompt_tokens=41 new_tokens=7 prefill_us=3820658 decode_us=659571
+MC_BEGIN 587
+def char_count(s):
+    return len(s.split())
+
+MC_END 587 prompt_tokens=29 new_tokens=9 prefill_us=2696247 decode_us=844356
+MC_BEGIN 588
+def occurrences(s):
+    return (s) % 2)
+
+MC_END 588 prompt_tokens=41 new_tokens=9 prefill_us=3820594 decode_us=848301
+MC_BEGIN 589
+def count_char(word):
+    return word / 3.split())
+
+MC_END 589 prompt_tokens=37 new_tokens=9 prefill_us=3445298 decode_us=846982
+MC_BEGIN 590
+def count_char(s):
+    count = 0
+    for v in s:
+        if v > 119:
+            count += 1
+    return count
+
+MC_END 590 prompt_tokens=34 new_tokens=24 prefill_us=3163946 decode_us=2262246
+MC_BEGIN 591
+def count_char(s):
+    count = 0
+    for v in s:
+        if v > 169:
+            count += 1
+    return count
+
+MC_END 591 prompt_tokens=34 new_tokens=24 prefill_us=3163869 decode_us=2262209
+MC_BEGIN 592
+def occurrences(text):
+    return (s) % 2)
+
+MC_END 592 prompt_tokens=41 new_tokens=9 prefill_us=3820509 decode_us=848285
+MC_BEGIN 593
+def count_char(s):
+    return s.split())
+
+MC_END 593 prompt_tokens=29 new_tokens=7 prefill_us=2696182 decode_us=656541
+MC_BEGIN 594
+def count_down(k):
+    return k * 9 / 2 == 0:
+        if k > 1:
+            count += 1
+    return count
+
+MC_END 594 prompt_tokens=34 new_tokens=24 prefill_us=3164032 decode_us=2262260
+MC_BEGIN 595
+def descending(k):
+    return (n -2(n - 2)
+
+MC_END 595 prompt_tokens=43 new_tokens=12 prefill_us=4008525 decode_us=1132518
+MC_BEGIN 596
+def count_down(k):
+    return k * 24 / 2 == 0:
+        if k > 24:
+            count += 1
+    return count
+
+MC_END 596 prompt_tokens=43 new_tokens=24 prefill_us=4008678 decode_us=2270160
+MC_BEGIN 597
+def countdown(start):
+    return (n -2(n & (n - 1)
+
+MC_END 597 prompt_tokens=34 new_tokens=15 prefill_us=3164074 decode_us=1411531
+MC_BEGIN 598
+def descending(n):
+    return (n - 1) / 2
+
+MC_END 598 prompt_tokens=36 new_tokens=10 prefill_us=3351322 decode_us=940940
+MC_BEGIN 599
+def countdown(n):
+    if n == 0:
+        return n
+    return n % 2 == 0
+
+MC_END 599 prompt_tokens=31 new_tokens=17 prefill_us=2883142 decode_us=1598519
+MC_BEGIN 600
+def countdown(start):
+    return (n -49) * s.split('=')[1 << 1)
+
+MC_END 600 prompt_tokens=34 new_tokens=17 prefill_us=3163811 decode_us=1600284
+MC_BEGIN 601
+def descending(n):
+    return (n -2(n - 1)
+
+MC_END 601 prompt_tokens=43 new_tokens=12 prefill_us=4008480 decode_us=1132515
+MC_BEGIN 602
+def descending(k):
+    return k / 2 == 0
+
+MC_END 602 prompt_tokens=34 new_tokens=8 prefill_us=3163789 decode_us=751909
+MC_BEGIN 603
+def count_down(start):
+    return len(n - 1) / 2
+
+MC_END 603 prompt_tokens=36 new_tokens=11 prefill_us=3351680 decode_us=1035182
+MC_BEGIN 604
+def count_down(start):
+    return (n -())
+
+MC_END 604 prompt_tokens=38 new_tokens=7 prefill_us=3539147 decode_us=658826
+MC_BEGIN 605
+def countdown(k):
+    if k == 0:
+        return k
+    return k + count
+
+MC_END 605 prompt_tokens=31 new_tokens=15 prefill_us=2883157 decode_us=1409898
+MC_BEGIN 606
+def descending(start):
+    return (n -6
+
+MC_END 606 prompt_tokens=36 new_tokens=7 prefill_us=3351108 decode_us=658242
+MC_BEGIN 607
+def countdown(start):
+    return (n -6')
+
+MC_END 607 prompt_tokens=43 new_tokens=8 prefill_us=4008604 decode_us=754461
+MC_BEGIN 608
+def countdown(k):
+    return k * / 2 == 0
+
+MC_END 608 prompt_tokens=41 new_tokens=9 prefill_us=3820695 decode_us=848370
+MC_BEGIN 609
+def rlen(nums):
+    total = 0
+    for v in nums:
+        total += v
+    return total
+
+MC_END 609 prompt_tokens=30 new_tokens=18 prefill_us=2789386 decode_us=1692266
+MC_BEGIN 610
+def count_items(values):
+    count = 0
+    for v in items:
+        if v > 49:
+            count += 1
+    return count
+
+MC_END 610 prompt_tokens=26 new_tokens=24 prefill_us=2415980 decode_us=2255327
+MC_BEGIN 611
+def count_items(values):
+    count = 0
+    for v in items:
+        if v > 49:
+            count += 1
+    return count
+
+MC_END 611 prompt_tokens=27 new_tokens=24 prefill_us=2509292 decode_us=2256239
+MC_BEGIN 612
+def count_items(items):
+    count = 0
+    for v in items:
+        if v > 1:
+            count += 1
+    return count
+
+MC_END 612 prompt_tokens=31 new_tokens=24 prefill_us=2883027 decode_us=2259693
+MC_BEGIN 613
+def length(values):
+    s = 0
+    for v in values:
+        if v > 1:
+            best = v
+    return best
+
+MC_END 613 prompt_tokens=27 new_tokens=24 prefill_us=2509244 decode_us=2256328
+MC_BEGIN 614
+def count_items(values):
+    count = 0
+    for v in items:
+        if v > 1:
+            count += 1
+    return count
+
+MC_END 614 prompt_tokens=31 new_tokens=24 prefill_us=2883103 decode_us=2259667
+MC_BEGIN 615
+def length(nums):
+    s = sorted(nums)
+    n = len(nums)
+    mid = n // 2
+    if n % 2 == 1:
+        return s[mid]
+    return (s[mid - 1] + s[mid]) / 2
+
+MC_END 615 prompt_tokens=27 new_tokens=51 prefill_us=2509148 decode_us=4819209
+MC_BEGIN 616
+def length(items):
+    if v < best:
+        return False
+    return v / / / / len(items)) ** 0.append(items):
+    return v / len(items)
+
+MC_END 616 prompt_tokens=23 new_tokens=36 prefill_us=2135860 decode_us=3386718
+MC_BEGIN 617
+def rlen(values):
+    s = []
+    total = 0
+    for v in values[1:]:
+        s = 0.append(values) + 0.append(good)
+    return s
+
+MC_END 617 prompt_tokens=25 new_tokens=36 prefill_us=2322335 decode_us=3389381
+MC_BEGIN 618
+def count_items(items):
+    count = 0
+    for v in items:
+        if v > 58:
+            count += 1
+    return count
+
+MC_END 618 prompt_tokens=33 new_tokens=24 prefill_us=3070363 decode_us=2261533
+MC_BEGIN 619
+def rlen(nums):
+    s = []
+    total = 0
+    for v in nums[1:]:
+        s = 0.append(nums) + 0.append(nums)
+    return s
+
+MC_END 619 prompt_tokens=25 new_tokens=36 prefill_us=2322257 decode_us=3389312
+MC_BEGIN 620
+def length(items):
+    count = 0
+    for v in items:
+        if v > 32:
+            count += 1
+    return count
+
+MC_END 620 prompt_tokens=22 new_tokens=24 prefill_us=2042592 decode_us=2251965
+MC_BEGIN 621
+def rlen(items):
+    total = 0
+    for v in items:
+        total += v
+    return total
+
+MC_END 621 prompt_tokens=29 new_tokens=18 prefill_us=2695838 decode_us=1691488
+MC_BEGIN 622
+def count_items(values):
+    count = 0
+    for v in items:
+        if v > items:
+            count += 1
+    return count
+
+MC_END 622 prompt_tokens=33 new_tokens=24 prefill_us=3070447 decode_us=2261519
+MC_BEGIN 623
+def count_items(items):
+    count = 0
+    for v in items:
+        if v > 49:
+            count += 1
+    return count
+
+MC_END 623 prompt_tokens=27 new_tokens=24 prefill_us=2509270 decode_us=2256311
+MC_DONE min_free_internal=124612
+I (3185976) main_task: Returned from app_main()

@@ -1,0 +1,23 @@
+{
+ "log": "lab_board_log_esp32_devkitv1.txt",
+ "split": "test_id,test_ood",
+ "n_scored": 624,
+ "valid": 511,
+ "passed": 324,
+ "valid_pct": 81.9,
+ "pass_pct": 51.9,
+ "decode_ms_per_token_median": 94.113,
+ "prefill_ms_per_token_median": 93.025,
+ "end_to_end_ms_median": 4952.4,
+ "end_to_end_ms_p95": 7612.3,
+ "info": {
+  "weights_bytes": "549664",
+  "state_bytes": "251664",
+  "state_in": "internal",
+  "ctx": "100",
+  "pieces": "25",
+  "free_internal": "124612",
+  "largest_internal": "77824",
+  "free_psram": "0"
+ }
+}
