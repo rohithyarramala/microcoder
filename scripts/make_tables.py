@@ -242,6 +242,13 @@ if os.path.exists(rb):
         for sp, st in (("test_id", "id"), ("test_ood", "ood")):
             mac(f"ret{tag}{st}", f"{d['splits'][var][sp]['pass_pct']:.1f}")
     mac("retindexbytes", f"{d['index_bytes_raw_text']:,}")
+tr_rows = [json.loads(x) for x in open("data/train_gen.jsonl")]
+mac("retdedupbytes", f"{sum(len(r['instr'].encode()) for r in tr_rows) + sum(len(c.encode()) for c in set(r['code'] for r in tr_rows)):,}")
+mac("ntraingenuniquecode", f"{len(set(r['code'] for r in tr_rows)):,}")
+# longest prompt + answer (tokens) over the 624 benchmark prompts, from the host simulation log
+if os.path.exists("lab_sim_log.txt"):
+    tot = [int(a) + int(b) for a, b in re.findall(r"prompt_tokens=(\d+) new_tokens=(\d+)", open("lab_sim_log.txt").read())]
+    if tot: mac("maxprompttokens", str(max(tot))); allnum["max_prompt_plus_answer_tokens"] = max(tot)
 rn = "results/baseline_retrieval_numsub/summary.json"
 if os.path.exists(rn):
     d = json.load(open(rn)); allnum["baseline_retrieval_numsub"] = d
