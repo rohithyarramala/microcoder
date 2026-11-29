@@ -860,6 +860,96 @@
   "iram_used_bytes": 16383,
   "iram_total_bytes": 16384
  },
+ "idf_size_esp32": {
+  "app_bytes": 844656,
+  "app_partition_bytes": 3145728,
+  "dram_static_used": 13124,
+  "dram_total": 180736
+ },
+ "baseline_retrieval": {
+  "method": "retrieval (TF-IDF nearest training example, renamed)",
+  "n_train": 7664,
+  "index_bytes_raw_text": 1470843,
+  "splits": {
+   "raw": {
+    "test_id": {
+     "n": 384,
+     "valid_pct": 100.0,
+     "pass_pct": 90.4,
+     "pass_ci": [
+      87.0,
+      92.9
+     ],
+     "matched_same_family_pct": 91.9
+    },
+    "test_ood": {
+     "n": 240,
+     "valid_pct": 100.0,
+     "pass_pct": 0.0,
+     "pass_ci": [
+      -0.0,
+      1.6
+     ],
+     "matched_same_family_pct": 0.0
+    }
+   },
+   "masked": {
+    "test_id": {
+     "n": 384,
+     "valid_pct": 100.0,
+     "pass_pct": 38.5,
+     "pass_ci": [
+      33.8,
+      43.5
+     ],
+     "matched_same_family_pct": 33.9
+    },
+    "test_ood": {
+     "n": 240,
+     "valid_pct": 100.0,
+     "pass_pct": 5.4,
+     "pass_ci": [
+      3.2,
+      9.0
+     ],
+     "matched_same_family_pct": 0.0
+    }
+   }
+  }
+ },
+ "baseline_retrieval_numsub": {
+  "method": "retrieval + number substitution",
+  "splits": {
+   "test_id": {
+    "n": 384,
+    "pass_pct": 90.6,
+    "pass_ci": [
+     87.3,
+     93.2
+    ]
+   },
+   "test_ood": {
+    "n": 240,
+    "pass_pct": 0.0,
+    "pass_ci": [
+     -0.0,
+     1.6
+    ]
+   }
+  }
+ },
+ "retrieve_edit": {
+  "test_id": [
+   92.7,
+   91.4,
+   90.1
+  ],
+  "test_ood": [
+   4.6,
+   2.9,
+   0.8
+  ]
+ },
  "device_host_sim_log_txt.json": {
   "log": "results/host_sim_log.txt",
   "split": "test_id,test_ood",
