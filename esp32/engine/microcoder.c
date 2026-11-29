@@ -25,7 +25,7 @@ int mc_load(mc_model *m, const uint8_t *blob, size_t len) {
     const int32_t *h = (const int32_t *)take(&r, 32);
     if (!h || (uint32_t)h[0] != MC_MAGIC) return -1;
     m->vocab = h[1]; m->d = h[2]; m->layers = h[3]; m->heads = h[4]; m->ff = h[5]; m->ctx = h[6];
-    if (m->layers > 16 || m->d % m->heads) return -2;
+    if (m->layers > 16 || m->heads > 8 || m->d % m->heads) return -2;
     int d = m->d, f = m->ff * m->d;
     if (take_q(&r, &m->emb, m->vocab, d)) return -3;
     m->nf = (const float *)take(&r, d * 4);
@@ -70,21 +70,23 @@ static void init_act(const mc_model *m, mc_state *s, float *p) {
 
 void mc_state_init(const mc_model *m, mc_state *s, void *mem) {
     float *p = (float *)mem;
-    size_t kv = (size_t)m->ctx * m->d;
+    size_t kv = (size_t)m->ctx * (m->d / m->heads);
     init_act(m, s, p); p += act_floats(m);
-    for (int l = 0; l < m->layers; l++) { s->kc[l] = p; p += kv; s->vc[l] = p; p += kv; }
+    for (int l = 0; l < m->layers; l++)
+        for (int h = 0; h < m->heads; h++) { s->kc[l][h] = p; p += kv; s->vc[l][h] = p; p += kv; }
 }
 
 int mc_state_alloc(const mc_model *m, mc_state *s, mc_alloc_fn alloc, void *user) {
-    size_t kvb = (size_t)m->ctx * m->d * sizeof(float);
+    size_t kvb = (size_t)m->ctx * (m->d / m->heads) * sizeof(float);
     float *a = (float *)alloc(act_floats(m) * sizeof(float), user);
     if (!a) return -1;
     init_act(m, s, a);
-    for (int l = 0; l < m->layers; l++) {
-        s->kc[l] = (float *)alloc(kvb, user);
-        s->vc[l] = (float *)alloc(kvb, user);
-        if (!s->kc[l] || !s->vc[l]) return -1;
-    }
+    for (int l = 0; l < m->layers; l++)
+        for (int h = 0; h < m->heads; h++) {
+            s->kc[l][h] = (float *)alloc(kvb, user);
+            s->vc[l][h] = (float *)alloc(kvb, user);
+            if (!s->kc[l][h] || !s->vc[l][h]) return -1;
+        }
     return 0;
 }
 
@@ -130,22 +132,22 @@ float *mc_forward(const mc_model *m, mc_state *s, int token, int pos) {
     float *qkv = s->hb; /* scratch: ff*d >= 3*d */
     for (int l = 0; l < m->layers; l++) {
         const mc_layer *L = &m->layer[l];
-        float *kc = s->kc[l], *vc = s->vc[l];
         rmsnorm(s->xb, s->x, L->n1, d);
         qmatvec(qkv, &L->qkv, s->xb);
         memcpy(s->q, qkv, d * sizeof(float));
-        memcpy(kc + (size_t)pos * d, qkv + d, d * sizeof(float));
-        memcpy(vc + (size_t)pos * d, qkv + 2 * d, d * sizeof(float));
         for (int h = 0; h < H; h++) {
+            float *kp = s->kc[l][h] + (size_t)pos * hd;
+            memcpy(kp, qkv + d + h * hd, hd * sizeof(float));
+            memcpy(s->vc[l][h] + (size_t)pos * hd, qkv + 2 * d + h * hd, hd * sizeof(float));
             rope(s->q + h * hd, ct, st, hd);
-            rope(kc + (size_t)pos * d + h * hd, ct, st, hd);
+            rope(kp, ct, st, hd);
         }
         float sc = 1.0f / sqrtf((float)hd);
         for (int h = 0; h < H; h++) {
             const float *qh = s->q + h * hd;
             float mx = -1e30f;
             for (int t = 0; t <= pos; t++) {
-                const float *k = kc + (size_t)t * d + h * hd;
+                const float *k = s->kc[l][h] + (size_t)t * hd;
                 float a = 0.f;
                 for (int i = 0; i < hd; i++) a += qh[i] * k[i];
                 a *= sc;
@@ -157,7 +159,7 @@ float *mc_forward(const mc_model *m, mc_state *s, int token, int pos) {
             float *o = s->xb2 + h * hd;
             for (int i = 0; i < hd; i++) o[i] = 0.f;
             for (int t = 0; t <= pos; t++) {
-                const float *v = vc + (size_t)t * d + h * hd;
+                const float *v = s->vc[l][h] + (size_t)t * hd;
                 float w = s->att[t] / sum;
                 for (int i = 0; i < hd; i++) o[i] += w * v[i];
             }

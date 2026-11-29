@@ -1,8 +1,8 @@
 # ESP32 firmware check: build with ESP-IDF v5.4.2, record `idf.py size`, and run the same app_main() in the
 # host simulation, scored with the paper's unit tests.
 #   target=esp32s3 (default): board config with octal PSRAM, 256-token context.
-#   target=esp32: classic ESP32 without PSRAM (e.g. DevKit V1), 104-token context; the simulation runs
-#                 with no PSRAM, a 300 KiB heap and 110 KiB largest block, and must give identical output.
+#   target=esp32: classic ESP32 without PSRAM (e.g. DevKit V1), 100-token context; the simulation runs
+#                 with no PSRAM and the board's heap regions (150,105,14,6 KiB), and must give identical output.
 # Espressif QEMU is NOT used: the QEMU bundled with ESP-IDF v5.4.2 (esp-develop-9.0.0-20240606) fails the
 # ESP32-S3 PSRAM ID read in both octal and quad mode, so ESP-IDF aborts before app_main() (runs 43367472743,
 # 43369867011). Host-sim timing is not hardware timing: never report it as latency.
@@ -45,7 +45,7 @@ jobs:
         run: |
           . $IDF_PATH/export.sh
           command -v cc || (apt-get update -qq && apt-get install -y -qq build-essential >/dev/null)
-          if [ "$CHIP" = esp32 ]; then make -C esp32/host_sim sim_esp32 && ./esp32/host_sim/sim_esp32 0 300 110 > lab_sim_log.txt
+          if [ "$CHIP" = esp32 ]; then make -C esp32/host_sim sim_esp32 && ./esp32/host_sim/sim_esp32 0 0 150,105,14,6 > lab_sim_log.txt
           else make -C esp32/host_sim sim && ./esp32/host_sim/sim > lab_sim_log.txt; fi
           python scripts/score_device_log.py lab_sim_log.txt test_id,test_ood | tee sim_score.json
           python - <<'PY'

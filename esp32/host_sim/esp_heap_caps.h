@@ -11,3 +11,4 @@ size_t sim_psram_free(void);
 void *heap_caps_malloc(size_t n, unsigned caps);
 size_t heap_caps_get_free_size(unsigned caps);
 size_t heap_caps_get_minimum_free_size(unsigned caps);
+size_t heap_caps_get_largest_free_block(unsigned caps);
