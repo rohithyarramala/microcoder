@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 30
     container: espressif/idf:v5.4.2
     env:
-      TARGET: ${{ github.event.inputs.target || 'esp32s3' }}
+      CHIP: ${{ github.event.inputs.target || 'esp32s3' }}
     defaults:
       run:
         shell: bash
@@ -36,16 +36,16 @@ jobs:
       - name: ESP-IDF build + size
         run: |
           . $IDF_PATH/export.sh && cd esp32/firmware
-          if [ "$TARGET" = esp32 ]; then DEF="-D SDKCONFIG_DEFAULTS=sdkconfig.defaults.esp32"; else DEF=""; fi
-          idf.py $DEF set-target "$TARGET" && idf.py $DEF build
-          idf.py $DEF size | tee ../../idf_size_${TARGET}_v5.4.2.txt
+          if [ "$CHIP" = esp32 ]; then DEF="-D SDKCONFIG_DEFAULTS=sdkconfig.defaults.esp32"; else DEF=""; fi
+          idf.py $DEF set-target "$CHIP" && idf.py $DEF build
+          idf.py $DEF size | tee ../../idf_size_${CHIP}_v5.4.2.txt
           mkdir -p ../../fw && cp build/bootloader/bootloader.bin build/partition_table/partition-table.bin \
             build/microcoder_bench.bin build/flash_args ../../fw/
       - name: Host simulation of the firmware (must give 51.9% on 624)
         run: |
           . $IDF_PATH/export.sh
           command -v cc || (apt-get update -qq && apt-get install -y -qq build-essential >/dev/null)
-          if [ "$TARGET" = esp32 ]; then make -C esp32/host_sim sim_esp32 && ./esp32/host_sim/sim_esp32 0 300 110 > lab_sim_log.txt
+          if [ "$CHIP" = esp32 ]; then make -C esp32/host_sim sim_esp32 && ./esp32/host_sim/sim_esp32 0 300 110 > lab_sim_log.txt
           else make -C esp32/host_sim sim && ./esp32/host_sim/sim > lab_sim_log.txt; fi
           python scripts/score_device_log.py lab_sim_log.txt test_id,test_ood | tee sim_score.json
           python - <<'PY'
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: esp32-build-${{ env.TARGET }}
+          name: esp32-build-${{ env.CHIP }}
           path: |
             idf_size_*_v5.4.2.txt
             lab_sim_log.txt
