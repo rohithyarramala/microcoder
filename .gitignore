@@ -34,3 +34,4 @@ paper/esl/*.blg
 paper/esl/*.fls
 paper/esl/*.fdb_latexmk
 paper/esl/*.out
+esp32/host_sim/sim_esp32
