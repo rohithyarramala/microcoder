@@ -48,13 +48,16 @@ static size_t state_floats(const mc_model *m) {
 
 size_t mc_state_bytes(const mc_model *m) { return state_floats(m) * sizeof(float); }
 
-void mc_state_init(const mc_model *m, mc_state *s, void *mem) {
-    float *p = (float *)mem;
+static size_t act_floats(const mc_model *m) {
+    size_t d = m->d, f = (size_t)m->ff * m->d, hd = d / m->heads;
+    return 3 * d + f + d + m->ctx + m->vocab + 2 * (size_t)m->ctx * (hd / 2);
+}
+
+/* activations, then RoPE tables, inside p (act_floats() floats) */
+static void init_act(const mc_model *m, mc_state *s, float *p) {
     size_t d = m->d, f = (size_t)m->ff * m->d, hd = d / m->heads;
     s->x = p; p += d; s->xb = p; p += d; s->xb2 = p; p += d; s->hb = p; p += f; s->q = p; p += d;
     s->att = p; p += m->ctx; s->logits = p; p += m->vocab;
-    s->kcache = p; p += (size_t)m->layers * m->ctx * d;
-    s->vcache = p; p += (size_t)m->layers * m->ctx * d;
     float *c = p, *sn = p + (size_t)m->ctx * (hd / 2);
     for (int t = 0; t < m->ctx; t++)
         for (size_t i = 0; i < hd / 2; i++) {
@@ -63,6 +66,31 @@ void mc_state_init(const mc_model *m, mc_state *s, void *mem) {
             sn[t * (hd / 2) + i] = (float)sin(t * inv);
         }
     s->cos_t = c; s->sin_t = sn; s->rope = c;
+}
+
+void mc_state_init(const mc_model *m, mc_state *s, void *mem) {
+    float *p = (float *)mem;
+    size_t kv = (size_t)m->ctx * m->d;
+    init_act(m, s, p); p += act_floats(m);
+    for (int l = 0; l < m->layers; l++) { s->kc[l] = p; p += kv; s->vc[l] = p; p += kv; }
+}
+
+int mc_state_alloc(const mc_model *m, mc_state *s, mc_alloc_fn alloc, void *user) {
+    size_t kvb = (size_t)m->ctx * m->d * sizeof(float);
+    float *a = (float *)alloc(act_floats(m) * sizeof(float), user);
+    if (!a) return -1;
+    init_act(m, s, a);
+    for (int l = 0; l < m->layers; l++) {
+        s->kc[l] = (float *)alloc(kvb, user);
+        s->vc[l] = (float *)alloc(kvb, user);
+        if (!s->kc[l] || !s->vc[l]) return -1;
+    }
+    return 0;
+}
+
+int mc_set_ctx(mc_model *m, int ctx) {
+    if (ctx > 0 && ctx < m->ctx) m->ctx = ctx;
+    return m->ctx;
 }
 
 /* ------------------------------------------------------------ kernels */
@@ -102,7 +130,7 @@ float *mc_forward(const mc_model *m, mc_state *s, int token, int pos) {
     float *qkv = s->hb; /* scratch: ff*d >= 3*d */
     for (int l = 0; l < m->layers; l++) {
         const mc_layer *L = &m->layer[l];
-        float *kc = s->kcache + (size_t)l * m->ctx * d, *vc = s->vcache + (size_t)l * m->ctx * d;
+        float *kc = s->kc[l], *vc = s->vc[l];
         rmsnorm(s->xb, s->x, L->n1, d);
         qmatvec(qkv, &L->qkv, s->xb);
         memcpy(s->q, qkv, d * sizeof(float));

@@ -33,7 +33,7 @@ typedef struct {
 
 typedef struct {
     float *x, *xb, *xb2, *hb, *q, *att, *logits; /* activations */
-    float *kcache, *vcache;                       /* layers x ctx x d */
+    float *kc[16], *vc[16];                       /* per layer: ctx x d (separate blocks allowed) */
     const float *cos_t, *sin_t;                   /* ctx x hd/2 */
     float *rope;                                  /* storage for the tables */
 } mc_state;
@@ -44,6 +44,14 @@ int mc_load(mc_model *m, const uint8_t *blob, size_t len);
 size_t mc_state_bytes(const mc_model *m);
 /* Lay out the state inside caller-provided memory of mc_state_bytes() bytes. */
 void mc_state_init(const mc_model *m, mc_state *s, void *mem);
+/* Same state, but each piece (activations + RoPE tables, then one K and one V block per
+ * layer, each ctx*d floats) comes from alloc(), so it fits a fragmented heap such as the
+ * classic ESP32's. Numerically identical to mc_state_init. Returns 0, or -1 if alloc fails. */
+typedef void *(*mc_alloc_fn)(size_t bytes, void *user);
+int mc_state_alloc(const mc_model *m, mc_state *s, mc_alloc_fn alloc, void *user);
+/* Use a shorter context than the model was trained with (positions < ctx compute exactly
+ * the same values). Call before sizing/allocating the state. Returns the context in use. */
+int mc_set_ctx(mc_model *m, int ctx);
 /* Run one token at position pos; returns pointer to vocab logits. */
 float *mc_forward(const mc_model *m, mc_state *s, int token, int pos);
 /* Multiply-accumulate count of one forward step at position pos. */

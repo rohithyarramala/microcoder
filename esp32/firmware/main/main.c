@@ -1,4 +1,4 @@
-/* MicroCoder on-device benchmark for ESP32-S3.
+/* MicroCoder on-device benchmark for ESP32-S3 and classic ESP32.
  *
  * For every benchmark prompt: tokenise on device, anchor the answer on the
  * requested signature, run greedy generation with
@@ -21,6 +21,23 @@ extern const char *const mc_prompts[];
 extern const int mc_n_prompts;
 
 static int ids[256], out[256];
+
+/* Context cap. The classic ESP32 (no PSRAM, ~300 KB fragmented heap) cannot hold the 256-token
+ * KV cache; the longest benchmark prompt + answer is 98 tokens, so 104 changes no output. */
+#if defined(CONFIG_IDF_TARGET_ESP32) && !defined(MC_CTX_LIMIT)
+#define MC_CTX_LIMIT 104
+#endif
+
+/* State pieces go to PSRAM when present, else internal RAM; remembers where each landed. */
+static int n_psram, n_internal;
+static void *alloc_piece(size_t n, void *user) {
+    (void)user;
+    void *p = heap_caps_malloc(n, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (p) { n_psram++; return p; }
+    p = heap_caps_malloc(n, MALLOC_CAP_8BIT);
+    if (p) n_internal++;
+    return p;
+}
 
 /* Signature anchoring: copy "def name(args):" verbatim from the instruction
  * (same rule as the regex ([A-Za-z_]\w*)\(([^()]*)\) used on the host). */
@@ -45,14 +62,14 @@ void app_main(void) {
     if (mc_load(&m, mc_model_blob, mc_model_blob_len) || mc_tok_load(&t, mc_tok_blob, mc_tok_blob_len)) {
         printf("MC_ERROR bad blobs\n"); return;
     }
+#ifdef MC_CTX_LIMIT
+    mc_set_ctx(&m, MC_CTX_LIMIT);
+#endif
     size_t sb = mc_state_bytes(&m);
-    void *mem = heap_caps_malloc(sb, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-    const char *where = "PSRAM";
-    if (!mem) { mem = heap_caps_malloc(sb, MALLOC_CAP_8BIT); where = "internal"; }
-    if (!mem) { printf("MC_ERROR cannot allocate %u bytes\n", (unsigned)sb); return; }
-    mc_state_init(&m, &s, mem);
-    printf("MC_INFO weights_bytes=%u state_bytes=%u state_in=%s free_internal=%u free_psram=%u\n",
-           (unsigned)m.weight_bytes, (unsigned)sb, where,
+    if (mc_state_alloc(&m, &s, alloc_piece, NULL)) { printf("MC_ERROR cannot allocate %u bytes\n", (unsigned)sb); return; }
+    const char *where = n_internal == 0 ? "PSRAM" : n_psram == 0 ? "internal" : "mixed";
+    printf("MC_INFO weights_bytes=%u state_bytes=%u state_in=%s ctx=%d free_internal=%u free_psram=%u\n",
+           (unsigned)m.weight_bytes, (unsigned)sb, where, m.ctx,
            (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL), (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
 
     for (int i = 0; i < mc_n_prompts; i++) {
@@ -69,6 +86,7 @@ void app_main(void) {
             if (kp < 0) { printf("MC_SKIP %d\n", i); continue; }
             n += kp;
         }
+        if (n >= m.ctx) { printf("MC_SKIP %d\n", i); continue; }
         int64_t t0 = esp_timer_get_time();
         float *lg = NULL;
         for (int p = 0; p < n; p++) lg = mc_forward(&m, &s, ids[p], p);
