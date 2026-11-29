@@ -1,10 +1,9 @@
 % MicroCoder, IEEE conference version (target: IEEE CONECCT 2027, VLSI & Embedded Systems).
 % Build: cd paper/conf && pdflatex main && bibtex main && pdflatex main && pdflatex main
-% Every number comes from ../generated/numbers.tex (scripts/make_tables.py, from results/).
+% Every number comes from ../generated/numbers.tex (scripts/make_tables.py, from results/ and the board log).
 \documentclass[conference]{IEEEtran}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{url}
 \usepackage{cite}
 \makeatletter
@@ -13,92 +12,96 @@
 \input{generated/numbers}
 
 \begin{document}
-\title{Do Million-Parameter Code Models Pay Off on Microcontrollers? Measured Generation on a No-PSRAM ESP32 versus Retrieval}
+\title{On-Device Code Generation on a No-PSRAM ESP32: Fitting a Transformer, Measuring Its Cost, and Testing Whether It Pays Off}
 \author{\IEEEauthorblockN{Rohith Yarramala}
 \IEEEauthorblockA{Robotics and Automation Group, Defence Institute of Advanced Technology (DIAT), Pune, India\\
 yarramala.maecas26@diat.ac.in}}
 \maketitle
 
 \begin{abstract}
-Field devices are often offline, so a model that writes small sensor functions on the device itself is attractive. We ask whether such a model is worth its cost on a low-end microcontroller, or whether simpler on-device methods do as well. We train decoder-only Transformers with 0.53\,M and 1.05\,M parameters on a leak-audited benchmark of IoT-oriented Python tasks and run the 0.53\,M model with a dependency-free INT8 engine on a classic ESP32 without external RAM. By splitting the attention cache into per-head blocks and capping the context at the longest benchmark request, the model runs in \ifdefined\devstatebytes\devstatebytes\else about 250\,KB\fi{} bytes of RAM\ifdefined\devdecode{} at \devdecode\,ms per generated token, and its output on all \devn{} test prompts is identical to the PC\fi. The model passes \seedsSmalltestidanchor\,\% of unseen wordings of known tasks with signature anchoring and \seedsSmalltestidareflint\,\% with compiler-gated repair. However, a zero-parameter retrieval baseline that copies the nearest training example reaches \retRawid\,\%, and fine-tuning the model to edit the retrieved code adds little (\reeditid\,$\pm$\,\reeditidsd\,\%). On task families never seen in training every method stays below 6\,\%. For a closed catalogue of device functions, retrieval is the stronger choice; a generative model helps mainly when a request changes parameters, and none of the methods generalises to new tasks.
+Offline field devices could benefit from writing small sensor functions themselves, but low-cost microcontrollers have only a few hundred kilobytes of fragmented RAM. We run a 0.53\,M-parameter Transformer code generator on a classic ESP32 (ESP32-WROOM-32) without external RAM. Its attention cache needs \dsmstatebytes{} bytes at the trained context; allocating the cache in per-head blocks and capping the context at the longest benchmark request reduce the state to \statesmallctxc{} bytes, which fits the heap without changing any computation. With INT8 weights read in place from flash, the board \ifdefined\devdecode generates a token every \devdecode\,ms and writes a function in \devendtoend\,s (median); \fi its output on \ifdefined\devidentical\devidentical{} of \devcompared\else all\fi{} benchmark prompts is identical to the PC. On a leak-audited benchmark of IoT-oriented Python tasks the model passes \seedsSmalltestidanchor\,\% of unseen wordings of known tasks with signature anchoring and \seedsSmalltestidareflint\,\% with compiler-gated repair. A zero-parameter retrieval baseline, however, reaches \retRawid\,\%, and a retrieve-then-edit model adds little; on unseen task families every method stays below 6\,\%. On-device code generation is therefore feasible on a \$4-class microcontroller, but for a closed catalogue of device functions a retrieval table is the better use of its memory.
 \end{abstract}
 
 \begin{IEEEkeywords}
-TinyML, microcontrollers, ESP32, code generation, retrieval, small language models.
+TinyML, microcontrollers, ESP32, Transformers, code generation, memory layout, retrieval.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Language models that write code~\cite{chen2021codex,li2022alphacode} need data-centre hardware, while many IoT devices are offline and have well under a megabyte of RAM~\cite{warden2019tinyml,david2021tflm,lin2020mcunet}. Small models can still be fluent in a narrow domain~\cite{eldan2023tinystories}, which suggests a tiny code model for a closed set of device functions such as unit conversions, filters and checksums. Two questions decide whether this is useful in practice: can such a model run on a low-cost microcontroller at all, and does it beat simpler methods that need no model?
+Field devices are often offline, and their users would benefit from describing a small function, such as a unit conversion, a filter or a checksum, and having the device write it. Code-generating language models~\cite{chen2021codex,li2022alphacode} need far more memory than a microcontroller has~\cite{warden2019tinyml,david2021tflm,lin2020mcunet}. Two questions decide whether on-device code generation is practical: can a code generator run on a low-cost microcontroller at all, and does it then beat simpler on-device alternatives?
 
-Most work on small models reports accuracy only against other models. For an embedded designer the relevant comparison also includes non-learned alternatives under the same memory budget. We therefore measure the model on hardware and compare it head to head with retrieval of stored examples.
+Generative Transformers have been run on ESP32 boards by open-source projects, mostly with external PSRAM~\cite{bennett2024esp32llm}, and recently on a no-PSRAM ESP32 by streaming weights from flash at about 2.3 tokens/s~\cite{circuitdigest2026tinyllm}; these generate children's stories and do not report correctness or a reference check. Small language models for IoT code synthesis exist, but run on GPUs~\cite{shen2025gpiot}.
 
-\textbf{Contributions.} (i) A deployment of a Transformer code generator on a classic ESP32 \emph{without} PSRAM: per-head cache blocks fit the fragmented heap, and a context cap derived from the benchmark keeps every output identical to the PC (Section~\ref{sec:dep}). (ii) A leak-audited benchmark of \nfamtrain{} training and \nfamheld{} held-out embedded task families with executable tests. (iii) An equal-budget comparison of decoding strategies, compiler-gated repair and resampling over three seeds. (iv) A comparison with zero-parameter retrieval, retrieval with rule-based parameter substitution and a retrieve-then-edit model, which shows when a generative model is and is not worth its cost.
+\textbf{Contributions.} (i) A memory layout for autoregressive Transformers on fragmented, PSRAM-less heaps: per-head key/value blocks plus a context cap derived from the workload, numerically exact, verified by a host simulation that reproduces the board's heap regions (Section~\ref{sec:mem}). (ii) An INT8 engine and firmware that run a 0.53\,M-parameter code generator on an ESP32-DevKit~V1, with measured latency and memory and a whole-benchmark check that the board's output equals the PC's (Section~\ref{sec:board}). (iii) A leak-audited benchmark of embedded Python tasks with executable tests, and an equal-budget study of decoding and compiler-gated repair. (iv) A head-to-head comparison with zero-parameter retrieval and retrieve-then-edit that shows when the model is worth its cost (Section~\ref{sec:cmp}).
 
 \section{Related Work}
-\textbf{TinyML.} Neural networks run on microcontrollers through quantisation~\cite{jacob2018quant}, specialised runtimes~\cite{david2021tflm} and joint model--runtime design~\cite{lin2020mcunet}, with benchmarks for vision and audio~\cite{banbury2021mlperftiny}. Compact language models such as TinyLlama~\cite{zhang2024tinyllama} and MobileLLM~\cite{liu2024mobilellm} have hundreds of millions of parameters and target phones; pretrained code models such as CodeT5~\cite{wang2021codet5} have tens of millions. We are not aware of code generation measured on a microcontroller without external RAM.
+\textbf{Transformers on microcontrollers.} MCUFormer~\cite{liang2023mcuformer} and TinyFormer~\cite{yang2023tinyformer} fit vision Transformers into about 320\,KB of SRAM through architecture search and operator scheduling; they classify and have no growing key/value cache. Bochem et al.~\cite{bochem2025distributed} run a 42\,M-parameter decoder across eight MCUs to avoid off-chip traffic. Hobby ports of llama2.c run a 260\,K-parameter story model on ESP32-S3 boards with PSRAM~\cite{bennett2024esp32llm} and on a classic ESP32 without PSRAM by reading FP32 weights from flash~\cite{circuitdigest2026tinyllm}. Our work targets the same no-PSRAM board class but a code-generation task with verified outputs.
 
-\textbf{Repair and retrieval.} Compiler feedback has been used to repair programs~\cite{gupta2017deepfix,yasunaga2020drrepair} and to prompt large models~\cite{chen2024selfdebug,madaan2023selfrefine,shinn2023reflexion}; Olausson et al.~\cite{olausson2024selfrepair} showed that repair must be compared with resampling at equal cost, a protocol we follow. We include retrieval of stored examples because on a closed task catalogue it is the obvious alternative to a generative model.
+\textbf{Small models, repair and retrieval.} Narrow data lets small models be fluent~\cite{eldan2023tinystories,gunasekar2023textbooks}; compact general models~\cite{zhang2024tinyllama,liu2024mobilellm} and code models~\cite{wang2021codet5} are still far larger than an MCU. Compiler feedback is used to repair programs~\cite{gupta2017deepfix,yasunaga2020drrepair} and to prompt large models~\cite{chen2024selfdebug,madaan2023selfrefine,shinn2023reflexion}; repair must be compared with resampling at equal cost~\cite{olausson2024selfrepair}. GPIoT~\cite{shen2025gpiot} tunes GPU-hosted small models for IoT code and uses retrieval-augmented baselines; we compare against retrieval because it is the natural on-device alternative.
 
-\section{Benchmark and Models}
-\textbf{Tasks.} A task family has four natural-language phrasings, a reference solution and a test-input generator; tasks sample function names, argument names and constants (e.g.\ ADC resolution, clamp limits, bit index). The 64 families cover sensor/IoT utilities, math, list, string and recursion tasks. With a fixed seed \nfamheld{} families are held out. The \emph{in-family} test split (\ntestid{} tasks) uses the fourth phrasing of training families, never trained on; the \emph{out-of-family} split (\ntestood{} tasks) uses held-out families. A script verifies zero exact or 8-gram instruction overlap between training and the in-family split and no held-out family in training; \codeoverlapid{} of the \ntestid{} in-family reference solutions also occur in training, so the in-family split tests recognition of a known task from new wording. A task passes if the program returns the expected value on five test inputs in a sandbox with a 2\,s time limit.
+\section{Fitting a Transformer into a Fragmented Heap}\label{sec:mem}
+\textbf{Model and engine.} Model S is a decoder-only Transformer~\cite{vaswani2017attention} with \dsmparams{} parameters (3 layers, width 96, 4 heads, RMSNorm~\cite{zhang2019rmsnorm}, rotary embeddings~\cite{su2024roformer}, tied embeddings~\cite{press2017tying}) and a 2{,}048-entry byte-level BPE tokenizer~\cite{sennrich2016bpe}. The engine is portable C99: weights are quantised per output row to INT8 with FP32 scales and read in place from memory-mapped flash (\dsmflashtotalbytes{} bytes with the tokenizer); activations and the cache are FP32; nothing is allocated in the decode loop.
 
-\textbf{Models.} Decoder-only Transformers~\cite{vaswani2017attention} with RMSNorm~\cite{zhang2019rmsnorm}, rotary embeddings~\cite{su2024roformer} and tied embeddings~\cite{press2017tying}, and a 2{,}048-entry byte-level BPE tokenizer~\cite{sennrich2016bpe}. Model S has \dsmparams{} parameters, model M \depparams{}. They are trained on \ntraingen{} instruction--code pairs and \ntrainrepair{} synthetic repair examples (a corrupted program and its CPython error), for 4{,}000 steps on a CPU without a GPU, three seeds each.
+\textbf{Where the RAM goes.} The runtime state is the activations and rotary tables plus the key/value cache, $2\,L\,C\,d$ floats for $L$ layers, context $C$ and width $d$. At the trained $C{=}256$ the state is \dsmstatebytes{} bytes, of which \dsmkvcachebytes{} are cache. The ESP32-WROOM-32 offers \heaptotalkib\,KiB of byte-addressable heap after boot, split into regions of \heapregions\,KiB, so neither the total nor any single block fits.
 
-\textbf{Decoding.} \emph{Signature anchoring} (SA) forces the answer to begin with the header \texttt{def name(args):} copied from the request. \emph{Compiler-gated repair} (REF) re-prompts the model with the faulty draft and the error message while a gate rejects it; the gate is \texttt{compile()}, optionally followed by a static check for names read but never bound. All strategies use at most four generations.
+\textbf{Per-head blocks.} We allocate the cache as one key and one value block per layer and head, each $C\,d/H$ floats (\kvblocksmall{} bytes at $C{=}\ctxclassic$). Small blocks pack into the separate heap regions; attention reads a head's block contiguously, so the arithmetic and its order are unchanged.
 
-\textbf{Baselines.} \emph{Retrieval} finds the most similar training instruction (TF-IDF cosine over word uni- and bigrams), copies its reference code and renames the function and arguments to the request's signature. Variants hide the names when matching, or substitute the request's numbers into the copied code. \emph{Retrieve-then-edit} fine-tunes model S to rewrite the retrieved code into the answer (training pairs use the nearest \emph{other} training example; fixed recipe of 1{,}500 steps, evaluated once, three seeds).
+\textbf{Workload-derived context cap.} Positions below $C$ compute exactly the same values whatever the allocated context, so any $C$ at least as long as the longest prompt plus answer leaves every output unchanged. The longest benchmark request plus answer is \maxprompttokens{} tokens; we use $C{=}\ctxclassic$, which gives a state of \statesmallctxc{} bytes (the 1.05\,M model would need \statemedctxc{} bytes, too much for this board). The firmware skips a request whose prompt does not fit and stops generating at the cap; on this benchmark neither happens.
 
-\section{Deployment on a Classic ESP32}\label{sec:dep}
-The engine is portable C99 with per-row INT8 weights and FP32 activations; weights are read in place from flash. It reproduces the reference tokenizer on all 18{,}524 benchmark and corpus strings. The board is an ESP32-DevKit~V1 (ESP32-WROOM-32, dual-core 240\,MHz, 4\,MB flash, no PSRAM), whose heap is split into separate regions (the largest about 180\,KB).
+\textbf{Verification before hardware.} The unmodified firmware \texttt{app\_main()} also builds on a PC against a heap model with the board's regions and first-fit allocation. With regions slightly smaller than the board's, all 624 outputs are byte-identical to the unconstrained run; a JavaScript port of the engine reproduces them as well.
 
-\textbf{Memory.} With the trained 256-token context, model S needs \dsmstatebytes{} bytes of state, mostly the FP32 key/value cache, more than the heap. Two changes make it fit without altering any computation. First, the cache is allocated in separate blocks per layer and attention head (\ifdefined\devctx\devctx\else 100\fi{} positions $\times$ 24 values), so it packs into the heap regions. Second, the context is capped at \ifdefined\devctx\devctx\else 100\fi{} tokens: the longest benchmark prompt plus answer is \maxprompttokens{} tokens, and positions below the cap compute exactly the same values. A host simulation that reproduces the board's heap regions gives byte-identical output on all 624 prompts before any board run. The firmware image is \cidfappbytes{} bytes.
+\section{On the Board}\label{sec:board}
+The board is an ESP32-DevKit~V1 (dual-core 240\,MHz, 4\,MB flash, no PSRAM), running ESP-IDF v5.4.2. The firmware (\cidfappbytes{} bytes) embeds the model, the tokenizer and all benchmark requests, applies signature anchoring, decodes greedily on one core and prints each program with prompt/decode times over UART; a script re-scores the log with the benchmark's unit tests. A status LED is toggled between prompts, outside the timed region.
 
 \begin{table}[t]\centering\small
-\caption{Model S on the ESP32-DevKit V1 (no PSRAM). Board values are measured; the host is one x86 core running the same C engine.}\label{tab:board}
+\caption{Model S on the ESP32-DevKit V1 (no PSRAM), measured on the board; host = one x86 core, same C engine.}\label{tab:board}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lr}\toprule
 Flash: INT8 model + tokenizer (B) & \dsmflashtotalbytes\\
-RAM: state at context \ifdefined\devctx\devctx\else 100\fi{} (B) & \ifdefined\devstatebytes\devstatebytes\else --\fi\\
+RAM: state at $C{=}\ctxclassic$ (B) & \statesmallctxc\\
 Free internal RAM after allocation (B) & \ifdefined\devfreeinternal\devfreeinternal\else --\fi\\
 \ifdefined\devdecode
-Board decode (ms/token) & \devdecode\\
-Board prefill (ms/token) & \devprefill\\
-Board end-to-end per task, median (s) & \devendtoend\\
-Board SA-greedy pass, \devn{} prompts (\%) & \devpass\\
-\ifdefined\devidentical Outputs identical to PC & \devidentical/\devcompared\\\fi
+Decode (ms/token, median) & \devdecode\\
+Prefill (ms/token, median) & \devprefill\\
+End-to-end per function, median (s) & \devendtoend\\
+SA-greedy pass, \devn{} prompts (\%) & \devpass\\
+\ifdefined\devidentical Outputs identical to the PC & \devidentical/\devcompared\\\fi
 \fi
 Host decode (ms/token) & \dsmhostdecodemspertoken\\
 \bottomrule\end{tabular}\end{table}
 
-\section{Results}
+Table~\ref{tab:board} summarises the run. \ifdefined\devdecode The board decodes at \devdecode\,ms per token, about \devtokpersec{} tokens/s, with a 0.53\,M-parameter model; for context, a 0.26\,M-parameter FP32 story model on the same board class streams weights from flash at about 2.3 tokens/s~\cite{circuitdigest2026tinyllm} (different model, vocabulary and context, so this is an order-of-magnitude reference, not a controlled comparison).\fi{} About \ifdefined\devfreeinternal\devfreeinternal\else --\fi{} bytes of RAM remain free for the application.
+
+\section{The Code-Generation Case Study}\label{sec:cmp}
+\textbf{Benchmark.} A task family has four phrasings, a reference solution and a test-input generator; tasks sample names and constants (ADC resolution, clamp limits, bit index). The 64 families cover sensor/IoT utilities, math, list, string and recursion tasks; \nfamheld{} are held out. The \emph{in-family} split (\ntestid{} tasks) uses an unseen phrasing of training families; the \emph{out-of-family} split (\ntestood{} tasks) uses held-out families. A script verifies zero exact or 8-gram instruction overlap between training and the in-family split and no held-out family in training; \codeoverlapid{} of the \ntestid{} in-family solutions also occur in training, so this split tests recognition of known tasks from new wording. A program passes if it returns the expected value on five inputs within 2\,s.
+
+\textbf{Models and decoding.} Models S and M (\depparams{} parameters) are trained on \ntraingen{} instruction--code pairs and \ntrainrepair{} synthetic repair examples, three seeds each, on a CPU. \emph{Signature anchoring} (SA) forces the answer to start with the header copied from the request; \emph{compiler-gated repair} (REF) re-prompts with the faulty draft and error while \texttt{compile()}, optionally with a static undefined-name check, rejects it; all strategies use at most four generations.
+
+\textbf{Baselines.} \emph{Retrieval} copies the reference code of the most similar training instruction (TF-IDF cosine) and renames the function and arguments; variants hide names when matching or substitute the request's numbers. \emph{Retrieve-then-edit} fine-tunes model S to rewrite the retrieved code (fixed recipe, evaluated once, three seeds).
+
 \begin{table}[t]\centering\small
-\caption{Pass rate (\%) on unseen wordings of known tasks (ID, \ntestid{} tasks) and on held-out families (OOD, \ntestood{} tasks). Model rows: mean over 3 seeds (s.d.). Storage is flash for the model or raw text of the stored examples.}\label{tab:cmp}
-\setlength{\tabcolsep}{3pt}
+\caption{Pass rate (\%) on unseen wordings of known tasks (ID) and on held-out families (OOD); models: mean (s.d.) over 3 seeds. Storage: model flash or stored examples as text.}\label{tab:cmp}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{lccr}\toprule
 Method & ID & OOD & Storage (B)\\\midrule
 Model S, greedy & \seedsSmalltestidgreedy\ (\seedsSmalltestidgreedysd) & \seedsSmalltestoodgreedy & \dsmflashtotalbytes\\
 Model S, SA & \seedsSmalltestidanchor\ (\seedsSmalltestidanchorsd) & \seedsSmalltestoodanchor & \dsmflashtotalbytes\\
 Model S, SA + REF, two gates & \seedsSmalltestidareflint\ (\seedsSmalltestidareflintsd) & \seedsSmalltestoodareflint & \dsmflashtotalbytes\\
 Model M, SA + REF, two gates & \testidareflintpass\ (\testidareflintpasssd) & \testoodareflintpass & \depflashtotalbytes\\\midrule
-Retrieval (names masked) & \retMaskid & \retMaskood & \retdedupbytes\\
+Retrieval, names masked & \retMaskid & \retMaskood & \retdedupbytes\\
 Retrieval & \retRawid & \retRawood & \retdedupbytes\\
-Retrieval + number substitution & \retNumid & \retNumood & \retdedupbytes\\
-Retrieve-then-edit (model S) & \reeditid\ (\reeditidsd) & \reeditood & + \dsmflashtotalbytes\\
+Retrieval + number subst. & \retNumid & \retNumood & \retdedupbytes\\
+Retrieve-then-edit (S) & \reeditid\ (\reeditidsd) & \reeditood & both\\
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Decoding matters more than feedback.} For model M, SA raises the in-family pass rate from \testidgreedypass{} to \testidanchorpass\,\% at no cost; without it the model often writes a correct body under a slightly different header. Repair raises syntactic validity from \testidanchorvalid{} to \testidarefvalid\,\% but barely changes the pass rate, and replacing the error message by a constant placeholder changes it by less than one point (\testidarefpass{} vs \testidarefnoerrpass\,\%), as does resampling (\testidaresamplepass\,\%), consistent with~\cite{olausson2024selfrepair}. The smaller model S is more accurate and more stable than M (Table~\ref{tab:cmp}).
+\textbf{Decoding matters more than feedback.} SA is the largest gain (model M: \testidgreedypass{} to \testidanchorpass\,\%); without it the model often writes a correct body under a different header. Repair raises validity from \testidanchorvalid{} to \testidarefvalid\,\% but barely changes the pass rate; a constant placeholder instead of the error message (\testidarefnoerrpass\,\%) and plain resampling (\testidaresamplepass\,\%) do as well, consistent with~\cite{olausson2024selfrepair}. The smaller model S is more accurate and more stable than M.
 
-\textbf{Retrieval beats generation on known tasks.} Retrieval passes \retRawid\,\% of in-family tasks, more than the best model setting. It fails mainly when the request changes a parameter, such as clamp limits, or when a reversed task (Fahrenheit to Celsius instead of Celsius to Fahrenheit) is closer in word overlap; hiding the names drops it to \retMaskid\,\%, so it relies on descriptive function names. Substituting the request's numbers adds little (\retNumid\,\%). The model solves some of these parameter changes, which is why retrieve-then-edit gains on average (\reeditidmin--\reeditidmax\,\% over seeds), but the gain is within the seed spread.
-
-\textbf{Nobody generalises.} On held-out families retrieval passes \retRawood\,\% and the models at most \seedsSmalltestoodareflint\,\% (mean over seeds); the model writes fluent Python that does the wrong thing.
-
-\textbf{Cost on the device.} The model needs \dsmflashtotalbytes{} bytes of flash and the retrieval store about \retdedupbytes{} bytes of text (instructions plus \ntraingenuniquecode{} distinct solutions), both within the board's 4\,MB flash. Retrieval needs only a sparse dot product per stored example\ifdefined\devendtoend, whereas the model takes \devendtoend\,s per task on the board\fi.
+\textbf{Retrieval wins on known tasks.} Retrieval passes \retRawid\,\% of in-family tasks (Table~\ref{tab:cmp}). It fails mainly when a request changes a parameter such as clamp limits, or when a reversed task (Fahrenheit to Celsius) overlaps more in words; without names it drops to \retMaskid\,\%, and substituting numbers adds little (\retNumid\,\%). The model solves some parameter changes, so retrieve-then-edit gains on average (\reeditidmin--\reeditidmax\,\% over seeds), but within the seed spread. On held-out families retrieval passes \retRawood\,\% and the models at most \seedsSmalltestoodareflint\,\%.
 
 \section{Discussion and Limitations}
-For a closed catalogue of device functions, a retrieval table is cheaper and more accurate than a million-parameter generator, and adapting retrieved code with the model adds little. A generator becomes interesting only where requests vary parameters that a lookup copies wrongly, and it should then be combined with retrieval rather than replace it. Signature anchoring is the one technique we recommend unconditionally: it is free and gives the largest gain. \emph{Limitations:} the benchmark is synthetic and templated; the retrieval store was not implemented on the device (its size and cost are reported, not measured); latency was measured for model S on one board; and the decision to use a development split was made after two initial runs evaluated on the test split.
+The memory layout is not specific to code: any decoder-only model whose state is dominated by the cache can use per-head blocks and a workload-derived context on a fragmented heap, as long as the workload's longest request is known. For this task, however, a retrieval table (\retdedupbytes{} bytes of text, within the 4\,MB flash) is more accurate than the generator, and the generator is worth adding only for requests that change parameters. Signature anchoring is free and should always be used. \emph{Limitations:} the benchmark is synthetic and templated; retrieval was evaluated on the PC, not run on the board; latency was measured for one model on one board; energy was not measured; and two initial training runs were evaluated on the test split before a development split was introduced.
 
 \section{Conclusion}
-A Transformer code generator runs on a classic ESP32 without external RAM, with output identical to the PC. On the question that matters to an embedded designer, the answer is negative: for known tasks, retrieval wins, and for new tasks, nothing works at this scale. We release code, data, models and firmware (\url{https://github.com/rohithyarramala/microcoder}).
+A 0.53\,M-parameter Transformer code generator runs on a classic ESP32 without external RAM, with output identical to the PC, by allocating its cache in per-head blocks and sizing its context to the workload. Measured against simpler methods, it does not pay off for known tasks, and no method generalises to new tasks at this scale. Code, data, models, firmware and logs are public (\url{https://github.com/rohithyarramala/microcoder}).
 
 \section*{Acknowledgment}
 \emph{AI disclosure:} The author used Anthropic's Claude, through the Claude Code agent, to write and refactor parts of the software, to run the experiments, and to draft and edit the text of all sections. All reported numbers are produced by the released scripts and inserted automatically from their result files. The author reviewed and verified the code, the results and the text, and takes full responsibility for the content.

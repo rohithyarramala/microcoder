@@ -266,6 +266,21 @@ if re_runs:
         mac(f"reedit{st}", f"{statistics.mean(ps):.1f}"); mac(f"reedit{st}sd", f"{sd(ps):.1f}")
         mac(f"reedit{st}min", f"{min(ps):.1f}"); mac(f"reedit{st}max", f"{max(ps):.1f}")
     allnum["retrieve_edit"] = res; mac("reeditn", str(len(re_runs)))
+# Classic ESP32 heap regions usable for 8-bit data (DRAM, D/IRAM), from the board's own boot log
+blog = "lab_board_log_esp32_devkitv1.txt"
+if os.path.exists(blog):
+    regs = [int(k) for k, kind in re.findall(r"heap_init: At \w+ len \w+ \((\d+) KiB\): (DRAM|D/IRAM)", open(blog, errors="replace").read())]
+    if regs:
+        regs = sorted(regs, reverse=True); allnum["esp32_heap_regions_kib"] = regs
+        mac("heapregions", ", ".join(str(r) for r in regs)); mac("heaptotalkib", str(sum(regs))); mac("heaplargestkib", str(regs[0]))
+# state of each model at the classic-ESP32 context (activations + RoPE + per-head KV), same formula as the engine
+def state_bytes(d, L, H, ctx, ff=4, vocab=2048):
+    hd = d // H
+    return 4 * (3 * d + ff * d + d + ctx + vocab + 2 * ctx * (hd // 2) + 2 * L * ctx * d)
+CTX32 = 100
+mac("ctxclassic", str(CTX32))
+mac("statesmallctxc", f"{state_bytes(96, 3, 4, CTX32):,}"); mac("statemedctxc", f"{state_bytes(128, 4, 4, CTX32):,}")
+mac("kvblocksmall", f"{CTX32 * (96 // 4) * 4:,}")
 dev = sorted(glob.glob("results/device_*.json"))
 for p in dev:
     allnum[os.path.basename(p)] = json.load(open(p))
@@ -274,6 +289,7 @@ board = [p for p in dev if "board" in p]
 if board:
     d = json.load(open(board[-1]))
     mac("devdecode", f"{d['decode_ms_per_token_median']:g}")
+    mac("devtokpersec", f"{1000 / d['decode_ms_per_token_median']:.1f}")
     mac("devprefill", f"{d['prefill_ms_per_token_median']:g}")
     mac("devendtoend", f"{d['end_to_end_ms_median'] / 1000:.2f}")
     mac("devpass", f"{d['pass_pct']:.1f}")

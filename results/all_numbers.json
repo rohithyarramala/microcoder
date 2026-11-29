@@ -951,6 +951,12 @@
    0.8
   ]
  },
+ "esp32_heap_regions_kib": [
+  179,
+  111,
+  14,
+  6
+ ],
  "device_host_sim_log_txt.json": {
   "log": "results/host_sim_log.txt",
   "split": "test_id,test_ood",
