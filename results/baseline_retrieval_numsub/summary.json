@@ -1,0 +1,21 @@
+{
+ "method": "retrieval + number substitution",
+ "splits": {
+  "test_id": {
+   "n": 384,
+   "pass_pct": 90.6,
+   "pass_ci": [
+    87.3,
+    93.2
+   ]
+  },
+  "test_ood": {
+   "n": 240,
+   "pass_pct": 0.0,
+   "pass_ci": [
+    -0.0,
+    1.6
+   ]
+  }
+ }
+}

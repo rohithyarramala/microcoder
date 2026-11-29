@@ -1,0 +1,384 @@
+{"i": 0, "passed": true, "code": "def celsius_to_fahrenheit(temp):\n    return temp * 9 / 5 + 32\n"}
+{"i": 1, "passed": true, "code": "def celsius_to_fahrenheit(celsius):\n    return celsius * 9 / 5 + 32\n"}
+{"i": 2, "passed": true, "code": "def to_fahrenheit(c):\n    return c * 9 / 5 + 32\n"}
+{"i": 3, "passed": true, "code": "def to_fahrenheit(temp):\n    return temp * 9 / 5 + 32\n"}
+{"i": 4, "passed": true, "code": "def c_to_f(celsius):\n    return celsius * 9 / 5 + 32\n"}
+{"i": 5, "passed": true, "code": "def c_to_f(c):\n    return c * 9 / 5 + 32\n"}
+{"i": 6, "passed": true, "code": "def to_fahrenheit(celsius):\n    return celsius * 9 / 5 + 32\n"}
+{"i": 7, "passed": true, "code": "def c_to_f(temp):\n    return temp * 9 / 5 + 32\n"}
+{"i": 8, "passed": true, "code": "def to_celsius(f):\n    return (f - 32) * 5 / 9\n"}
+{"i": 9, "passed": true, "code": "def to_celsius(temp):\n    return (temp - 32) * 5 / 9\n"}
+{"i": 10, "passed": true, "code": "def f_to_c(f):\n    return (f - 32) * 5 / 9\n"}
+{"i": 11, "passed": true, "code": "def f_to_c(fahrenheit):\n    return (fahrenheit - 32) * 5 / 9\n"}
+{"i": 12, "passed": true, "code": "def fahrenheit_to_celsius(fahrenheit):\n    return (fahrenheit - 32) * 5 / 9\n"}
+{"i": 13, "passed": true, "code": "def fahrenheit_to_celsius(f):\n    return (f - 32) * 5 / 9\n"}
+{"i": 14, "passed": true, "code": "def fahrenheit_to_celsius(temp):\n    return (temp - 32) * 5 / 9\n"}
+{"i": 15, "passed": true, "code": "def f_to_c(temp):\n    return (temp - 32) * 5 / 9\n"}
+{"i": 16, "passed": true, "code": "def limit(v):\n    if v < -49:\n        return -49\n    if v > 63:\n        return 63\n    return v\n"}
+{"i": 17, "passed": false, "code": "def saturate(v):\n    if v < 21:\n        return 21\n    if v > 46:\n        return 46\n    return v\n"}
+{"i": 18, "passed": false, "code": "def limit(value):\n    if value < -33:\n        return -33\n    if value > 61:\n        return 61\n    return value\n"}
+{"i": 19, "passed": false, "code": "def limit(value):\n    if value < -28:\n        return -28\n    if value > 40:\n        return 40\n    return value\n"}
+{"i": 20, "passed": false, "code": "def saturate(v):\n    if v < 37:\n        return 37\n    if v > 144:\n        return 144\n    return v\n"}
+{"i": 21, "passed": false, "code": "def saturate(x):\n    if x < -45:\n        return -45\n    if x > -16:\n        return -16\n    return x\n"}
+{"i": 22, "passed": false, "code": "def saturate(v):\n    if v < -22:\n        return -22\n    if v > -2:\n        return -2\n    return v\n"}
+{"i": 23, "passed": false, "code": "def limit(value):\n    if value < 7:\n        return 7\n    if value > 181:\n        return 181\n    return value\n"}
+{"i": 24, "passed": true, "code": "def count_over(values):\n    count = 0\n    for v in values:\n        if v > 17:\n            count += 1\n    return count\n"}
+{"i": 25, "passed": true, "code": "def count_over(readings):\n    count = 0\n    for v in readings:\n        if v > 51:\n            count += 1\n    return count\n"}
+{"i": 26, "passed": true, "code": "def count_over(values):\n    count = 0\n    for v in values:\n        if v > 28:\n            count += 1\n    return count\n"}
+{"i": 27, "passed": true, "code": "def count_above(readings):\n    count = 0\n    for v in readings:\n        if v > 21:\n            count += 1\n    return count\n"}
+{"i": 28, "passed": true, "code": "def count_over(readings):\n    count = 0\n    for v in readings:\n        if v > 41:\n            count += 1\n    return count\n"}
+{"i": 29, "passed": true, "code": "def count_above(values):\n    count = 0\n    for v in values:\n        if v > 5:\n            count += 1\n    return count\n"}
+{"i": 30, "passed": true, "code": "def count_over(samples):\n    count = 0\n    for v in samples:\n        if v > 68:\n            count += 1\n    return count\n"}
+{"i": 31, "passed": true, "code": "def num_alarms(samples):\n    count = 0\n    for v in samples:\n        if v > 62:\n            count += 1\n    return count\n"}
+{"i": 32, "passed": true, "code": "def largest_step(samples):\n    best = 0\n    for i in range(1, len(samples)):\n        d = abs(samples[i] - samples[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 33, "passed": true, "code": "def largest_step(values):\n    best = 0\n    for i in range(1, len(values)):\n        d = abs(values[i] - values[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 34, "passed": true, "code": "def max_jump(values):\n    best = 0\n    for i in range(1, len(values)):\n        d = abs(values[i] - values[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 35, "passed": true, "code": "def max_delta(readings):\n    best = 0\n    for i in range(1, len(readings)):\n        d = abs(readings[i] - readings[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 36, "passed": true, "code": "def largest_step(readings):\n    best = 0\n    for i in range(1, len(readings)):\n        d = abs(readings[i] - readings[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 37, "passed": true, "code": "def max_delta(samples):\n    best = 0\n    for i in range(1, len(samples)):\n        d = abs(samples[i] - samples[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 38, "passed": true, "code": "def max_delta(values):\n    best = 0\n    for i in range(1, len(values)):\n        d = abs(values[i] - values[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 39, "passed": true, "code": "def max_jump(readings):\n    best = 0\n    for i in range(1, len(readings)):\n        d = abs(readings[i] - readings[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 40, "passed": true, "code": "def rms(values):\n    total = 0\n    for v in values:\n        total += v * v\n    return (total / len(values)) ** 0.5\n"}
+{"i": 41, "passed": true, "code": "def signal_rms(values):\n    total = 0\n    for v in values:\n        total += v * v\n    return (total / len(values)) ** 0.5\n"}
+{"i": 42, "passed": true, "code": "def root_mean_square(values):\n    total = 0\n    for v in values:\n        total += v * v\n    return (total / len(values)) ** 0.5\n"}
+{"i": 43, "passed": true, "code": "def root_mean_square(samples):\n    total = 0\n    for v in samples:\n        total += v * v\n    return (total / len(samples)) ** 0.5\n"}
+{"i": 44, "passed": true, "code": "def rms(signal):\n    total = 0\n    for v in signal:\n        total += v * v\n    return (total / len(signal)) ** 0.5\n"}
+{"i": 45, "passed": true, "code": "def root_mean_square(signal):\n    total = 0\n    for v in signal:\n        total += v * v\n    return (total / len(signal)) ** 0.5\n"}
+{"i": 46, "passed": true, "code": "def signal_rms(samples):\n    total = 0\n    for v in samples:\n        total += v * v\n    return (total / len(samples)) ** 0.5\n"}
+{"i": 47, "passed": true, "code": "def signal_rms(signal):\n    total = 0\n    for v in signal:\n        total += v * v\n    return (total / len(signal)) ** 0.5\n"}
+{"i": 48, "passed": true, "code": "def ema(samples):\n    s = samples[0]\n    for v in samples[1:]:\n        s = 0.1 * v + 0.9 * s\n    return s\n"}
+{"i": 49, "passed": true, "code": "def low_pass(values):\n    s = values[0]\n    for v in values[1:]:\n        s = 0.1 * v + 0.9 * s\n    return s\n"}
+{"i": 50, "passed": true, "code": "def ema(readings):\n    s = readings[0]\n    for v in readings[1:]:\n        s = 0.5 * v + 0.5 * s\n    return s\n"}
+{"i": 51, "passed": true, "code": "def ema(readings):\n    s = readings[0]\n    for v in readings[1:]:\n        s = 0.1 * v + 0.9 * s\n    return s\n"}
+{"i": 52, "passed": true, "code": "def exp_smooth(values):\n    s = values[0]\n    for v in values[1:]:\n        s = 0.1 * v + 0.9 * s\n    return s\n"}
+{"i": 53, "passed": true, "code": "def ema(readings):\n    s = readings[0]\n    for v in readings[1:]:\n        s = 0.2 * v + 0.8 * s\n    return s\n"}
+{"i": 54, "passed": true, "code": "def low_pass(samples):\n    s = samples[0]\n    for v in samples[1:]:\n        s = 0.2 * v + 0.8 * s\n    return s\n"}
+{"i": 55, "passed": true, "code": "def low_pass(values):\n    s = values[0]\n    for v in values[1:]:\n        s = 0.5 * v + 0.5 * s\n    return s\n"}
+{"i": 56, "passed": true, "code": "def frame_xor(frame):\n    c = 0\n    for b in frame:\n        c ^= b\n    return c\n"}
+{"i": 57, "passed": true, "code": "def frame_xor(packet):\n    c = 0\n    for b in packet:\n        c ^= b\n    return c\n"}
+{"i": 58, "passed": true, "code": "def checksum(frame):\n    c = 0\n    for b in frame:\n        c ^= b\n    return c\n"}
+{"i": 59, "passed": true, "code": "def xor_checksum(frame):\n    c = 0\n    for b in frame:\n        c ^= b\n    return c\n"}
+{"i": 60, "passed": true, "code": "def xor_checksum(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 61, "passed": true, "code": "def checksum(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 62, "passed": true, "code": "def xor_checksum(packet):\n    c = 0\n    for b in packet:\n        c ^= b\n    return c\n"}
+{"i": 63, "passed": true, "code": "def checksum(packet):\n    c = 0\n    for b in packet:\n        c ^= b\n    return c\n"}
+{"i": 64, "passed": true, "code": "def byte_sum(data):\n    return sum(data) % 256\n"}
+{"i": 65, "passed": true, "code": "def mod_checksum(packet):\n    return sum(packet) % 256\n"}
+{"i": 66, "passed": true, "code": "def mod_checksum(frame):\n    return sum(frame) % 256\n"}
+{"i": 67, "passed": true, "code": "def sum_checksum(data):\n    return sum(data) % 256\n"}
+{"i": 68, "passed": true, "code": "def sum_checksum(packet):\n    return sum(packet) % 256\n"}
+{"i": 69, "passed": true, "code": "def mod_checksum(data):\n    return sum(data) % 256\n"}
+{"i": 70, "passed": true, "code": "def byte_sum(packet):\n    return sum(packet) % 256\n"}
+{"i": 71, "passed": true, "code": "def byte_sum(frame):\n    return sum(frame) % 256\n"}
+{"i": 72, "passed": true, "code": "def is_stable(states):\n    tail = states[-3:]\n    if len(tail) < 3:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 73, "passed": true, "code": "def debounced(states):\n    tail = states[-5:]\n    if len(tail) < 5:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 74, "passed": true, "code": "def debounced(readings):\n    tail = readings[-4:]\n    if len(tail) < 4:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 75, "passed": true, "code": "def is_stable(values):\n    tail = values[-4:]\n    if len(tail) < 4:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 76, "passed": true, "code": "def debounced(values):\n    tail = values[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 77, "passed": true, "code": "def is_stable(readings):\n    tail = readings[-4:]\n    if len(tail) < 4:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 78, "passed": true, "code": "def settled(values):\n    tail = values[-3:]\n    if len(tail) < 3:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 79, "passed": true, "code": "def settled(values):\n    tail = values[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 80, "passed": false, "code": "def peaks(signal):\n    total = 0\n    for v in signal:\n        total += v * v\n    return (total / len(signal)) ** 0.5\n"}
+{"i": 81, "passed": false, "code": "def count_peaks(signal):\n    total = 0\n    for v in signal:\n        total += v * v\n    return (total / len(signal)) ** 0.5\n"}
+{"i": 82, "passed": false, "code": "def peaks(samples):\n    total = 0\n    for v in samples:\n        total += v * v\n    return (total / len(samples)) ** 0.5\n"}
+{"i": 83, "passed": false, "code": "def count_peaks(samples):\n    total = 0\n    for v in samples:\n        total += v * v\n    return (total / len(samples)) ** 0.5\n"}
+{"i": 84, "passed": false, "code": "def count_peaks(values):\n    total = 0\n    for v in values:\n        total += v * v\n    return (total / len(values)) ** 0.5\n"}
+{"i": 85, "passed": false, "code": "def num_peaks(samples):\n    total = 0\n    for v in samples:\n        total += v * v\n    return (total / len(samples)) ** 0.5\n"}
+{"i": 86, "passed": false, "code": "def peaks(values):\n    total = 0\n    for v in values:\n        total += v * v\n    return (total / len(values)) ** 0.5\n"}
+{"i": 87, "passed": false, "code": "def num_peaks(signal):\n    total = 0\n    for v in signal:\n        total += v * v\n    return (total / len(signal)) ** 0.5\n"}
+{"i": 88, "passed": true, "code": "def median_filter(readings):\n    s = sorted(readings)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 89, "passed": true, "code": "def median(samples):\n    s = sorted(samples)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 90, "passed": true, "code": "def median(values):\n    s = sorted(values)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 91, "passed": true, "code": "def mid_value(values):\n    s = sorted(values)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 92, "passed": true, "code": "def mid_value(readings):\n    s = sorted(readings)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 93, "passed": true, "code": "def median(readings):\n    s = sorted(readings)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 94, "passed": true, "code": "def median_filter(samples):\n    s = sorted(samples)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 95, "passed": true, "code": "def mid_value(samples):\n    s = sorted(samples)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 96, "passed": true, "code": "def kmh_to_ms(v):\n    return v / 3.6\n"}
+{"i": 97, "passed": true, "code": "def speed_ms(kmh):\n    return kmh / 3.6\n"}
+{"i": 98, "passed": true, "code": "def speed_ms(speed):\n    return speed / 3.6\n"}
+{"i": 99, "passed": true, "code": "def kmh_to_ms(speed):\n    return speed / 3.6\n"}
+{"i": 100, "passed": true, "code": "def to_mps(v):\n    return v / 3.6\n"}
+{"i": 101, "passed": true, "code": "def kmh_to_ms(kmh):\n    return kmh / 3.6\n"}
+{"i": 102, "passed": true, "code": "def speed_ms(v):\n    return v / 3.6\n"}
+{"i": 103, "passed": true, "code": "def to_mps(kmh):\n    return kmh / 3.6\n"}
+{"i": 104, "passed": false, "code": "def is_alarm(x):\n    return x > 23\n"}
+{"i": 105, "passed": true, "code": "def is_alarm(x):\n    return x > 40\n"}
+{"i": 106, "passed": false, "code": "def over_limit(x):\n    return x > 41\n"}
+{"i": 107, "passed": false, "code": "def is_alarm(x):\n    return x > 23\n"}
+{"i": 108, "passed": false, "code": "def is_alarm(value):\n    return value > 23\n"}
+{"i": 109, "passed": false, "code": "def too_high(value):\n    return value > 41\n"}
+{"i": 110, "passed": false, "code": "def is_alarm(x):\n    return x > 23\n"}
+{"i": 111, "passed": true, "code": "def too_high(value):\n    return value > 84\n"}
+{"i": 112, "passed": true, "code": "def enable_bit(value):\n    return value | (1 << 6)\n"}
+{"i": 113, "passed": true, "code": "def enable_bit(status):\n    return status | (1 << 2)\n"}
+{"i": 114, "passed": true, "code": "def flag_set(reg):\n    return reg | (1 << 5)\n"}
+{"i": 115, "passed": true, "code": "def flag_set(reg):\n    return reg | (1 << 3)\n"}
+{"i": 116, "passed": true, "code": "def set_bit(reg):\n    return reg | (1 << 1)\n"}
+{"i": 117, "passed": true, "code": "def flag_set(value):\n    return value | (1 << 4)\n"}
+{"i": 118, "passed": true, "code": "def enable_bit(value):\n    return value | (1 << 7)\n"}
+{"i": 119, "passed": true, "code": "def set_bit(value):\n    return value | (1 << 5)\n"}
+{"i": 120, "passed": true, "code": "def flag_clear(status):\n    return status & ~(1 << 0)\n"}
+{"i": 121, "passed": true, "code": "def clear_bit(status):\n    return status & ~(1 << 0)\n"}
+{"i": 122, "passed": true, "code": "def flag_clear(reg):\n    return reg & ~(1 << 5)\n"}
+{"i": 123, "passed": true, "code": "def disable_bit(reg):\n    return reg & ~(1 << 0)\n"}
+{"i": 124, "passed": true, "code": "def clear_bit(reg):\n    return reg & ~(1 << 0)\n"}
+{"i": 125, "passed": true, "code": "def disable_bit(reg):\n    return reg & ~(1 << 3)\n"}
+{"i": 126, "passed": true, "code": "def flag_clear(value):\n    return value & ~(1 << 0)\n"}
+{"i": 127, "passed": true, "code": "def flag_clear(value):\n    return value & ~(1 << 6)\n"}
+{"i": 128, "passed": true, "code": "def switch_state(state, temp):\n    if temp > 51:\n        return True\n    if temp < 45:\n        return False\n    return state\n"}
+{"i": 129, "passed": false, "code": "def thermostat(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 130, "passed": false, "code": "def hysteresis(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 131, "passed": false, "code": "def switch_state(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 132, "passed": false, "code": "def thermostat(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 133, "passed": false, "code": "def thermostat(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 134, "passed": false, "code": "def hysteresis(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 135, "passed": false, "code": "def hysteresis(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 136, "passed": false, "code": "def clean_average(values):\n    if values < 33:\n        return 33\n    if values > 50:\n        return 50\n    return values\n"}
+{"i": 137, "passed": false, "code": "def valid_mean(samples):\n    if samples < -28:\n        return -28\n    if samples > 67:\n        return 67\n    return samples\n"}
+{"i": 138, "passed": false, "code": "def filtered_mean(samples):\n    if samples < -24:\n        return -24\n    if samples > 24:\n        return 24\n    return samples\n"}
+{"i": 139, "passed": false, "code": "def valid_mean(samples):\n    if samples < -7:\n        return -7\n    if samples > 76:\n        return 76\n    return samples\n"}
+{"i": 140, "passed": false, "code": "def filtered_mean(samples):\n    if samples < -7:\n        return -7\n    if samples > 76:\n        return 76\n    return samples\n"}
+{"i": 141, "passed": false, "code": "def filtered_mean(readings):\n    if readings < 43:\n        return 43\n    if readings > 89:\n        return 89\n    return readings\n"}
+{"i": 142, "passed": false, "code": "def valid_mean(readings):\n    if readings < 17:\n        return 17\n    if readings > 59:\n        return 59\n    return readings\n"}
+{"i": 143, "passed": false, "code": "def valid_mean(readings):\n    if readings < 7:\n        return 7\n    if readings > 63:\n        return 63\n    return readings\n"}
+{"i": 144, "passed": true, "code": "def is_even(n):\n    return n % 2 == 0\n"}
+{"i": 145, "passed": true, "code": "def check_even(value):\n    return value % 2 == 0\n"}
+{"i": 146, "passed": true, "code": "def check_even(n):\n    return n % 2 == 0\n"}
+{"i": 147, "passed": true, "code": "def even(value):\n    return value % 2 == 0\n"}
+{"i": 148, "passed": true, "code": "def is_even(x):\n    return x % 2 == 0\n"}
+{"i": 149, "passed": true, "code": "def even(n):\n    return n % 2 == 0\n"}
+{"i": 150, "passed": true, "code": "def even(x):\n    return x % 2 == 0\n"}
+{"i": 151, "passed": true, "code": "def check_even(x):\n    return x % 2 == 0\n"}
+{"i": 152, "passed": true, "code": "def greatest_common_divisor(x, y):\n    while y != 0:\n        x, y = y, x % y\n    return x\n"}
+{"i": 153, "passed": true, "code": "def hcf(x, y):\n    while y != 0:\n        x, y = y, x % y\n    return x\n"}
+{"i": 154, "passed": true, "code": "def gcd(x, b):\n    while b != 0:\n        x, b = b, x % b\n    return x\n"}
+{"i": 155, "passed": true, "code": "def greatest_common_divisor(a, y):\n    while y != 0:\n        a, y = y, a % y\n    return a\n"}
+{"i": 156, "passed": true, "code": "def greatest_common_divisor(x, b):\n    while b != 0:\n        x, b = b, x % b\n    return x\n"}
+{"i": 157, "passed": true, "code": "def hcf(a, y):\n    while y != 0:\n        a, y = y, a % y\n    return a\n"}
+{"i": 158, "passed": true, "code": "def greatest_common_divisor(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n"}
+{"i": 159, "passed": true, "code": "def hcf(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n"}
+{"i": 160, "passed": true, "code": "def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 161, "passed": true, "code": "def check_prime(x):\n    if x < 2:\n        return False\n    i = 2\n    while i * i <= x:\n        if x % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 162, "passed": true, "code": "def check_prime(num):\n    if num < 2:\n        return False\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 163, "passed": true, "code": "def prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 164, "passed": true, "code": "def prime(num):\n    if num < 2:\n        return False\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 165, "passed": true, "code": "def is_prime(num):\n    if num < 2:\n        return False\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 166, "passed": true, "code": "def prime(x):\n    if x < 2:\n        return False\n    i = 2\n    while i * i <= x:\n        if x % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 167, "passed": true, "code": "def is_prime(x):\n    if x < 2:\n        return False\n    i = 2\n    while i * i <= x:\n        if x % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 168, "passed": true, "code": "def is_pow2(n):\n    return n > 0 and (n & (n - 1)) == 0\n"}
+{"i": 169, "passed": true, "code": "def is_power_of_two(value):\n    return value > 0 and (value & (value - 1)) == 0\n"}
+{"i": 170, "passed": true, "code": "def pow2(n):\n    return n > 0 and (n & (n - 1)) == 0\n"}
+{"i": 171, "passed": true, "code": "def is_power_of_two(x):\n    return x > 0 and (x & (x - 1)) == 0\n"}
+{"i": 172, "passed": true, "code": "def is_power_of_two(n):\n    return n > 0 and (n & (n - 1)) == 0\n"}
+{"i": 173, "passed": true, "code": "def pow2(x):\n    return x > 0 and (x & (x - 1)) == 0\n"}
+{"i": 174, "passed": true, "code": "def is_pow2(value):\n    return value > 0 and (value & (value - 1)) == 0\n"}
+{"i": 175, "passed": true, "code": "def pow2(value):\n    return value > 0 and (value & (value - 1)) == 0\n"}
+{"i": 176, "passed": true, "code": "def add_digits(x):\n    if x < 10:\n        return x\n    return x % 10 + add_digits(x // 10)\n"}
+{"i": 177, "passed": true, "code": "def sum_digits(x):\n    if x < 10:\n        return x\n    return x % 10 + sum_digits(x // 10)\n"}
+{"i": 178, "passed": true, "code": "def add_digits(num):\n    if num < 10:\n        return num\n    return num % 10 + add_digits(num // 10)\n"}
+{"i": 179, "passed": true, "code": "def digit_sum(num):\n    if num < 10:\n        return num\n    return num % 10 + digit_sum(num // 10)\n"}
+{"i": 180, "passed": true, "code": "def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\n"}
+{"i": 181, "passed": true, "code": "def sum_digits(n):\n    if n < 10:\n        return n\n    return n % 10 + sum_digits(n // 10)\n"}
+{"i": 182, "passed": true, "code": "def digit_sum(x):\n    if x < 10:\n        return x\n    return x % 10 + digit_sum(x // 10)\n"}
+{"i": 183, "passed": true, "code": "def sum_digits(num):\n    if num < 10:\n        return num\n    return num % 10 + sum_digits(num // 10)\n"}
+{"i": 184, "passed": true, "code": "def factorial_loop(m):\n    result = 1\n    for i in range(2, m + 1):\n        result *= i\n    return result\n"}
+{"i": 185, "passed": true, "code": "def factorial_loop(k):\n    result = 1\n    for i in range(2, k + 1):\n        result *= i\n    return result\n"}
+{"i": 186, "passed": true, "code": "def factorial_loop(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n"}
+{"i": 187, "passed": true, "code": "def fact(k):\n    result = 1\n    for i in range(2, k + 1):\n        result *= i\n    return result\n"}
+{"i": 188, "passed": true, "code": "def factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n"}
+{"i": 189, "passed": true, "code": "def factorial(k):\n    result = 1\n    for i in range(2, k + 1):\n        result *= i\n    return result\n"}
+{"i": 190, "passed": true, "code": "def fact(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n"}
+{"i": 191, "passed": true, "code": "def factorial(m):\n    result = 1\n    for i in range(2, m + 1):\n        result *= i\n    return result\n"}
+{"i": 192, "passed": true, "code": "def hypotenuse(a, y):\n    return (a * a + y * y) ** 0.5\n"}
+{"i": 193, "passed": true, "code": "def hypot(x, b):\n    return (x * x + b * b) ** 0.5\n"}
+{"i": 194, "passed": true, "code": "def diagonal(a, b):\n    return (a * a + b * b) ** 0.5\n"}
+{"i": 195, "passed": true, "code": "def hypotenuse(x, b):\n    return (x * x + b * b) ** 0.5\n"}
+{"i": 196, "passed": true, "code": "def hypotenuse(x, y):\n    return (x * x + y * y) ** 0.5\n"}
+{"i": 197, "passed": true, "code": "def hypot(x, y):\n    return (x * x + y * y) ** 0.5\n"}
+{"i": 198, "passed": true, "code": "def hypotenuse(a, b):\n    return (a * a + b * b) ** 0.5\n"}
+{"i": 199, "passed": true, "code": "def hypot(a, b):\n    return (a * a + b * b) ** 0.5\n"}
+{"i": 200, "passed": true, "code": "def average3(a, y, c):\n    return (a + y + c) / 3\n"}
+{"i": 201, "passed": true, "code": "def mean3(a, b, c):\n    return (a + b + c) / 3\n"}
+{"i": 202, "passed": true, "code": "def avg_three(a, b, z):\n    return (a + b + z) / 3\n"}
+{"i": 203, "passed": true, "code": "def average3(x, b, c):\n    return (x + b + c) / 3\n"}
+{"i": 204, "passed": true, "code": "def average3(a, b, z):\n    return (a + b + z) / 3\n"}
+{"i": 205, "passed": true, "code": "def mean3(a, b, z):\n    return (a + b + z) / 3\n"}
+{"i": 206, "passed": true, "code": "def average3(x, b, z):\n    return (x + b + z) / 3\n"}
+{"i": 207, "passed": true, "code": "def mean3(a, y, c):\n    return (a + y + c) / 3\n"}
+{"i": 208, "passed": true, "code": "def pct_change(old, new):\n    return (new - old) / old * 100\n"}
+{"i": 209, "passed": true, "code": "def percent_change(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 210, "passed": true, "code": "def change_percent(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 211, "passed": true, "code": "def change_percent(old, new):\n    return (new - old) / old * 100\n"}
+{"i": 212, "passed": true, "code": "def pct_change(prev, new):\n    return (new - prev) / prev * 100\n"}
+{"i": 213, "passed": true, "code": "def change_percent(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 214, "passed": true, "code": "def percent_change(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 215, "passed": true, "code": "def percent_change(prev, new):\n    return (new - prev) / prev * 100\n"}
+{"i": 216, "passed": true, "code": "def find_min(nums):\n    best = nums[0]\n    for v in nums:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 217, "passed": true, "code": "def find_min(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 218, "passed": true, "code": "def smallest(values):\n    best = values[0]\n    for v in values:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 219, "passed": true, "code": "def min_value(nums):\n    best = nums[0]\n    for v in nums:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 220, "passed": true, "code": "def smallest(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 221, "passed": true, "code": "def min_value(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 222, "passed": true, "code": "def find_min(values):\n    best = values[0]\n    for v in values:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 223, "passed": true, "code": "def smallest(nums):\n    best = nums[0]\n    for v in nums:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 224, "passed": true, "code": "def count_even(nums):\n    count = 0\n    for v in nums:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 225, "passed": true, "code": "def num_even(items):\n    count = 0\n    for v in items:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 226, "passed": true, "code": "def evens(items):\n    count = 0\n    for v in items:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 227, "passed": true, "code": "def count_even(items):\n    count = 0\n    for v in items:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 228, "passed": true, "code": "def count_even(values):\n    count = 0\n    for v in values:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 229, "passed": true, "code": "def num_even(values):\n    count = 0\n    for v in values:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 230, "passed": true, "code": "def num_even(nums):\n    count = 0\n    for v in nums:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 231, "passed": true, "code": "def evens(nums):\n    count = 0\n    for v in nums:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 232, "passed": true, "code": "def flip(nums):\n    return nums[::-1]\n"}
+{"i": 233, "passed": true, "code": "def reverse_list(nums):\n    return nums[::-1]\n"}
+{"i": 234, "passed": true, "code": "def flip(values):\n    return values[::-1]\n"}
+{"i": 235, "passed": true, "code": "def reversed_copy(items):\n    return items[::-1]\n"}
+{"i": 236, "passed": true, "code": "def reversed_copy(nums):\n    return nums[::-1]\n"}
+{"i": 237, "passed": true, "code": "def reverse_list(values):\n    return values[::-1]\n"}
+{"i": 238, "passed": true, "code": "def reverse_list(items):\n    return items[::-1]\n"}
+{"i": 239, "passed": true, "code": "def reversed_copy(values):\n    return values[::-1]\n"}
+{"i": 240, "passed": true, "code": "def positives(items):\n    return [v for v in items if v > 0]\n"}
+{"i": 241, "passed": true, "code": "def positives(nums):\n    return [v for v in nums if v > 0]\n"}
+{"i": 242, "passed": true, "code": "def filter_positive(items):\n    return [v for v in items if v > 0]\n"}
+{"i": 243, "passed": true, "code": "def filter_positive(values):\n    return [v for v in values if v > 0]\n"}
+{"i": 244, "passed": true, "code": "def keep_positive(nums):\n    return [v for v in nums if v > 0]\n"}
+{"i": 245, "passed": true, "code": "def positives(values):\n    return [v for v in values if v > 0]\n"}
+{"i": 246, "passed": true, "code": "def filter_positive(nums):\n    return [v for v in nums if v > 0]\n"}
+{"i": 247, "passed": true, "code": "def keep_positive(items):\n    return [v for v in items if v > 0]\n"}
+{"i": 248, "passed": true, "code": "def cumsum(values):\n    out = []\n    total = 0\n    for v in values:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 249, "passed": true, "code": "def running_total(items):\n    out = []\n    total = 0\n    for v in items:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 250, "passed": true, "code": "def cumsum(items):\n    out = []\n    total = 0\n    for v in items:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 251, "passed": true, "code": "def cumulative_sum(values):\n    out = []\n    total = 0\n    for v in values:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 252, "passed": true, "code": "def running_total(values):\n    out = []\n    total = 0\n    for v in values:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 253, "passed": true, "code": "def cumulative_sum(nums):\n    out = []\n    total = 0\n    for v in nums:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 254, "passed": true, "code": "def cumsum(nums):\n    out = []\n    total = 0\n    for v in nums:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 255, "passed": true, "code": "def running_total(nums):\n    out = []\n    total = 0\n    for v in nums:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 256, "passed": true, "code": "def dot(a, b):\n    total = 0\n    for i in range(len(a)):\n        total += a[i] * b[i]\n    return total\n"}
+{"i": 257, "passed": true, "code": "def dot_product(a, v):\n    total = 0\n    for i in range(len(a)):\n        total += a[i] * v[i]\n    return total\n"}
+{"i": 258, "passed": true, "code": "def inner(x, b):\n    total = 0\n    for i in range(len(x)):\n        total += x[i] * b[i]\n    return total\n"}
+{"i": 259, "passed": true, "code": "def dot_product(x, b):\n    total = 0\n    for i in range(len(x)):\n        total += x[i] * b[i]\n    return total\n"}
+{"i": 260, "passed": true, "code": "def dot_product(u, y):\n    total = 0\n    for i in range(len(u)):\n        total += u[i] * y[i]\n    return total\n"}
+{"i": 261, "passed": true, "code": "def inner(x, v):\n    total = 0\n    for i in range(len(x)):\n        total += x[i] * v[i]\n    return total\n"}
+{"i": 262, "passed": true, "code": "def dot_product(u, b):\n    total = 0\n    for i in range(len(u)):\n        total += u[i] * b[i]\n    return total\n"}
+{"i": 263, "passed": true, "code": "def inner(x, y):\n    total = 0\n    for i in range(len(x)):\n        total += x[i] * y[i]\n    return total\n"}
+{"i": 264, "passed": true, "code": "def multiply_all(nums):\n    return [v * 9 for v in nums]\n"}
+{"i": 265, "passed": true, "code": "def multiply_all(nums):\n    return [v * 7 for v in nums]\n"}
+{"i": 266, "passed": true, "code": "def multiply_all(nums):\n    return [v * 4 for v in nums]\n"}
+{"i": 267, "passed": true, "code": "def scale(items):\n    return [v * 10 for v in items]\n"}
+{"i": 268, "passed": true, "code": "def scale(items):\n    return [v * 8 for v in items]\n"}
+{"i": 269, "passed": true, "code": "def multiply_all(items):\n    return [v * 3 for v in items]\n"}
+{"i": 270, "passed": true, "code": "def scale(items):\n    return [v * 3 for v in items]\n"}
+{"i": 271, "passed": true, "code": "def multiply_all(values):\n    return [v * 10 for v in values]\n"}
+{"i": 272, "passed": true, "code": "def total(nums):\n    total = 0\n    for v in nums:\n        total += v\n    return total\n"}
+{"i": 273, "passed": true, "code": "def add_all(values):\n    total = 0\n    for v in values:\n        total += v\n    return total\n"}
+{"i": 274, "passed": true, "code": "def add_all(nums):\n    total = 0\n    for v in nums:\n        total += v\n    return total\n"}
+{"i": 275, "passed": true, "code": "def add_all(items):\n    total = 0\n    for v in items:\n        total += v\n    return total\n"}
+{"i": 276, "passed": true, "code": "def list_sum(items):\n    total = 0\n    for v in items:\n        total += v\n    return total\n"}
+{"i": 277, "passed": true, "code": "def list_sum(nums):\n    total = 0\n    for v in nums:\n        total += v\n    return total\n"}
+{"i": 278, "passed": true, "code": "def list_sum(values):\n    total = 0\n    for v in values:\n        total += v\n    return total\n"}
+{"i": 279, "passed": true, "code": "def total(items):\n    total = 0\n    for v in items:\n        total += v\n    return total\n"}
+{"i": 280, "passed": true, "code": "def num_vowels(s):\n    count = 0\n    for ch in s:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 281, "passed": true, "code": "def num_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 282, "passed": true, "code": "def vowels(word):\n    count = 0\n    for ch in word:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 283, "passed": true, "code": "def vowels(s):\n    count = 0\n    for ch in s:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 284, "passed": true, "code": "def count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 285, "passed": true, "code": "def count_vowels(word):\n    count = 0\n    for ch in word:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 286, "passed": true, "code": "def vowels(text):\n    count = 0\n    for ch in text:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 287, "passed": true, "code": "def count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 288, "passed": true, "code": "def is_palindrome(word):\n    return word == word[::-1]\n"}
+{"i": 289, "passed": true, "code": "def mirror(word):\n    return word == word[::-1]\n"}
+{"i": 290, "passed": true, "code": "def is_palindrome(s):\n    return s == s[::-1]\n"}
+{"i": 291, "passed": true, "code": "def palindrome(word):\n    return word == word[::-1]\n"}
+{"i": 292, "passed": true, "code": "def palindrome(s):\n    return s == s[::-1]\n"}
+{"i": 293, "passed": true, "code": "def mirror(s):\n    return s == s[::-1]\n"}
+{"i": 294, "passed": true, "code": "def palindrome(text):\n    return text == text[::-1]\n"}
+{"i": 295, "passed": true, "code": "def is_palindrome(text):\n    return text == text[::-1]\n"}
+{"i": 296, "passed": true, "code": "def num_words(s):\n    return len(s.split())\n"}
+{"i": 297, "passed": true, "code": "def num_words(line):\n    return len(line.split())\n"}
+{"i": 298, "passed": true, "code": "def count_words(line):\n    return len(line.split())\n"}
+{"i": 299, "passed": true, "code": "def num_words(text):\n    return len(text.split())\n"}
+{"i": 300, "passed": true, "code": "def word_count(line):\n    return len(line.split())\n"}
+{"i": 301, "passed": true, "code": "def word_count(s):\n    return len(s.split())\n"}
+{"i": 302, "passed": true, "code": "def count_words(s):\n    return len(s.split())\n"}
+{"i": 303, "passed": true, "code": "def count_words(text):\n    return len(text.split())\n"}
+{"i": 304, "passed": true, "code": "def get_value(line):\n    return line.split('=')[1]\n"}
+{"i": 305, "passed": true, "code": "def parse_value(msg):\n    return msg.split('=')[1]\n"}
+{"i": 306, "passed": true, "code": "def parse_value(line):\n    return line.split('=')[1]\n"}
+{"i": 307, "passed": true, "code": "def get_value(msg):\n    return msg.split('=')[1]\n"}
+{"i": 308, "passed": true, "code": "def kv_value(msg):\n    return msg.split('=')[1]\n"}
+{"i": 309, "passed": true, "code": "def kv_value(s):\n    return s.split('=')[1]\n"}
+{"i": 310, "passed": true, "code": "def parse_value(s):\n    return s.split('=')[1]\n"}
+{"i": 311, "passed": true, "code": "def get_value(s):\n    return s.split('=')[1]\n"}
+{"i": 312, "passed": true, "code": "def tidy(s):\n    return s.strip().lower()\n"}
+{"i": 313, "passed": true, "code": "def clean(s):\n    return s.strip().lower()\n"}
+{"i": 314, "passed": true, "code": "def clean(text):\n    return text.strip().lower()\n"}
+{"i": 315, "passed": true, "code": "def tidy(cmd):\n    return cmd.strip().lower()\n"}
+{"i": 316, "passed": true, "code": "def normalize(cmd):\n    return cmd.strip().lower()\n"}
+{"i": 317, "passed": true, "code": "def normalize(text):\n    return text.strip().lower()\n"}
+{"i": 318, "passed": true, "code": "def normalize(s):\n    return s.strip().lower()\n"}
+{"i": 319, "passed": true, "code": "def clean(cmd):\n    return cmd.strip().lower()\n"}
+{"i": 320, "passed": true, "code": "def is_command(s):\n    return s.startswith('$GP')\n"}
+{"i": 321, "passed": true, "code": "def has_prefix(msg):\n    return msg.startswith('AT')\n"}
+{"i": 322, "passed": true, "code": "def is_command(msg):\n    return msg.startswith('OK')\n"}
+{"i": 323, "passed": true, "code": "def starts_with(msg):\n    return msg.startswith('$GP')\n"}
+{"i": 324, "passed": true, "code": "def starts_with(text):\n    return text.startswith('AT')\n"}
+{"i": 325, "passed": true, "code": "def has_prefix(msg):\n    return msg.startswith('GET')\n"}
+{"i": 326, "passed": true, "code": "def starts_with(s):\n    return s.startswith('OK')\n"}
+{"i": 327, "passed": true, "code": "def starts_with(text):\n    return text.startswith('GET')\n"}
+{"i": 328, "passed": true, "code": "def fact_r(n):\n    if n <= 1:\n        return 1\n    return n * fact_r(n - 1)\n"}
+{"i": 329, "passed": true, "code": "def rfact(k):\n    if k <= 1:\n        return 1\n    return k * rfact(k - 1)\n"}
+{"i": 330, "passed": true, "code": "def factorial_rec(k):\n    if k <= 1:\n        return 1\n    return k * factorial_rec(k - 1)\n"}
+{"i": 331, "passed": true, "code": "def fact_r(k):\n    if k <= 1:\n        return 1\n    return k * fact_r(k - 1)\n"}
+{"i": 332, "passed": true, "code": "def rfact(m):\n    if m <= 1:\n        return 1\n    return m * rfact(m - 1)\n"}
+{"i": 333, "passed": true, "code": "def fact_r(m):\n    if m <= 1:\n        return 1\n    return m * fact_r(m - 1)\n"}
+{"i": 334, "passed": true, "code": "def factorial_rec(n):\n    if n <= 1:\n        return 1\n    return n * factorial_rec(n - 1)\n"}
+{"i": 335, "passed": true, "code": "def factorial_rec(m):\n    if m <= 1:\n        return 1\n    return m * factorial_rec(m - 1)\n"}
+{"i": 336, "passed": true, "code": "def fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n"}
+{"i": 337, "passed": true, "code": "def fib(k):\n    if k < 2:\n        return k\n    return fib(k - 1) + fib(k - 2)\n"}
+{"i": 338, "passed": true, "code": "def fibo(n):\n    if n < 2:\n        return n\n    return fibo(n - 1) + fibo(n - 2)\n"}
+{"i": 339, "passed": true, "code": "def fibonacci(k):\n    if k < 2:\n        return k\n    return fibonacci(k - 1) + fibonacci(k - 2)\n"}
+{"i": 340, "passed": true, "code": "def fibo(m):\n    if m < 2:\n        return m\n    return fibo(m - 1) + fibo(m - 2)\n"}
+{"i": 341, "passed": true, "code": "def fibonacci(m):\n    if m < 2:\n        return m\n    return fibonacci(m - 1) + fibonacci(m - 2)\n"}
+{"i": 342, "passed": true, "code": "def fib(m):\n    if m < 2:\n        return m\n    return fib(m - 1) + fib(m - 2)\n"}
+{"i": 343, "passed": true, "code": "def fibo(k):\n    if k < 2:\n        return k\n    return fibo(k - 1) + fibo(k - 2)\n"}
+{"i": 344, "passed": true, "code": "def pow_rec(b, exp):\n    if exp == 0:\n        return 1\n    return b * pow_rec(b, exp - 1)\n"}
+{"i": 345, "passed": true, "code": "def power(x, e):\n    if e == 0:\n        return 1\n    return x * power(x, e - 1)\n"}
+{"i": 346, "passed": true, "code": "def power(base, exp):\n    if exp == 0:\n        return 1\n    return base * power(base, exp - 1)\n"}
+{"i": 347, "passed": true, "code": "def pow_rec(b, n):\n    if n == 0:\n        return 1\n    return b * pow_rec(b, n - 1)\n"}
+{"i": 348, "passed": true, "code": "def pow_rec(x, exp):\n    if exp == 0:\n        return 1\n    return x * pow_rec(x, exp - 1)\n"}
+{"i": 349, "passed": true, "code": "def raise_to(base, exp):\n    if exp == 0:\n        return 1\n    return base * raise_to(base, exp - 1)\n"}
+{"i": 350, "passed": true, "code": "def raise_to(b, exp):\n    if exp == 0:\n        return 1\n    return b * raise_to(b, exp - 1)\n"}
+{"i": 351, "passed": true, "code": "def power(x, n):\n    if n == 0:\n        return 1\n    return x * power(x, n - 1)\n"}
+{"i": 352, "passed": true, "code": "def digits_total(num):\n    if num < 10:\n        return num\n    return num % 10 + digits_total(num // 10)\n"}
+{"i": 353, "passed": true, "code": "def digits_total(x):\n    if x < 10:\n        return x\n    return x % 10 + digits_total(x // 10)\n"}
+{"i": 354, "passed": true, "code": "def rsum_digits(n):\n    if n < 10:\n        return n\n    return n % 10 + rsum_digits(n // 10)\n"}
+{"i": 355, "passed": true, "code": "def digits_total(n):\n    if n < 10:\n        return n\n    return n % 10 + digits_total(n // 10)\n"}
+{"i": 356, "passed": true, "code": "def rsum_digits(num):\n    if num < 10:\n        return num\n    return num % 10 + rsum_digits(num // 10)\n"}
+{"i": 357, "passed": true, "code": "def rsum_digits(x):\n    if x < 10:\n        return x\n    return x % 10 + rsum_digits(x // 10)\n"}
+{"i": 358, "passed": true, "code": "def digit_sum_rec(num):\n    if num < 10:\n        return num\n    return num % 10 + digit_sum_rec(num // 10)\n"}
+{"i": 359, "passed": true, "code": "def digit_sum_rec(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum_rec(n // 10)\n"}
+{"i": 360, "passed": true, "code": "def to_binary(x):\n    bits = ''\n    while x > 0:\n        bits = str(x % 2) + bits\n        x //= 2\n    return bits\n"}
+{"i": 361, "passed": true, "code": "def to_binary(n):\n    bits = ''\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    return bits\n"}
+{"i": 362, "passed": true, "code": "def bin_str(n):\n    bits = ''\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    return bits\n"}
+{"i": 363, "passed": true, "code": "def to_binary(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 364, "passed": true, "code": "def bin_str(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 365, "passed": true, "code": "def binary_string(x):\n    bits = ''\n    while x > 0:\n        bits = str(x % 2) + bits\n        x //= 2\n    return bits\n"}
+{"i": 366, "passed": true, "code": "def binary_string(value):\n    bits = ''\n    while value > 0:\n        bits = str(value % 2) + bits\n        value //= 2\n    return bits\n"}
+{"i": 367, "passed": true, "code": "def bin_str(x):\n    bits = ''\n    while x > 0:\n        bits = str(x % 2) + bits\n        x //= 2\n    return bits\n"}
+{"i": 368, "passed": true, "code": "def triangular(m):\n    if m == 0:\n        return 0\n    return m + triangular(m - 1)\n"}
+{"i": 369, "passed": true, "code": "def triangle_number(m):\n    if m == 0:\n        return 0\n    return m + triangle_number(m - 1)\n"}
+{"i": 370, "passed": true, "code": "def tri(n):\n    if n == 0:\n        return 0\n    return n + tri(n - 1)\n"}
+{"i": 371, "passed": true, "code": "def triangular(k):\n    if k == 0:\n        return 0\n    return k + triangular(k - 1)\n"}
+{"i": 372, "passed": true, "code": "def triangle_number(n):\n    if n == 0:\n        return 0\n    return n + triangle_number(n - 1)\n"}
+{"i": 373, "passed": true, "code": "def tri(k):\n    if k == 0:\n        return 0\n    return k + tri(k - 1)\n"}
+{"i": 374, "passed": true, "code": "def triangular(n):\n    if n == 0:\n        return 0\n    return n + triangular(n - 1)\n"}
+{"i": 375, "passed": true, "code": "def tri(m):\n    if m == 0:\n        return 0\n    return m + tri(m - 1)\n"}
+{"i": 376, "passed": true, "code": "def gcd_rec(a, b):\n    if b == 0:\n        return a\n    return gcd_rec(b, a % b)\n"}
+{"i": 377, "passed": true, "code": "def euclid(a, b):\n    if b == 0:\n        return a\n    return euclid(b, a % b)\n"}
+{"i": 378, "passed": true, "code": "def euclid(x, b):\n    if b == 0:\n        return x\n    return euclid(b, x % b)\n"}
+{"i": 379, "passed": true, "code": "def gcd_rec(x, b):\n    if b == 0:\n        return x\n    return gcd_rec(b, x % b)\n"}
+{"i": 380, "passed": true, "code": "def rgcd(a, b):\n    if b == 0:\n        return a\n    return rgcd(b, a % b)\n"}
+{"i": 381, "passed": true, "code": "def euclid(x, y):\n    if y == 0:\n        return x\n    return euclid(y, x % y)\n"}
+{"i": 382, "passed": true, "code": "def rgcd(x, b):\n    if b == 0:\n        return x\n    return rgcd(b, x % b)\n"}
+{"i": 383, "passed": true, "code": "def gcd_rec(x, y):\n    if y == 0:\n        return x\n    return gcd_rec(y, x % y)\n"}

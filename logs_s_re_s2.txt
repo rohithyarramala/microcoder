@@ -1,0 +1,19 @@
+gen=7664 repair=77754
+params 529056
+step 0 loss 0.0474 0s
+step 100 loss 0.0043 10s
+step 200 loss 0.0098 19s
+step 300 loss 0.0006 29s
+step 400 loss 0.0052 38s
+step 500 loss 0.0022 47s
+step 600 loss 0.0015 57s
+step 700 loss 0.0003 67s
+step 800 loss 0.0003 76s
+step 900 loss 0.0002 86s
+step 1000 loss 0.0063 96s
+step 1100 loss 0.0001 106s
+step 1200 loss 0.0001 116s
+step 1300 loss 0.0000 126s
+step 1400 loss 0.0001 136s
+step 1499 loss 0.0001 147s
+saved s_re_s2 147s

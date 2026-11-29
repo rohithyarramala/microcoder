@@ -53,7 +53,7 @@ def main():
     ap.add_argument("--heads", type=int, default=4)
     ap.add_argument("--ctx", type=int, default=256)
     ap.add_argument("--tok", default="data/tok2048.json")
-    ap.add_argument("--mix", default="gen+repair", help="gen | gen+repair | gen+repair+self")
+    ap.add_argument("--mix", default="gen+repair", help="gen | gen+repair | gen+repair+self | gen+repair+ret")
     ap.add_argument("--repair_frac", type=float, default=0.5)
     ap.add_argument("--steps", type=int, default=4000)
     ap.add_argument("--bs", type=int, default=48)
@@ -72,6 +72,8 @@ def main():
     rep = load(f"{a.data}/train_repair.jsonl") if "repair" in a.mix else []
     if "name" in a.mix:
         rep += load(f"{a.data}/train_repair_name.jsonl")
+    if "ret" in a.mix:
+        rep += load(f"{a.data}/train_retedit.jsonl") * 5  # retrieve-then-edit examples, weighted ~1:1 with repair
     if "self" in a.mix:
         rep += load(f"{a.data}/train_selfrepair.jsonl") * 3  # upweight the model's own error distribution
     G = encode_rows(tok, [gen_text(r["instr"], r["code"]) for r in gen], a.ctx)
