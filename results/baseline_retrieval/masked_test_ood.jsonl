@@ -1,0 +1,240 @@
+{"i": 0, "family": "adc_to_volts", "matched": "over_limit", "passed": false, "code": "def raw_to_voltage(raw):\n    return raw > 12\n"}
+{"i": 1, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_to_volts(reading):\n    return reading * 9 / 5 + 32\n"}
+{"i": 2, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_volts(raw):\n    return raw * 9 / 5 + 32\n"}
+{"i": 3, "family": "adc_to_volts", "matched": "clear_bit", "passed": false, "code": "def adc_to_volts(reading):\n    return reading & ~(1 << 0)\n"}
+{"i": 4, "family": "adc_to_volts", "matched": "sum_checksum", "passed": false, "code": "def raw_to_voltage(raw):\n    return sum(raw) % 256\n"}
+{"i": 5, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_to_volts(reading):\n    return reading * 9 / 5 + 32\n"}
+{"i": 6, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_to_volts(reading):\n    return reading * 9 / 5 + 32\n"}
+{"i": 7, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_to_volts(reading):\n    return reading * 9 / 5 + 32\n"}
+{"i": 8, "family": "adc_to_volts", "matched": "clear_bit", "passed": false, "code": "def adc_to_volts(raw):\n    return raw & ~(1 << 0)\n"}
+{"i": 9, "family": "adc_to_volts", "matched": "sum_checksum", "passed": false, "code": "def raw_to_voltage(raw):\n    return sum(raw) % 256\n"}
+{"i": 10, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def raw_to_voltage(reading):\n    return reading * 9 / 5 + 32\n"}
+{"i": 11, "family": "adc_to_volts", "matched": "sum_checksum", "passed": false, "code": "def adc_to_volts(raw):\n    return sum(raw) % 256\n"}
+{"i": 12, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_volts(adc):\n    return adc * 9 / 5 + 32\n"}
+{"i": 13, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_volts(reading):\n    return reading * 9 / 5 + 32\n"}
+{"i": 14, "family": "adc_to_volts", "matched": "c_to_f", "passed": false, "code": "def adc_volts(reading):\n    return reading * 9 / 5 + 32\n"}
+{"i": 15, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def window_mean(values):\n    tail = values[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 16, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def smooth(readings):\n    tail = readings[-3:]\n    if len(tail) < 3:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 17, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def moving_average(values):\n    tail = values[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 18, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def window_mean(samples):\n    tail = samples[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 19, "family": "moving_avg", "matched": "mean_in_range", "passed": false, "code": "def smooth(values):\n    good = [v for v in values if -7 <= v <= 51]\n    if len(good) == 0:\n        return 0\n    return sum(good) / len(good)\n"}
+{"i": 20, "family": "moving_avg", "matched": "median", "passed": false, "code": "def window_mean(readings):\n    s = sorted(readings)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 21, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def window_mean(samples):\n    tail = samples[-5:]\n    if len(tail) < 5:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 22, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def window_mean(samples):\n    tail = samples[-4:]\n    if len(tail) < 4:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 23, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def moving_average(samples):\n    tail = samples[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 24, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def smooth(samples):\n    tail = samples[-5:]\n    if len(tail) < 5:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 25, "family": "moving_avg", "matched": "median", "passed": false, "code": "def moving_average(samples):\n    s = sorted(samples)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 26, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def moving_average(values):\n    tail = values[-5:]\n    if len(tail) < 5:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 27, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def moving_average(samples):\n    tail = samples[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 28, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def smooth(samples):\n    tail = samples[-5:]\n    if len(tail) < 5:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 29, "family": "moving_avg", "matched": "is_stable", "passed": false, "code": "def moving_average(values):\n    tail = values[-5:]\n    if len(tail) < 5:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 30, "family": "map_range", "matched": "pct_change", "passed": false, "code": "def remap(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 31, "family": "map_range", "matched": "xor_checksum", "passed": false, "code": "def rescale(value):\n    c = 0\n    for b in value:\n        c ^= b\n    return c\n"}
+{"i": 32, "family": "map_range", "matched": "clamp", "passed": false, "code": "def rescale(v):\n    if v < 10:\n        return 10\n    if v > 34:\n        return 34\n    return v\n"}
+{"i": 33, "family": "map_range", "matched": "pct_change", "passed": false, "code": "def rescale(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 34, "family": "map_range", "matched": "xor_checksum", "passed": false, "code": "def map_range(value):\n    c = 0\n    for b in value:\n        c ^= b\n    return c\n"}
+{"i": 35, "family": "map_range", "matched": "pct_change", "passed": false, "code": "def remap(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 36, "family": "map_range", "matched": "clamp", "passed": false, "code": "def map_range(v):\n    if v < 0:\n        return 0\n    if v > 71:\n        return 71\n    return v\n"}
+{"i": 37, "family": "map_range", "matched": "clamp", "passed": false, "code": "def remap(x):\n    if x < 0:\n        return 0\n    if x > 71:\n        return 71\n    return x\n"}
+{"i": 38, "family": "map_range", "matched": "xor_checksum", "passed": false, "code": "def rescale(v):\n    c = 0\n    for b in v:\n        c ^= b\n    return c\n"}
+{"i": 39, "family": "map_range", "matched": "pct_change", "passed": false, "code": "def remap(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 40, "family": "map_range", "matched": "pct_change", "passed": false, "code": "def rescale(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 41, "family": "map_range", "matched": "clamp", "passed": false, "code": "def map_range(x):\n    if x < 0:\n        return 0\n    if x > 71:\n        return 71\n    return x\n"}
+{"i": 42, "family": "map_range", "matched": "clamp", "passed": false, "code": "def map_range(x):\n    if x < 0:\n        return 0\n    if x > 71:\n        return 71\n    return x\n"}
+{"i": 43, "family": "map_range", "matched": "clamp", "passed": false, "code": "def remap(value):\n    if value < 10:\n        return 10\n    if value > 34:\n        return 34\n    return value\n"}
+{"i": 44, "family": "map_range", "matched": "clamp", "passed": false, "code": "def remap(x):\n    if x < 0:\n        return 0\n    if x > 71:\n        return 71\n    return x\n"}
+{"i": 45, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_percent(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 46, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_percent(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 47, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_percent(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 48, "family": "battery_pct", "matched": "clamp", "passed": false, "code": "def battery_level(voltage):\n    if voltage < -29:\n        return -29\n    if voltage > 100:\n        return 100\n    return voltage\n"}
+{"i": 49, "family": "battery_pct", "matched": "clamp", "passed": false, "code": "def battery_level(voltage):\n    if voltage < -29:\n        return -29\n    if voltage > 100:\n        return 100\n    return voltage\n"}
+{"i": 50, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_percent(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 51, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_percent(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 52, "family": "battery_pct", "matched": "clamp", "passed": false, "code": "def battery_level(v):\n    if v < -29:\n        return -29\n    if v > 100:\n        return 100\n    return v\n"}
+{"i": 53, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_percent(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 54, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def soc(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 55, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_percent(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 56, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_level(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 57, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def soc(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 58, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def battery_level(prev, cur):\n    return (cur - prev) / prev * 100\n"}
+{"i": 59, "family": "battery_pct", "matched": "pct_change", "passed": false, "code": "def soc(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 60, "family": "bytes_to_u16", "matched": "avg3", "passed": false, "code": "def join_bytes(x, b, c):\n    return (x + b + c) / 3\n"}
+{"i": 61, "family": "bytes_to_u16", "matched": "xor_checksum", "passed": false, "code": "def word(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 62, "family": "bytes_to_u16", "matched": "is_prime", "passed": false, "code": "def to_u16(x):\n    if x < 2:\n        return False\n    i = 2\n    while i * i <= x:\n        if x % i == 0:\n            return False\n        i += 1\n    return True\n"}
+{"i": 63, "family": "bytes_to_u16", "matched": "xor_checksum", "passed": false, "code": "def join_bytes(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 64, "family": "bytes_to_u16", "matched": "avg3", "passed": false, "code": "def join_bytes(x, b, c):\n    return (x + b + c) / 3\n"}
+{"i": 65, "family": "bytes_to_u16", "matched": "avg3", "passed": false, "code": "def to_u16(x, b, c):\n    return (x + b + c) / 3\n"}
+{"i": 66, "family": "bytes_to_u16", "matched": "xor_checksum", "passed": false, "code": "def to_u16(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 67, "family": "bytes_to_u16", "matched": "xor_checksum", "passed": false, "code": "def word(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 68, "family": "bytes_to_u16", "matched": "xor_checksum", "passed": false, "code": "def word(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 69, "family": "bytes_to_u16", "matched": "avg3", "passed": false, "code": "def to_u16(x, b, c):\n    return (x + b + c) / 3\n"}
+{"i": 70, "family": "bytes_to_u16", "matched": "xor_checksum", "passed": false, "code": "def join_bytes(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 71, "family": "bytes_to_u16", "matched": "avg3", "passed": false, "code": "def to_u16(x, b, c):\n    return (x + b + c) / 3\n"}
+{"i": 72, "family": "bytes_to_u16", "matched": "xor_checksum", "passed": false, "code": "def to_u16(data):\n    c = 0\n    for b in data:\n        c ^= b\n    return c\n"}
+{"i": 73, "family": "bytes_to_u16", "matched": "c_to_f", "passed": false, "code": "def word(celsius):\n    return celsius * 9 / 5 + 32\n"}
+{"i": 74, "family": "bytes_to_u16", "matched": "avg3", "passed": false, "code": "def join_bytes(x, b, c):\n    return (x + b + c) / 3\n"}
+{"i": 75, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(reg):\n    return reg | (1 << 6)\n"}
+{"i": 76, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def bit_is_set(status):\n    return status | (1 << 2)\n"}
+{"i": 77, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(value):\n    return value | (1 << 7)\n"}
+{"i": 78, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(value):\n    return value | (1 << 4)\n"}
+{"i": 79, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(reg):\n    return reg | (1 << 7)\n"}
+{"i": 80, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(value):\n    return value | (1 << 2)\n"}
+{"i": 81, "family": "bit_is_set", "matched": "clear_bit", "passed": false, "code": "def test_bit(value):\n    return value & ~(1 << 6)\n"}
+{"i": 82, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(status):\n    return status | (1 << 6)\n"}
+{"i": 83, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(reg):\n    return reg | (1 << 4)\n"}
+{"i": 84, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def test_bit(reg):\n    return reg | (1 << 2)\n"}
+{"i": 85, "family": "bit_is_set", "matched": "clear_bit", "passed": false, "code": "def test_bit(reg):\n    return reg & ~(1 << 1)\n"}
+{"i": 86, "family": "bit_is_set", "matched": "clear_bit", "passed": false, "code": "def test_bit(status):\n    return status & ~(1 << 6)\n"}
+{"i": 87, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def bit_is_set(status):\n    return status | (1 << 6)\n"}
+{"i": 88, "family": "bit_is_set", "matched": "set_bit", "passed": false, "code": "def flag_on(status):\n    return status | (1 << 4)\n"}
+{"i": 89, "family": "bit_is_set", "matched": "factorial_iter", "passed": false, "code": "def flag_on(status):\n    result = 1\n    for i in range(2, status + 1):\n        result *= i\n    return result\n"}
+{"i": 90, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def sum_of_squares(m):\n    sum_of_squares = 0\n    for v in m:\n        sum_of_squares += v\n    return sum_of_squares\n"}
+{"i": 91, "family": "sum_squares", "matched": "factorial_iter", "passed": false, "code": "def sum_squares(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n"}
+{"i": 92, "family": "sum_squares", "matched": "factorial_iter", "passed": false, "code": "def sum_of_squares(m):\n    result = 1\n    for i in range(2, m + 1):\n        result *= i\n    return result\n"}
+{"i": 93, "family": "sum_squares", "matched": "cumsum", "passed": false, "code": "def square_sum(n):\n    out = []\n    total = 0\n    for v in n:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 94, "family": "sum_squares", "matched": "cumsum", "passed": false, "code": "def sum_squares(m):\n    out = []\n    total = 0\n    for v in m:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 95, "family": "sum_squares", "matched": "cumsum", "passed": false, "code": "def square_sum(m):\n    out = []\n    total = 0\n    for v in m:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 96, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def sum_squares(n):\n    sum_squares = 0\n    for v in n:\n        sum_squares += v\n    return sum_squares\n"}
+{"i": 97, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def sum_squares(n):\n    sum_squares = 0\n    for v in n:\n        sum_squares += v\n    return sum_squares\n"}
+{"i": 98, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def sum_of_squares(k):\n    sum_of_squares = 0\n    for v in k:\n        sum_of_squares += v\n    return sum_of_squares\n"}
+{"i": 99, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def square_sum(n):\n    square_sum = 0\n    for v in n:\n        square_sum += v\n    return square_sum\n"}
+{"i": 100, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def square_sum(m):\n    square_sum = 0\n    for v in m:\n        square_sum += v\n    return square_sum\n"}
+{"i": 101, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def sum_squares(k):\n    sum_squares = 0\n    for v in k:\n        sum_squares += v\n    return sum_squares\n"}
+{"i": 102, "family": "sum_squares", "matched": "factorial_iter", "passed": false, "code": "def square_sum(k):\n    result = 1\n    for i in range(2, k + 1):\n        result *= i\n    return result\n"}
+{"i": 103, "family": "sum_squares", "matched": "list_sum", "passed": false, "code": "def sum_of_squares(m):\n    sum_of_squares = 0\n    for v in m:\n        sum_of_squares += v\n    return sum_of_squares\n"}
+{"i": 104, "family": "sum_squares", "matched": "cumsum", "passed": false, "code": "def sum_of_squares(n):\n    out = []\n    total = 0\n    for v in n:\n        total += v\n        out.append(total)\n    return out\n"}
+{"i": 105, "family": "circle_area", "matched": "hypotenuse", "passed": false, "code": "def circle_area(x, b):\n    return (x * x + b * b) ** 0.5\n"}
+{"i": 106, "family": "circle_area", "matched": "factorial_iter", "passed": false, "code": "def circle_area(radius):\n    result = 1\n    for i in range(2, radius + 1):\n        result *= i\n    return result\n"}
+{"i": 107, "family": "circle_area", "matched": "hypotenuse", "passed": false, "code": "def circle_area(a, y):\n    return (a * a + y * y) ** 0.5\n"}
+{"i": 108, "family": "circle_area", "matched": "factorial_iter", "passed": false, "code": "def area_circle(radius):\n    result = 1\n    for i in range(2, radius + 1):\n        result *= i\n    return result\n"}
+{"i": 109, "family": "circle_area", "matched": "hypotenuse", "passed": false, "code": "def area_circle(a, y):\n    return (a * a + y * y) ** 0.5\n"}
+{"i": 110, "family": "circle_area", "matched": "factorial_iter", "passed": false, "code": "def area_circle(r):\n    result = 1\n    for i in range(2, r + 1):\n        result *= i\n    return result\n"}
+{"i": 111, "family": "circle_area", "matched": "hypotenuse", "passed": false, "code": "def disc_area(x, b):\n    return (x * x + b * b) ** 0.5\n"}
+{"i": 112, "family": "circle_area", "matched": "hypotenuse", "passed": false, "code": "def area_circle(x, b):\n    return (x * x + b * b) ** 0.5\n"}
+{"i": 113, "family": "circle_area", "matched": "is_even", "passed": false, "code": "def disc_area(r):\n    return r % 2 == 0\n"}
+{"i": 114, "family": "circle_area", "matched": "hypotenuse", "passed": false, "code": "def disc_area(a, y):\n    return (a * a + y * y) ** 0.5\n"}
+{"i": 115, "family": "circle_area", "matched": "is_even", "passed": false, "code": "def circle_area(radius):\n    return radius % 2 == 0\n"}
+{"i": 116, "family": "circle_area", "matched": "factorial_iter", "passed": false, "code": "def circle_area(r):\n    result = 1\n    for i in range(2, r + 1):\n        result *= i\n    return result\n"}
+{"i": 117, "family": "circle_area", "matched": "is_even", "passed": false, "code": "def disc_area(radius):\n    return radius % 2 == 0\n"}
+{"i": 118, "family": "circle_area", "matched": "hypotenuse", "passed": false, "code": "def disc_area(a, y):\n    return (a * a + y * y) ** 0.5\n"}
+{"i": 119, "family": "circle_area", "matched": "is_even", "passed": false, "code": "def circle_area(r):\n    return r % 2 == 0\n"}
+{"i": 120, "family": "rect_perimeter", "matched": "is_stable", "passed": false, "code": "def perimeter(readings):\n    tail = readings[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 121, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rect_perimeter(w, height):\n    return (w * w + height * height) ** 0.5\n"}
+{"i": 122, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rectangle_perimeter(w, h):\n    return (w * w + h * h) ** 0.5\n"}
+{"i": 123, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rectangle_perimeter(w, h):\n    return (w * w + h * h) ** 0.5\n"}
+{"i": 124, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def perimeter(width, height):\n    return (width * width + height * height) ** 0.5\n"}
+{"i": 125, "family": "rect_perimeter", "matched": "is_stable", "passed": false, "code": "def rectangle_perimeter(readings):\n    tail = readings[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 126, "family": "rect_perimeter", "matched": "is_stable", "passed": false, "code": "def rectangle_perimeter(readings):\n    tail = readings[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 127, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rect_perimeter(width, h):\n    return (width * width + h * h) ** 0.5\n"}
+{"i": 128, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rect_perimeter(width, height):\n    return (width * width + height * height) ** 0.5\n"}
+{"i": 129, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rectangle_perimeter(width, height):\n    return (width * width + height * height) ** 0.5\n"}
+{"i": 130, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rect_perimeter(w, h):\n    return (w * w + h * h) ** 0.5\n"}
+{"i": 131, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def perimeter(width, height):\n    return (width * width + height * height) ** 0.5\n"}
+{"i": 132, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rectangle_perimeter(width, height):\n    return (width * width + height * height) ** 0.5\n"}
+{"i": 133, "family": "rect_perimeter", "matched": "hypotenuse", "passed": false, "code": "def rect_perimeter(width, height):\n    return (width * width + height * height) ** 0.5\n"}
+{"i": 134, "family": "rect_perimeter", "matched": "is_stable", "passed": false, "code": "def rect_perimeter(readings):\n    tail = readings[-2:]\n    if len(tail) < 2:\n        return False\n    for v in tail:\n        if v != tail[0]:\n            return False\n    return True\n"}
+{"i": 135, "family": "list_max", "matched": "list_min", "passed": false, "code": "def find_max(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 136, "family": "list_max", "matched": "gcd", "passed": false, "code": "def find_max(x, y):\n    while y != 0:\n        x, y = y, x % y\n    return x\n"}
+{"i": 137, "family": "list_max", "matched": "list_min", "passed": false, "code": "def max_value(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 138, "family": "list_max", "matched": "list_min", "passed": false, "code": "def max_value(nums):\n    best = nums[0]\n    for v in nums:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 139, "family": "list_max", "matched": "list_min", "passed": false, "code": "def find_max(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 140, "family": "list_max", "matched": "list_min", "passed": false, "code": "def max_value(values):\n    best = values[0]\n    for v in values:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 141, "family": "list_max", "matched": "list_min", "passed": false, "code": "def find_max(values):\n    best = values[0]\n    for v in values:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 142, "family": "list_max", "matched": "list_min", "passed": false, "code": "def largest(values):\n    best = values[0]\n    for v in values:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 143, "family": "list_max", "matched": "list_min", "passed": false, "code": "def max_value(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 144, "family": "list_max", "matched": "list_min", "passed": false, "code": "def largest(items):\n    best = items[0]\n    for v in items:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 145, "family": "list_max", "matched": "gcd", "passed": false, "code": "def max_value(x, y):\n    while y != 0:\n        x, y = y, x % y\n    return x\n"}
+{"i": 146, "family": "list_max", "matched": "list_min", "passed": false, "code": "def largest(nums):\n    best = nums[0]\n    for v in nums:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 147, "family": "list_max", "matched": "list_min", "passed": false, "code": "def find_max(values):\n    best = values[0]\n    for v in values:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 148, "family": "list_max", "matched": "list_min", "passed": false, "code": "def largest(values):\n    best = values[0]\n    for v in values:\n        if v < best:\n            best = v\n    return best\n"}
+{"i": 149, "family": "list_max", "matched": "gcd", "passed": false, "code": "def max_value(x, y):\n    while y != 0:\n        x, y = y, x % y\n    return x\n"}
+{"i": 150, "family": "dedupe", "matched": "positives", "passed": false, "code": "def remove_duplicates(nums):\n    return [v for v in nums if v > 0]\n"}
+{"i": 151, "family": "dedupe", "matched": "scale_list", "passed": false, "code": "def remove_duplicates(nums):\n    return [v * 2 for v in nums]\n"}
+{"i": 152, "family": "dedupe", "matched": "positives", "passed": false, "code": "def remove_duplicates(values):\n    return [v for v in values if v > 0]\n"}
+{"i": 153, "family": "dedupe", "matched": "pct_change", "passed": false, "code": "def unique(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 154, "family": "dedupe", "matched": "positives", "passed": false, "code": "def unique(nums):\n    return [v for v in nums if v > 0]\n"}
+{"i": 155, "family": "dedupe", "matched": "reverse_list", "passed": false, "code": "def remove_duplicates(items):\n    return items[::-1]\n"}
+{"i": 156, "family": "dedupe", "matched": "pct_change", "passed": false, "code": "def unique(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 157, "family": "dedupe", "matched": "scale_list", "passed": false, "code": "def unique(values):\n    return [v * 2 for v in values]\n"}
+{"i": 158, "family": "dedupe", "matched": "reverse_list", "passed": false, "code": "def unique(items):\n    return items[::-1]\n"}
+{"i": 159, "family": "dedupe", "matched": "pct_change", "passed": false, "code": "def remove_duplicates(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 160, "family": "dedupe", "matched": "positives", "passed": false, "code": "def remove_duplicates(items):\n    return [v for v in items if v > 0]\n"}
+{"i": 161, "family": "dedupe", "matched": "reverse_list", "passed": false, "code": "def remove_duplicates(nums):\n    return nums[::-1]\n"}
+{"i": 162, "family": "dedupe", "matched": "positives", "passed": false, "code": "def dedupe(nums):\n    return [v for v in nums if v > 0]\n"}
+{"i": 163, "family": "dedupe", "matched": "positives", "passed": false, "code": "def dedupe(items):\n    return [v for v in items if v > 0]\n"}
+{"i": 164, "family": "dedupe", "matched": "pct_change", "passed": false, "code": "def dedupe(old, cur):\n    return (cur - old) / old * 100\n"}
+{"i": 165, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def index_of_max(nums):\n    best = 0\n    for i in range(1, len(nums)):\n        d = abs(nums[i] - nums[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 166, "family": "argmax", "matched": "count_peaks", "passed": false, "code": "def argmax(items):\n    count = 0\n    for i in range(1, len(items) - 1):\n        if items[i] > items[i - 1] and items[i] > items[i + 1]:\n            count += 1\n    return count\n"}
+{"i": 167, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def max_index(items):\n    best = 0\n    for i in range(1, len(items)):\n        d = abs(items[i] - items[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 168, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def max_index(values):\n    best = 0\n    for i in range(1, len(values)):\n        d = abs(values[i] - values[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 169, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def max_index(items):\n    best = 0\n    for i in range(1, len(items)):\n        d = abs(items[i] - items[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 170, "family": "argmax", "matched": "count_peaks", "passed": false, "code": "def index_of_max(nums):\n    count = 0\n    for i in range(1, len(nums) - 1):\n        if nums[i] > nums[i - 1] and nums[i] > nums[i + 1]:\n            count += 1\n    return count\n"}
+{"i": 171, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def max_index(items):\n    best = 0\n    for i in range(1, len(items)):\n        d = abs(items[i] - items[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 172, "family": "argmax", "matched": "count_peaks", "passed": false, "code": "def max_index(items):\n    count = 0\n    for i in range(1, len(items) - 1):\n        if items[i] > items[i - 1] and items[i] > items[i + 1]:\n            count += 1\n    return count\n"}
+{"i": 173, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def argmax(nums):\n    best = 0\n    for i in range(1, len(nums)):\n        d = abs(nums[i] - nums[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 174, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def argmax(nums):\n    best = 0\n    for i in range(1, len(nums)):\n        d = abs(nums[i] - nums[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 175, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def index_of_max(items):\n    best = 0\n    for i in range(1, len(items)):\n        d = abs(items[i] - items[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 176, "family": "argmax", "matched": "count_peaks", "passed": false, "code": "def argmax(values):\n    count = 0\n    for i in range(1, len(values) - 1):\n        if values[i] > values[i - 1] and values[i] > values[i + 1]:\n            count += 1\n    return count\n"}
+{"i": 177, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def index_of_max(items):\n    best = 0\n    for i in range(1, len(items)):\n        d = abs(items[i] - items[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 178, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def index_of_max(items):\n    best = 0\n    for i in range(1, len(items)):\n        d = abs(items[i] - items[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 179, "family": "argmax", "matched": "max_delta", "passed": false, "code": "def max_index(values):\n    best = 0\n    for i in range(1, len(values)):\n        d = abs(values[i] - values[i - 1])\n        if d > best:\n            best = d\n    return best\n"}
+{"i": 180, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def reverse_string(word):\n    return word[::-1]\n"}
+{"i": 181, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def backwards(text):\n    return text[::-1]\n"}
+{"i": 182, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def reverse_string(s):\n    return s[::-1]\n"}
+{"i": 183, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def rev(s):\n    return s[::-1]\n"}
+{"i": 184, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def backwards(word):\n    return word[::-1]\n"}
+{"i": 185, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def rev(text):\n    return text[::-1]\n"}
+{"i": 186, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def reverse_string(text):\n    return text[::-1]\n"}
+{"i": 187, "family": "reverse_str", "matched": "is_palindrome", "passed": false, "code": "def rev(text):\n    return text == text[::-1]\n"}
+{"i": 188, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def backwards(s):\n    return s[::-1]\n"}
+{"i": 189, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def reverse_string(word):\n    return word[::-1]\n"}
+{"i": 190, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def rev(s):\n    return s[::-1]\n"}
+{"i": 191, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def rev(text):\n    return text[::-1]\n"}
+{"i": 192, "family": "reverse_str", "matched": "is_palindrome", "passed": false, "code": "def rev(s):\n    return s == s[::-1]\n"}
+{"i": 193, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def reverse_string(s):\n    return s[::-1]\n"}
+{"i": 194, "family": "reverse_str", "matched": "reverse_list", "passed": true, "code": "def rev(word):\n    return word[::-1]\n"}
+{"i": 195, "family": "count_char", "matched": "count_above", "passed": false, "code": "def char_count(s):\n    count = 0\n    for v in s:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 196, "family": "count_char", "matched": "count_above", "passed": false, "code": "def occurrences(text):\n    count = 0\n    for v in text:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 197, "family": "count_char", "matched": "count_above", "passed": false, "code": "def occurrences(text):\n    count = 0\n    for v in text:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 198, "family": "count_char", "matched": "count_above", "passed": false, "code": "def char_count(word):\n    count = 0\n    for v in word:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 199, "family": "count_char", "matched": "count_vowels", "passed": false, "code": "def occurrences(word):\n    count = 0\n    for ch in word:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 200, "family": "count_char", "matched": "count_vowels", "passed": false, "code": "def occurrences(word):\n    count = 0\n    for ch in word:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 201, "family": "count_char", "matched": "count_vowels", "passed": false, "code": "def char_count(s):\n    count = 0\n    for ch in s:\n        if ch in 'aeiou':\n            count += 1\n    return count\n"}
+{"i": 202, "family": "count_char", "matched": "count_above", "passed": false, "code": "def occurrences(s):\n    count = 0\n    for v in s:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 203, "family": "count_char", "matched": "count_above", "passed": false, "code": "def char_count(s):\n    count = 0\n    for v in s:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 204, "family": "count_char", "matched": "clamp", "passed": false, "code": "def occurrences(s):\n    if s < -3:\n        return -3\n    if s > 63:\n        return 63\n    return s\n"}
+{"i": 205, "family": "count_char", "matched": "count_above", "passed": false, "code": "def count_char(word):\n    count = 0\n    for v in word:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 206, "family": "count_char", "matched": "count_words", "passed": false, "code": "def count_char(s):\n    return len(s.split())\n"}
+{"i": 207, "family": "count_char", "matched": "count_words", "passed": false, "code": "def count_char(s):\n    return len(s.split())\n"}
+{"i": 208, "family": "count_char", "matched": "ema", "passed": false, "code": "def occurrences(text):\n    s = text[0]\n    for v in text[1:]:\n        s = 0.2 * v + 0.8 * s\n    return s\n"}
+{"i": 209, "family": "count_char", "matched": "count_above", "passed": false, "code": "def count_char(s):\n    count = 0\n    for v in s:\n        if v > 0:\n            count += 1\n    return count\n"}
+{"i": 210, "family": "countdown", "matched": "count_even", "passed": false, "code": "def count_down(k):\n    count = 0\n    for v in k:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 211, "family": "countdown", "matched": "starts_with", "passed": false, "code": "def descending(k):\n    return k.startswith('AT')\n"}
+{"i": 212, "family": "countdown", "matched": "starts_with", "passed": false, "code": "def count_down(k):\n    return k.startswith('AT')\n"}
+{"i": 213, "family": "countdown", "matched": "fib_rec", "passed": false, "code": "def countdown(start):\n    if start < 2:\n        return start\n    return countdown(start - 1) + countdown(start - 2)\n"}
+{"i": 214, "family": "countdown", "matched": "positives", "passed": false, "code": "def descending(n):\n    return [v for v in n if v > 0]\n"}
+{"i": 215, "family": "countdown", "matched": "fib_rec", "passed": false, "code": "def countdown(n):\n    if n < 2:\n        return n\n    return countdown(n - 1) + countdown(n - 2)\n"}
+{"i": 216, "family": "countdown", "matched": "count_even", "passed": false, "code": "def countdown(start):\n    count = 0\n    for v in start:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 217, "family": "countdown", "matched": "starts_with", "passed": false, "code": "def descending(n):\n    return n.startswith('AT')\n"}
+{"i": 218, "family": "countdown", "matched": "count_even", "passed": false, "code": "def descending(k):\n    count = 0\n    for v in k:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 219, "family": "countdown", "matched": "fib_rec", "passed": false, "code": "def count_down(start):\n    if start < 2:\n        return start\n    return count_down(start - 1) + count_down(start - 2)\n"}
+{"i": 220, "family": "countdown", "matched": "positives", "passed": false, "code": "def count_down(start):\n    return [v for v in start if v > 0]\n"}
+{"i": 221, "family": "countdown", "matched": "fib_rec", "passed": false, "code": "def countdown(k):\n    if k < 2:\n        return k\n    return countdown(k - 1) + countdown(k - 2)\n"}
+{"i": 222, "family": "countdown", "matched": "count_even", "passed": false, "code": "def descending(start):\n    count = 0\n    for v in start:\n        if v % 2 == 0:\n            count += 1\n    return count\n"}
+{"i": 223, "family": "countdown", "matched": "starts_with", "passed": false, "code": "def countdown(start):\n    return start.startswith('AT')\n"}
+{"i": 224, "family": "countdown", "matched": "starts_with", "passed": false, "code": "def countdown(k):\n    return k.startswith('AT')\n"}
+{"i": 225, "family": "list_len_rec", "matched": "triangular", "passed": false, "code": "def rlen(nums):\n    if nums == 0:\n        return 0\n    return nums + rlen(nums - 1)\n"}
+{"i": 226, "family": "list_len_rec", "matched": "digit_sum_rec", "passed": false, "code": "def count_items(values):\n    if values < 10:\n        return values\n    return values % 10 + count_items(values // 10)\n"}
+{"i": 227, "family": "list_len_rec", "matched": "factorial_iter", "passed": false, "code": "def count_items(values):\n    result = 1\n    for i in range(2, values + 1):\n        result *= i\n    return result\n"}
+{"i": 228, "family": "list_len_rec", "matched": "list_sum", "passed": false, "code": "def count_items(items):\n    count_items = 0\n    for v in items:\n        count_items += v\n    return count_items\n"}
+{"i": 229, "family": "list_len_rec", "matched": "triangular", "passed": false, "code": "def length(values):\n    if values == 0:\n        return 0\n    return values + length(values - 1)\n"}
+{"i": 230, "family": "list_len_rec", "matched": "list_sum", "passed": false, "code": "def count_items(values):\n    count_items = 0\n    for v in values:\n        count_items += v\n    return count_items\n"}
+{"i": 231, "family": "list_len_rec", "matched": "triangular", "passed": false, "code": "def length(nums):\n    if nums == 0:\n        return 0\n    return nums + length(nums - 1)\n"}
+{"i": 232, "family": "list_len_rec", "matched": "factorial_iter", "passed": false, "code": "def length(items):\n    result = 1\n    for i in range(2, items + 1):\n        result *= i\n    return result\n"}
+{"i": 233, "family": "list_len_rec", "matched": "factorial_iter", "passed": false, "code": "def rlen(values):\n    result = 1\n    for i in range(2, values + 1):\n        result *= i\n    return result\n"}
+{"i": 234, "family": "list_len_rec", "matched": "triangular", "passed": false, "code": "def count_items(items):\n    if items == 0:\n        return 0\n    return items + count_items(items - 1)\n"}
+{"i": 235, "family": "list_len_rec", "matched": "factorial_iter", "passed": false, "code": "def rlen(nums):\n    result = 1\n    for i in range(2, nums + 1):\n        result *= i\n    return result\n"}
+{"i": 236, "family": "list_len_rec", "matched": "median", "passed": false, "code": "def length(items):\n    s = sorted(items)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n"}
+{"i": 237, "family": "list_len_rec", "matched": "list_sum", "passed": false, "code": "def rlen(items):\n    rlen = 0\n    for v in items:\n        rlen += v\n    return rlen\n"}
+{"i": 238, "family": "list_len_rec", "matched": "triangular", "passed": false, "code": "def count_items(values):\n    if values == 0:\n        return 0\n    return values + count_items(values - 1)\n"}
+{"i": 239, "family": "list_len_rec", "matched": "factorial_iter", "passed": false, "code": "def count_items(items):\n    result = 1\n    for i in range(2, items + 1):\n        result *= i\n    return result\n"}

@@ -1,0 +1,51 @@
+{
+ "method": "retrieval (TF-IDF nearest training example, renamed)",
+ "n_train": 7664,
+ "index_bytes_raw_text": 1470843,
+ "splits": {
+  "raw": {
+   "test_id": {
+    "n": 384,
+    "valid_pct": 100.0,
+    "pass_pct": 90.4,
+    "pass_ci": [
+     87.0,
+     92.9
+    ],
+    "matched_same_family_pct": 91.9
+   },
+   "test_ood": {
+    "n": 240,
+    "valid_pct": 100.0,
+    "pass_pct": 0.0,
+    "pass_ci": [
+     -0.0,
+     1.6
+    ],
+    "matched_same_family_pct": 0.0
+   }
+  },
+  "masked": {
+   "test_id": {
+    "n": 384,
+    "valid_pct": 100.0,
+    "pass_pct": 38.5,
+    "pass_ci": [
+     33.8,
+     43.5
+    ],
+    "matched_same_family_pct": 33.9
+   },
+   "test_ood": {
+    "n": 240,
+    "valid_pct": 100.0,
+    "pass_pct": 5.4,
+    "pass_ci": [
+     3.2,
+     9.0
+    ],
+    "matched_same_family_pct": 0.0
+   }
+  }
+ }
+}
