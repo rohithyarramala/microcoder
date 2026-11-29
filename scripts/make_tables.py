@@ -242,6 +242,7 @@ if os.path.exists(rb):
         for sp, st in (("test_id", "id"), ("test_ood", "ood")):
             mac(f"ret{tag}{st}", f"{d['splits'][var][sp]['pass_pct']:.1f}")
     mac("retindexbytes", f"{d['index_bytes_raw_text']:,}")
+    lo, hi = d["splits"]["raw"]["test_id"]["pass_ci"]; mac("retRawidlo", f"{lo:.1f}"); mac("retRawidhi", f"{hi:.1f}")
 tr_rows = [json.loads(x) for x in open("data/train_gen.jsonl")]
 mac("retdedupbytes", f"{sum(len(r['instr'].encode()) for r in tr_rows) + sum(len(c.encode()) for c in set(r['code'] for r in tr_rows)):,}")
 mac("ntraingenuniquecode", f"{len(set(r['code'] for r in tr_rows)):,}")
@@ -290,6 +291,7 @@ if board:
     d = json.load(open(board[-1]))
     mac("devdecode", f"{d['decode_ms_per_token_median']:g}")
     mac("devtokpersec", f"{1000 / d['decode_ms_per_token_median']:.1f}")
+    mac("devendtoendpninefive", f"{d['end_to_end_ms_p95'] / 1000:.1f}")
     mac("devprefill", f"{d['prefill_ms_per_token_median']:g}")
     mac("devendtoend", f"{d['end_to_end_ms_median'] / 1000:.2f}")
     mac("devpass", f"{d['pass_pct']:.1f}")
